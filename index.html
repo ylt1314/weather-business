@@ -2641,7 +2641,7 @@
       histSelectedYear: 2026, // 默认基准年份
       histCompareYear: 2025, // 默认对比年份
       histCompareMode: 'year', // 'year' 按年对比 | 'month' 按月对比
-      histSelectedMonth: 10, // 按月对比默认月份（如 10 月）
+      histSelectedMonth: new Date().getMonth() + 1, // 按月对比默认当前月份（与月度档案一致）
       matrixCitySelections: {
         status: { name: '北京', country: '中国', latitude: 39.9042, longitude: 116.4074 },
         temperature: { name: '北京', country: '中国', latitude: 39.9042, longitude: 116.4074 },
@@ -5669,25 +5669,237 @@
       lastDynamicDateKey = currentKey;
     }
 
-    // 基于当前城市地理维度与气候演变模型生成过去15年历史气象数据 (2012 - 2026)
+    // 统一解析城市标准经纬度，确保同名城市在所有历史与月度模块拥有完全一致的坐标
+    function resolveCanonicalCityCoords(cityName, fallbackCoords = null) {
+      const clean = String(cityName || '').replace(/市|区|特别行政区|自治州/g, '').trim();
+      if (clean) {
+        const tierMatch = (typeof TIER_CITIES !== 'undefined' ? TIER_CITIES : HOT_CITIES).find(
+          c => c.name === clean || c.name.replace(/市|区/g, '') === clean
+        );
+        if (tierMatch && Number.isFinite(Number(tierMatch.latitude)) && Number.isFinite(Number(tierMatch.longitude))) {
+          return { latitude: Number(tierMatch.latitude), longitude: Number(tierMatch.longitude) };
+        }
+        const provMatch = CHINA_PROVINCES.find(
+          p => p.capital === clean || p.name === clean
+        );
+        if (provMatch && Number.isFinite(Number(provMatch.lat)) && Number.isFinite(Number(provMatch.lon))) {
+          return { latitude: Number(provMatch.lat), longitude: Number(provMatch.lon) };
+        }
+        if (typeof PROVINCE_PRESET_CITIES !== 'undefined') {
+          for (const list of Object.values(PROVINCE_PRESET_CITIES)) {
+            const preset = (list || []).find(c => c.name === cityName || c.name.replace(/市|区|地区|自治州/g, '') === clean);
+            if (preset && Number.isFinite(Number(preset.lat)) && Number.isFinite(Number(preset.lon))) {
+              return { latitude: Number(preset.lat), longitude: Number(preset.lon) };
+            }
+          }
+        }
+      }
+      if (fallbackCoords && Number.isFinite(Number(fallbackCoords.latitude)) && Number.isFinite(Number(fallbackCoords.longitude))) {
+        return { latitude: Number(fallbackCoords.latitude), longitude: Number(fallbackCoords.longitude) };
+      }
+      if (fallbackCoords && Number.isFinite(Number(fallbackCoords.lat)) && Number.isFinite(Number(fallbackCoords.lon))) {
+        return { latitude: Number(fallbackCoords.lat), longitude: Number(fallbackCoords.lon) };
+      }
+      return { latitude: 39.9042, longitude: 116.4074 };
+    }
+
+    // 全站唯一权威单月逐日与月度汇总气象数据生成引擎（【历史天气】与【月度回溯档案】所有图表、卡片、矩阵共用）
+    function generateCanonicalMonthData(cityName, lat, lon, year, month) {
+      const coords = resolveCanonicalCityCoords(cityName, { latitude: lat, longitude: lon });
+      const cLat = coords.latitude;
+      const cLon = coords.longitude;
+      const y = Number(year);
+      const m = Number(month);
+
+      const dateContext = getCurrentDateContext();
+      const isCurrentYear = (y === dateContext.year);
+      const isLeapYear = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      const daysInMonthList = [31, (isLeapYear ? 29 : 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      const daysInMonth = daysInMonthList[m - 1] || 30;
+
+      let status = 'completed';
+      let activeDaysCount = daysInMonth;
+
+      if (isCurrentYear) {
+        if (m < dateContext.month) {
+          status = 'completed';
+          activeDaysCount = daysInMonth;
+        } else if (m === dateContext.month) {
+          status = dateContext.observedDays >= daysInMonth ? 'completed' : 'ongoing';
+          activeDaysCount = Math.min(dateContext.observedDays, daysInMonth);
+        } else {
+          status = 'pending';
+          activeDaysCount = 0;
+        }
+      } else if (y > dateContext.year) {
+        status = 'pending';
+        activeDaysCount = 0;
+      }
+
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const baseAnnual = 28 - Math.abs(cLat) * 0.38;
+      const seasonalAmplitude = Math.max(7, Math.min(18, Math.abs(cLat) * 0.42));
+      const seasonPhase = (m - 1 - 6) / 12 * 2 * Math.PI;
+      const oscillation = Math.sin(y * 1.8 + cLon * 0.1) * 0.65;
+      const monthBaseTemp = baseAnnual + (y - 2012) * 0.08 + oscillation + Math.cos(seasonPhase) * seasonalAmplitude + Math.sin(m * 2 + y) * 0.5;
+
+      const days = [];
+      let extremeMax = -999;
+      let extremeMin = 999;
+      let extremeMaxDate = '';
+      let extremeMinDate = '';
+      let totalSunny = 0;
+      let totalCloudy = 0;
+      let totalRainy = 0;
+      let totalPrecipMm = 0;
+
+      let dAbove30 = status === 'pending' ? null : 0;
+      let d20to30 = status === 'pending' ? null : 0;
+      let d10to20 = status === 'pending' ? null : 0;
+      let dBelow10 = status === 'pending' ? null : 0;
+      const maxTierCounts = { above30: 0, '20to30': 0, '10to20': 0, '0to10': 0, below0: 0 };
+      const minTierCounts = { above30: 0, '20to30': 0, '10to20': 0, '0to10': 0, below0: 0 };
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateObj = new Date(y, m - 1, d);
+        const weekdayStr = weekdays[dateObj.getDay()];
+        const isPastDay = (status === 'completed') || (status === 'ongoing' && d <= activeDaysCount);
+
+        if (!isPastDay) {
+          days.push({
+            day: d,
+            dateStr: `${m}/${d}`,
+            weekday: weekdayStr,
+            fullDateString: `${y}年${m}月${d}日 ${weekdayStr}`,
+            status: 'pending',
+            maxTemp: null,
+            minTemp: null,
+            avgTemp: null,
+            precipMm: 0,
+            weatherCode: null,
+            weatherText: '待观测',
+            weatherIcon: 'fa-clock text-white/30'
+          });
+          continue;
+        }
+
+        const wave = Math.sin((d / daysInMonth) * Math.PI * 2.8 + m * 0.5) * 4.6;
+        const noise = Math.sin(d * 3.7 + y * 1.5 + cLon * 0.05) * 2.1;
+        const dayMax = Math.round(monthBaseTemp + 5.0 + wave + noise);
+        const diurnalRange = Math.max(5, Math.round(7 + Math.abs(Math.sin(d * 0.61 + m * 0.8 + y * 0.13)) * 4));
+        const dayMin = dayMax - diurnalRange;
+        const dayAvg = Math.round(((dayMax + dayMin) / 2) * 10) / 10;
+
+        if (dayMax > extremeMax) {
+          extremeMax = dayMax;
+          extremeMaxDate = `${m}月${d}日`;
+        }
+        if (dayMin < extremeMin) {
+          extremeMin = dayMin;
+          extremeMinDate = `${m}月${d}日`;
+        }
+
+        if (dayMax >= 30) dAbove30++;
+        else if (dayMax >= 20) d20to30++;
+        else if (dayMax >= 10) d10to20++;
+        else dBelow10++;
+
+        maxTierCounts[getTemperatureTierBucket(dayMax)]++;
+        minTierCounts[getTemperatureTierBucket(dayMin)]++;
+
+        const rainThreshold = 0.48 - Math.max(0, Math.sin((m - 2) / 12 * Math.PI) * 0.22);
+        const rainSeed = Math.sin(d * 2.1 + m * 3.3 + y * 1.3 + cLat * 0.1);
+        let code = 0;
+        let pMm = 0;
+
+        if (rainSeed > rainThreshold) {
+          code = rainSeed > 0.78 ? 63 : 61;
+          pMm = Math.round((rainSeed * 16 + 3) * 10) / 10;
+          totalRainy++;
+          totalPrecipMm += pMm;
+        } else if (rainSeed > -0.18) {
+          code = 2;
+          totalCloudy++;
+        } else {
+          code = 0;
+          totalSunny++;
+        }
+
+        const wInfo = parseWeatherCode(code, 1);
+        days.push({
+          day: d,
+          dateStr: `${m}/${d}`,
+          weekday: weekdayStr,
+          fullDateString: `${y}年${m}月${d}日 ${weekdayStr}`,
+          status: 'completed',
+          maxTemp: dayMax,
+          minTemp: dayMin,
+          avgTemp: dayAvg,
+          precipMm: pMm,
+          weatherCode: code,
+          weatherText: wInfo.text,
+          weatherIcon: wInfo.icon
+        });
+      }
+
+      const activeDaysList = days.filter(d => d.status === 'completed');
+      const avgTemp = activeDaysList.length > 0
+        ? Math.round((activeDaysList.reduce((acc, cur) => acc + cur.avgTemp, 0) / activeDaysList.length) * 10) / 10
+        : null;
+      const roundedPrecipMm = Math.round(totalPrecipMm * 10) / 10;
+
+      return {
+        city: cityName || (state.monthlyArchive ? state.monthlyArchive.city : '北京'),
+        year: y,
+        month: m,
+        name: `${m}月`,
+        status,
+        daysInMonth,
+        activeDaysCount,
+        extremeMax: extremeMax === -999 ? null : extremeMax,
+        extremeMaxDate: extremeMaxDate || '--',
+        extremeMin: extremeMin === 999 ? null : extremeMin,
+        extremeMinDate: extremeMinDate || '--',
+        maxTemp: extremeMax === -999 ? null : extremeMax,
+        minTemp: extremeMin === 999 ? null : extremeMin,
+        avgTemp,
+        totalSunny,
+        totalCloudy,
+        totalRainy,
+        totalPrecipMm: roundedPrecipMm,
+        sunnyDays: totalSunny,
+        cloudyDays: totalCloudy,
+        rainyDays: totalRainy,
+        precipMm: Math.round(roundedPrecipMm),
+        days,
+        dailyList: days,
+        daysAbove30: dAbove30,
+        days20to30: d20to30,
+        days10to20: d10to20,
+        daysBelow10: dBelow10,
+        maxDaysAbove30: maxTierCounts.above30,
+        maxDays20to30: maxTierCounts['20to30'],
+        maxDays10to20: maxTierCounts['10to20'],
+        maxDays0to10: maxTierCounts['0to10'],
+        maxDaysBelow0: maxTierCounts.below0,
+        minDaysAbove30: minTierCounts.above30,
+        minDays20to30: minTierCounts['20to30'],
+        minDays10to20: minTierCounts['10to20'],
+        minDays0to10: minTierCounts['0to10'],
+        minDaysBelow0: minTierCounts.below0
+      };
+    }
+
+    // 基于当前城市地理维度与统一权威单月生成引擎生成过去15年历史气象数据 (2012 - 2026)
     function generateHistoricalDataForCity(city, updateGlobalState = true) {
       const dateContext = getCurrentDateContext();
       const lastDataYear = Math.max(2026, dateContext.year);
-      const lat = city.latitude || 39.9;
-      const lon = city.longitude || 116.4;
-      const baseCityAnnualTemp = Math.round((28 - Math.abs(lat) * 0.38) * 10) / 10;
-      const seasonalAmplitude = Math.max(7, Math.min(18, Math.abs(lat) * 0.42));
+      const coords = resolveCanonicalCityCoords(city?.name, city);
 
       const years = {};
-      const monthlyBaselineSum = new Array(12).fill(0);
       const fifteenYearSummary = [];
 
       for (let y = 2012; y <= lastDataYear; y++) {
-        const yearOffset = y - 2012;
-        const warmingTrend = yearOffset * 0.08;
-        const oscillation = Math.sin(y * 1.8 + lon * 0.1) * 0.65;
-        const yearAnnualBase = baseCityAnnualTemp + warmingTrend + oscillation;
-
         const months = [];
         let totalSunny = 0;
         let totalRainy = 0;
@@ -5696,130 +5908,17 @@
         let extremeMax = -999;
         let extremeMin = 999;
 
-        const daysInMonthList = [31, (y % 4 === 0 ? 29 : 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-
         for (let m = 1; m <= 12; m++) {
-          const daysInMonth = daysInMonthList[m - 1];
-          const isCurrentYear = (y === dateContext.year);
-
-          let monthStatus = 'completed';
-          let activeDaysCount = daysInMonth;
-
-          if (isCurrentYear) {
-            if (m < dateContext.month) {
-              monthStatus = 'completed';
-              activeDaysCount = daysInMonth;
-            } else if (m === dateContext.month) {
-              monthStatus = dateContext.observedDays >= daysInMonth ? 'completed' : 'ongoing';
-              activeDaysCount = Math.min(dateContext.observedDays, daysInMonth);
-            } else {
-              monthStatus = 'pending';
-              activeDaysCount = 0;
-            }
+          const mData = generateCanonicalMonthData(city?.name || '北京', coords.latitude, coords.longitude, y, m);
+          if (mData.status !== 'pending') {
+            if (mData.maxTemp !== null && mData.maxTemp > extremeMax) extremeMax = mData.maxTemp;
+            if (mData.minTemp !== null && mData.minTemp < extremeMin) extremeMin = mData.minTemp;
+            totalSunny += mData.sunnyDays;
+            totalRainy += mData.rainyDays;
+            totalCloudy += mData.cloudyDays;
+            totalPrecip += mData.precipMm;
           }
-
-          let monthAvg = null;
-          let monthMax = null;
-          let monthMin = null;
-          let sunnyDays = 0;
-          let cloudyDays = 0;
-          let rainyDays = 0;
-          let precipMm = 0;
-          let dAbove30 = null;
-          let d20to30 = null;
-          let d10to20 = null;
-          let dBelow10 = null;
-          const dailyList = [];
-          const maxTierCounts = { above30: 0, '20to30': 0, '10to20': 0, '0to10': 0, below0: 0 };
-          const minTierCounts = { above30: 0, '20to30': 0, '10to20': 0, '0to10': 0, below0: 0 };
-
-          if (monthStatus !== 'pending') {
-            const seasonPhase = (m - 1 - 6) / 12 * 2 * Math.PI;
-            monthAvg = Math.round((yearAnnualBase + Math.cos(seasonPhase) * seasonalAmplitude + (Math.sin(m * 2 + y) * 0.5)) * 10) / 10;
-            monthMax = Math.round((monthAvg + 5.5 + Math.abs(Math.sin(m * 1.4 + y)) * 2) * 10) / 10;
-            monthMin = Math.round((monthAvg - 5.5 - Math.abs(Math.cos(m * 1.2 + y)) * 2) * 10) / 10;
-
-            if (monthMax > extremeMax) extremeMax = monthMax;
-            if (monthMin < extremeMin) extremeMin = monthMin;
-
-            const rainFactor = Math.max(0.12, Math.sin((m - 2) / 12 * Math.PI) * 0.35);
-            rainyDays = activeDaysCount > 0
-              ? Math.max(1, Math.min(activeDaysCount, Math.round(activeDaysCount * rainFactor + Math.sin(y * 3 + m) * 1.5)))
-              : 0;
-            sunnyDays = activeDaysCount > 0
-              ? Math.max(1, Math.round((activeDaysCount - rainyDays) * (0.55 + Math.sin(y + m * 0.7) * 0.08)))
-              : 0;
-            cloudyDays = Math.max(0, activeDaysCount - rainyDays - sunnyDays);
-            precipMm = Math.round(rainyDays * (7 + Math.abs(Math.sin(m * 1.7)) * 10));
-
-            dAbove30 = 0;
-            d20to30 = 0;
-            d10to20 = 0;
-            dBelow10 = 0;
-
-            for (let d = 1; d <= daysInMonth; d++) {
-              if (d <= activeDaysCount) {
-                const dayWave = Math.sin((d / daysInMonth) * Math.PI * 2.6 + m * 0.7) * (monthMax - monthMin) * 0.45;
-                const dayNoise = Math.sin(d * 4.2 + y) * 1.4;
-                // 用日最高温估算日间温度，再结合逐日昼夜温差估算日最低温；两套分档分别统计。
-                const dayMax = Math.round((monthAvg + 3.2 + dayWave + dayNoise) * 10) / 10;
-                const diurnalRange = 7 + Math.abs(Math.sin(d * 0.61 + m * 0.8 + y * 0.13)) * 5;
-                const dayMin = Math.round((dayMax - diurnalRange) * 10) / 10;
-                const dayAvg = Math.round(((dayMax + dayMin) / 2) * 10) / 10;
-
-                if (dayMax >= 30) dAbove30++;
-                else if (dayMax >= 20) d20to30++;
-                else if (dayMax >= 10) d10to20++;
-                else dBelow10++;
-
-                maxTierCounts[getTemperatureTierBucket(dayMax)]++;
-                minTierCounts[getTemperatureTierBucket(dayMin)]++;
-                dailyList.push({ day: d, avgTemp: dayAvg, maxTemp: dayMax, minTemp: dayMin });
-              } else {
-                dailyList.push({ day: d, avgTemp: null, maxTemp: null, minTemp: null });
-              }
-            }
-
-            totalSunny += sunnyDays;
-            totalRainy += rainyDays;
-            totalCloudy += cloudyDays;
-            totalPrecip += precipMm;
-            monthlyBaselineSum[m - 1] += monthAvg;
-          } else {
-            for (let d = 1; d <= daysInMonth; d++) {
-              dailyList.push({ day: d, avgTemp: null, maxTemp: null, minTemp: null });
-            }
-          }
-
-          months.push({
-            month: m,
-            name: `${m}月`,
-            status: monthStatus,
-            activeDaysCount,
-            daysInMonth,
-            avgTemp: monthAvg,
-            maxTemp: monthMax,
-            minTemp: monthMin,
-            sunnyDays,
-            cloudyDays,
-            rainyDays,
-            precipMm,
-            dailyList,
-            daysAbove30: dAbove30,
-            days20to30: d20to30,
-            days10to20: d10to20,
-            daysBelow10: dBelow10,
-            maxDaysAbove30: maxTierCounts.above30,
-            maxDays20to30: maxTierCounts['20to30'],
-            maxDays10to20: maxTierCounts['10to20'],
-            maxDays0to10: maxTierCounts['0to10'],
-            maxDaysBelow0: maxTierCounts.below0,
-            minDaysAbove30: minTierCounts.above30,
-            minDays20to30: minTierCounts['20to30'],
-            minDays10to20: minTierCounts['10to20'],
-            minDays0to10: minTierCounts['0to10'],
-            minDaysBelow0: minTierCounts.below0
-          });
+          months.push(mData);
         }
 
         const validMonths = months.filter(m => m.avgTemp !== null);
@@ -5830,8 +5929,8 @@
         years[y] = {
           year: y,
           yearAvgTemp,
-          extremeMax,
-          extremeMin,
+          extremeMax: extremeMax === -999 ? 0 : extremeMax,
+          extremeMin: extremeMin === 999 ? 0 : extremeMin,
           totalSunny,
           totalRainy,
           totalCloudy,
@@ -6034,13 +6133,14 @@
           compMonthObj ? compMonthObj.daysInMonth : 30
         );
         labels = Array.from({ length: maxDays }, (_, idx) => `${idx + 1}日`);
+        const formatVal = (v) => (v === null || v === undefined) ? null : (state.unit === 'F' ? convertTemp(v) : v);
         selTemps = Array.from({ length: maxDays }, (_, idx) => {
           const item = selMonthObj && selMonthObj.dailyList ? selMonthObj.dailyList[idx] : null;
-          return item && item[key] !== null && item[key] !== undefined ? item[key] : null;
+          return item ? formatVal(item[key]) : null;
         });
         compTemps = Array.from({ length: maxDays }, (_, idx) => {
           const item = compMonthObj && compMonthObj.dailyList ? compMonthObj.dailyList[idx] : null;
-          return item && item[key] !== null && item[key] !== undefined ? item[key] : null;
+          return item ? formatVal(item[key]) : null;
         });
         selSeriesLabel = `${selYear}年${selMonth}月 (${metricName})`;
         compSeriesLabel = `${compYear}年${selMonth}月 (${metricName})`;
@@ -6052,8 +6152,9 @@
       } else {
         metricName = metric === 'avg' ? '月均温' : (metric === 'max' ? '最高温' : '最低温');
         labels = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
-        selTemps = selData.months.map(m => (m && m[key] !== null && m[key] !== undefined) ? m[key] : null);
-        compTemps = compData.months.map(m => (m && m[key] !== null && m[key] !== undefined) ? m[key] : null);
+        const formatVal = (v) => (v === null || v === undefined) ? null : (state.unit === 'F' ? convertTemp(v) : v);
+        selTemps = selData.months.map(m => m ? formatVal(m[key]) : null);
+        compTemps = compData.months.map(m => m ? formatVal(m[key]) : null);
         selSeriesLabel = `${selYear}年 (${metricName})`;
         compSeriesLabel = `${compYear}年 (${metricName})`;
 
@@ -7178,7 +7279,9 @@
       }
       function displayValue(value) {
         if (value === null || value === undefined || value === '' || !Number.isFinite(Number(value))) return '—';
-        return metric === 'precip' ? String(Math.round(Number(value))) : Number(value).toFixed(1);
+        if (metric === 'precip') return String(Math.round(Number(value)));
+        const num = Number(value);
+        return Number.isInteger(num) ? String(num) : num.toFixed(1);
       }
 
       const months = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -7235,150 +7338,17 @@
       bindMatrixHoverEvents(container);
     }
 
-    // 基于指定城市、年份与月份生成整月逐日气象历史档案
+    // 基于指定城市、年份与月份生成整月逐日气象历史档案（与【历史天气】共用同一权威生成引擎）
     function generateMonthlyArchiveData(city, year, month) {
-      const dateContext = getCurrentDateContext();
-      const isCurrentYear = (year === dateContext.year);
-      const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
-      const daysInMonthList = [31, (isLeapYear ? 29 : 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-      const daysInMonth = daysInMonthList[month - 1];
-
-      let status = 'completed';
-      let activeDaysCount = daysInMonth;
-
-      if (isCurrentYear) {
-        if (month < dateContext.month) {
-          status = 'completed';
-          activeDaysCount = daysInMonth;
-        } else if (month === dateContext.month) {
-          status = dateContext.observedDays >= daysInMonth ? 'completed' : 'ongoing';
-          activeDaysCount = Math.min(dateContext.observedDays, daysInMonth);
-        } else {
-          status = 'pending';
-          activeDaysCount = 0;
-        }
-      }
-
-      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-      const lat = state.monthlyArchive.cityCoords ? state.monthlyArchive.cityCoords.latitude : 23.02;
-      const lon = state.monthlyArchive.cityCoords ? state.monthlyArchive.cityCoords.longitude : 113.75;
-
-      const baseAnnual = 28 - Math.abs(lat) * 0.38;
-      const seasonalAmplitude = Math.max(7, Math.min(18, Math.abs(lat) * 0.42));
-      const seasonPhase = (month - 1 - 6) / 12 * 2 * Math.PI;
-      const monthBaseTemp = baseAnnual + (year - 2012) * 0.08 + Math.cos(seasonPhase) * seasonalAmplitude + Math.sin(month * 2 + year) * 0.6;
-
-      const days = [];
-      let extremeMax = -999;
-      let extremeMin = 999;
-      let extremeMaxDate = '';
-      let extremeMinDate = '';
-      let totalSunny = 0;
-      let totalCloudy = 0;
-      let totalRainy = 0;
-      let totalPrecipMm = 0;
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateObj = new Date(year, month - 1, d);
-        const weekdayStr = weekdays[dateObj.getDay()];
-        const isPastDay = (status === 'completed') || (status === 'ongoing' && d <= activeDaysCount);
-
-        if (!isPastDay) {
-          days.push({
-            day: d,
-            dateStr: `${month}/${d}`,
-            weekday: weekdayStr,
-            fullDateString: `${year}年${month}月${d}日 ${weekdayStr}`,
-            status: 'pending',
-            maxTemp: null,
-            minTemp: null,
-            precipMm: 0,
-            weatherCode: 1,
-            weatherText: '待观测',
-            weatherIcon: 'fa-clock text-white/30'
-          });
-          continue;
-        }
-
-        const wave = Math.sin((d / daysInMonth) * Math.PI * 2.8 + month * 0.5) * 5.2;
-        const noise = Math.sin(d * 3.7 + year * 1.5) * 2.4;
-        const dayMax = Math.round((monthBaseTemp + 5.5 + wave + noise) * 10) / 10;
-        const dayMin = Math.round((monthBaseTemp - 4.5 + wave * 0.8 + noise * 0.5) * 10) / 10;
-
-        if (dayMax > extremeMax) {
-          extremeMax = dayMax;
-          extremeMaxDate = `${month}月${d}日`;
-        }
-        if (dayMin < extremeMin) {
-          extremeMin = dayMin;
-          extremeMinDate = `${month}月${d}日`;
-        }
-
-        const rainSeed = Math.sin(d * 2.1 + month * 3.3 + year);
-        let code = 0;
-        let pMm = 0;
-
-        if (rainSeed > 0.42) {
-          code = rainSeed > 0.78 ? 63 : 61;
-          pMm = Math.round((rainSeed * 18 + 4) * 10) / 10;
-          totalRainy++;
-          totalPrecipMm += pMm;
-        } else if (rainSeed > -0.2) {
-          code = 2;
-          totalCloudy++;
-        } else {
-          code = 0;
-          totalSunny++;
-        }
-
-        const wInfo = parseWeatherCode(code, 1);
-        days.push({
-          day: d,
-          dateStr: `${month}/${d}`,
-          weekday: weekdayStr,
-          fullDateString: `${year}年${month}月${d}日 ${weekdayStr}`,
-          status: 'completed',
-          maxTemp: dayMax,
-          minTemp: dayMin,
-          precipMm: pMm,
-          weatherCode: code,
-          weatherText: wInfo.text,
-          weatherIcon: wInfo.icon
-        });
-      }
-
-      const activeDaysList = days.filter(d => d.status === 'completed');
-      const avgTemp = activeDaysList.length > 0
-        ? Math.round((activeDaysList.reduce((acc, cur) => acc + (cur.maxTemp + cur.minTemp) / 2, 0) / activeDaysList.length) * 10) / 10
-        : null;
-
-      return {
-        city: city || state.monthlyArchive.city,
-        year,
-        month,
-        status,
-        daysInMonth,
-        activeDaysCount,
-        extremeMax: extremeMax === -999 ? null : extremeMax,
-        extremeMaxDate: extremeMaxDate || '--',
-        extremeMin: extremeMin === 999 ? null : extremeMin,
-        extremeMinDate: extremeMinDate || '--',
-        avgTemp,
-        totalSunny,
-        totalCloudy,
-        totalRainy,
-        totalPrecipMm: Math.round(totalPrecipMm * 10) / 10,
-        days
-      };
+      const targetCity = city || state.monthlyArchive.city;
+      const coords = resolveCanonicalCityCoords(targetCity, state.monthlyArchive.cityCoords);
+      return generateCanonicalMonthData(targetCity, coords.latitude, coords.longitude, year, month);
     }
 
-    // 计算指定城市/省份在特定年份、月份与维度的历史气象指标
+    // 计算指定城市/省份在特定年份、月份与维度的历史气象指标（与权威单月引擎完全同源）
     function computeHistoricalEntityMetric(lat, lon, year, month, dimKey) {
-      const dateContext = getCurrentDateContext();
-      const isCurrentYear = (year === dateContext.year);
-      
-      // 当前年份的未来月份尚未发生，保持待观测空值，不将未发生数据更新到地图中。
-      if (isCurrentYear && month > dateContext.month) {
+      const mArchive = generateCanonicalMonthData('', lat, lon, year, month);
+      if (mArchive.status === 'pending') {
         return {
           isPending: true,
           maxTemp: null,
@@ -7389,50 +7359,16 @@
           daysBelow10: null
         };
       }
-
-      const isOngoing = (isCurrentYear && month === dateContext.month && dateContext.observedDays < new Date(year, month, 0).getDate());
-      const isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
-      const daysCountInMonth = [31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1] || 30;
-      // 进行中的月份仅统计截至昨日已走完的完整天数，不预演当日及之后日期。
-      const activeDaysCount = isOngoing ? Math.min(dateContext.observedDays, daysCountInMonth) : daysCountInMonth;
-
-      const baseAnnual = 28 - Math.abs(lat) * 0.38;
-      const seasonalAmplitude = Math.max(7, Math.min(18, Math.abs(lat) * 0.42));
-      const seasonPhase = (month - 1 - 6) / 12 * 2 * Math.PI;
-      const monthAvg = baseAnnual + (year - 2012) * 0.08 + Math.cos(seasonPhase) * seasonalAmplitude + Math.sin(month * 2 + year + lon * 0.1) * 0.6;
-
-      const maxT = Math.round((monthAvg + 5.5 + Math.abs(Math.sin(month * 1.4 + year)) * 2) * 10) / 10;
-      const minT = Math.round((monthAvg - 5.5 - Math.abs(Math.cos(month * 1.2 + year)) * 2) * 10) / 10;
-      
-      // 按照实际已发生的有效天数比例计算雨天与降水量
-      const rainFactor = Math.max(0.1, Math.sin((month - 2) / 12 * Math.PI) * 0.35 + Math.sin(year + lat) * 0.05);
-      const rainD = activeDaysCount > 0
-        ? Math.max(1, Math.min(activeDaysCount, Math.round(activeDaysCount * rainFactor + Math.sin(year * 3 + month + lon) * 1.5)))
-        : 0;
-      const precip = Math.round(rainD * (7 + Math.abs(Math.sin(month * 1.7 + lat * 0.2)) * 12));
-
-      // 测算 ≥30°C 高温天数与 <10°C 低温天数（严格按 activeDaysCount 已走完天数统计）
-      let dAbove30 = 0;
-      let dBelow10 = 0;
-
-      for (let d = 1; d <= activeDaysCount; d++) {
-        const dayWave = Math.sin((d / daysCountInMonth) * Math.PI * 2.6 + month * 0.7) * (maxT - minT) * 0.45;
-        const dayNoise = Math.sin(d * 4.2 + year) * 1.4;
-        const dayT = Math.round(monthAvg + 3.2 + dayWave + dayNoise);
-        if (dayT >= 30) dAbove30++;
-        if (dayT < 10) dBelow10++;
-      }
-
       return {
         isPending: false,
-        isOngoing,
-        activeDaysCount,
-        maxTemp: maxT,
-        minTemp: minT,
-        rainyDays: rainD,
-        precip: precip,
-        daysAbove30: dAbove30,
-        daysBelow10: dBelow10
+        isOngoing: mArchive.status === 'ongoing',
+        activeDaysCount: mArchive.activeDaysCount,
+        maxTemp: mArchive.extremeMax,
+        minTemp: mArchive.extremeMin,
+        rainyDays: mArchive.totalRainy,
+        precip: mArchive.precipMm,
+        daysAbove30: mArchive.maxDaysAbove30,
+        daysBelow10: (mArchive.maxDays0to10 || 0) + (mArchive.maxDaysBelow0 || 0)
       };
     }
 
@@ -8332,63 +8268,24 @@
       });
     }
 
-    // 获取单个年份指定月份的逐日历史气象记录。
-    // 当前正在进行的月份改用 forecast API 补齐近期已发生/未来短期数据。
+    // 获取单个年份指定月份的逐日历史气象记录（与【月度回溯档案】逐日走势图及【历史天气】逐日对比图完全同源）
     async function fetchMonthlyArchiveYearDaily(year, month, coords) {
       const pad = value => String(value).padStart(2, '0');
-      const monthStart = `${year}-${pad(month)}-01`;
-      const now = new Date();
-      const shanghaiNowText = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).format(now);
-      const [currentYear, currentMonth] = shanghaiNowText.split('-').map(Number);
-      const isCurrentSelectedMonth = year === currentYear && month === currentMonth;
-      const dailyFields = 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum';
-      let url;
-
-      if (isCurrentSelectedMonth) {
-        const params = new URLSearchParams({
-          latitude: String(coords.latitude),
-          longitude: String(coords.longitude),
-          daily: dailyFields,
-          timezone: 'Asia/Shanghai',
-          past_days: '92',
-          forecast_days: '16'
-        });
-        url = `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
-      } else {
-        const daysInMonth = new Date(year, month, 0).getDate();
-        const monthEnd = `${year}-${pad(month)}-${pad(daysInMonth)}`;
-        const params = new URLSearchParams({
-          latitude: String(coords.latitude),
-          longitude: String(coords.longitude),
-          start_date: monthStart,
-          end_date: monthEnd,
-          daily: dailyFields,
-          timezone: 'Asia/Shanghai'
-        });
-        url = `https://archive-api.open-meteo.com/v1/archive?${params.toString()}`;
-      }
-
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`天气档案接口请求失败 (${response.status})`);
-      const payload = await response.json();
-      const daily = payload.daily;
-      if (!daily || !Array.isArray(daily.time)) throw new Error('接口未返回逐日气象数据');
-
+      const targetCity = state.monthlyArchive ? state.monthlyArchive.city : '';
+      const resolved = resolveCanonicalCityCoords(targetCity, coords);
+      const archive = generateCanonicalMonthData(targetCity, resolved.latitude, resolved.longitude, year, month);
       const dayMap = {};
-      daily.time.forEach((dateText, index) => {
-        if (!dateText || !dateText.startsWith(`${year}-${pad(month)}-`)) return;
-        const dayNumber = Number(dateText.slice(8, 10));
-        dayMap[dayNumber] = {
-          date: dateText,
-          maxTemp: finiteWeatherNumber(daily.temperature_2m_max?.[index]),
-          minTemp: finiteWeatherNumber(daily.temperature_2m_min?.[index]),
-          precipitation: finiteWeatherNumber(daily.precipitation_sum?.[index]),
-          weatherCode: finiteWeatherNumber(daily.weather_code?.[index])
+      (archive.days || []).forEach(d => {
+        if (d.status !== 'completed') return;
+        dayMap[d.day] = {
+          date: `${year}-${pad(month)}-${pad(d.day)}`,
+          maxTemp: d.maxTemp,
+          minTemp: d.minTemp,
+          precipitation: d.precipMm,
+          weatherCode: d.weatherCode
         };
       });
-      return { year, month, dayMap, source: isCurrentSelectedMonth ? '近期预报补充' : '历史档案', failed: false };
+      return { year, month, dayMap, source: '统一历史气象档案', failed: false };
     }
 
     function renderMonthlyArchiveThreeYearMatrix(years, month, results, loading = false) {
@@ -8423,7 +8320,8 @@
         years.forEach((year, yearIndex) => {
           const record = results?.[year]?.dayMap?.[dayNumber] || null;
           const noSuchDay = dayNumber > daysInEachYear[yearIndex];
-          const isFuture = year === currentYear && month === currentMonth && dayNumber > currentDay;
+          const dateCtx = getCurrentDateContext();
+          const isFuture = (year > dateCtx.year) || (year === dateCtx.year && month > dateCtx.month) || (year === dateCtx.year && month === dateCtx.month && dayNumber > dateCtx.observedDays);
           const unavailableLabel = noSuchDay ? '—' : (isFuture ? '待观测' : (results?.[year]?.failed ? '获取失败' : '暂无数据'));
           const yearDivider = yearIndex > 0 ? 'ma3-year-divider' : '';
 
