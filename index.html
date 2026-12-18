@@ -330,328 +330,793 @@
 
   
 
-    /* 登录封面：浅色高规格商务气象风格。此处仅限定 #loginCover，避免污染全站。 */
+    /* 登录封面：参照 SkyPulse 气象视界宽幅双栏舞台风格 + 3张气象矢量图表微卡片（仅限定 #loginCover，不污染全站） */
     #loginCover.login-cover-light {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 100;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
       overflow-y: auto;
       isolation: isolate;
       color: #0f172a !important;
-      background: linear-gradient(132deg, #f8fafc 0%, #eff6ff 48%, #e0f2fe 100%) !important;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(99, 102, 241, 0.10) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.12) 0%, transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.11) 0%, transparent 52%),
+        linear-gradient(135deg, #f3f6ff 0%, #eef4ff 48%, #e6f4ff 100%) !important;
       -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
     }
-    #loginCover .login-card {
-      width: 100%;
-      max-width: 28rem;
-      border-radius: 1.5rem;
-      padding: 1.75rem 2rem;
-      position: relative;
+    #loginCover.login-cover-light.hidden {
+      display: none !important;
     }
     #loginCover .login-weather-art {
-      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-      background: linear-gradient(132deg, #f8fafc 0%, #eff6ff 52%, #e0f2fe 100%);
-    }
-    #loginCover .login-weather-art svg { display: block; width: 100%; height: 100%; }
-    #loginCover .login-card {
-      z-index: 5;
-      color: #0f172a !important;
-      background: rgba(255, 255, 255, .84) !important;
-      border: 1px solid rgba(255, 255, 255, .92) !important;
-      box-shadow: 0 28px 80px rgba(51, 90, 128, .18), 0 8px 24px rgba(51, 90, 128, .08) !important;
-      -webkit-backdrop-filter: blur(28px) saturate(145%);
-      backdrop-filter: blur(28px) saturate(145%);
-    }
-    #loginCover .login-card::before {
-      content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(14, 165, 233, .42), transparent);
-      pointer-events: none;
-    }
-    #loginCover .login-card h2 { color: #0f2742 !important; letter-spacing: -.035em; }
-    #loginCover .login-card p { color: #64748b !important; }
-    #loginCover .login-card .text-white,
-    #loginCover .login-card [class*="text-white/"] { color: #475569 !important; }
-    #loginCover .login-card .login-brand-icon {
-      color: #ffffff !important;
-      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 58%, #4f46e5 100%) !important;
-      box-shadow: 0 12px 26px rgba(37, 99, 235, .22) !important;
-      border: 1px solid rgba(255, 255, 255, .8);
-      ring-color: rgba(14, 165, 233, .14) !important;
-    }
-    #loginCover .login-card-chip {
-      color: #0369a1 !important; background: rgba(224, 242, 254, .9) !important;
-      border: 1px solid rgba(125, 211, 252, .72) !important;
-    }
-    #loginCover .login-card label { color: #334155 !important; }
-    #loginCover .login-card label i { color: #0284c7 !important; }
-    #loginCover #loginAccountSelect,
-    #loginCover #loginPasswordInput {
-      appearance: auto;
-      -webkit-appearance: auto;
-      width: 100%; color: #0f172a !important; background: rgba(255, 255, 255, .94) !important;
-      border: 1px solid #cbd5e1 !important; border-radius: 12px;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, .025);
-    }
-    #loginCover #loginAccountSelect { padding-right: 2.4rem; }
-    #loginCover #loginAccountSelect:focus,
-    #loginCover #loginPasswordInput:focus {
-      border-color: #38bdf8 !important; outline: 3px solid rgba(56, 189, 248, .16) !important;
-      box-shadow: 0 0 0 1px rgba(14, 165, 233, .08) !important;
-    }
-    #loginCover #loginAccountSelect option { color: #0f172a !important; background: #ffffff !important; }
-    #loginCover #loginPasswordInput::placeholder,
-    #loginCover #regAccountInput::placeholder,
-    #loginCover #regRoleInput::placeholder,
-    #loginCover #regPasswordInput::placeholder,
-    #loginCover #regPasswordConfirmInput::placeholder { color: #94a3b8 !important; opacity: 1; }
-    #loginCover .login-light-input {
-      width: 100%; color: #0f172a !important; background: rgba(255, 255, 255, .94) !important;
-      border: 1px solid #cbd5e1 !important; border-radius: 12px;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, .025);
-    }
-    #loginCover .login-light-input:focus {
-      border-color: #38bdf8 !important; outline: 3px solid rgba(56, 189, 248, .16) !important;
-      box-shadow: 0 0 0 1px rgba(14, 165, 233, .08) !important;
-    }
-    #loginCover .login-tab-group {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px;
-      border-radius: 14px; background: #f1f5f9; border: 1px solid #e2e8f0;
-    }
-    #loginCover .login-tab-btn {
-      padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      color: #64748b !important; background: transparent; transition: all .2s ease;
-    }
-    #loginCover .login-tab-btn.active {
-      color: #0369a1 !important; background: #ffffff !important;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, .08);
-    }
-    #loginCover #registerSubmitBtn {
-      color: #ffffff !important;
-      background: linear-gradient(100deg, #0ea5e9 0%, #0284c7 55%, #2563eb 100%) !important;
-      box-shadow: 0 10px 22px rgba(14, 165, 233, .22) !important;
-    }
-    #loginCover #registerSubmitBtn:hover { filter: brightness(1.06); }
-    #loginCover .intel-retail-tag {
-      display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
-      padding: 3px 8px; border-radius: 999px; font-size: 9px; font-weight: 700;
-      background: rgba(14, 165, 233, .10); color: #0369a1; border: 1px solid rgba(56, 189, 248, .28);
-    }
-    #loginCover #togglePasswordBtn { color: #64748b !important; }
-    #loginCover #togglePasswordBtn:hover { color: #0284c7 !important; }
-    #loginCover #loginErrorTip { color: #be123c !important; background: rgba(255, 241, 242, .94) !important; border-color: #fecdd3 !important; }
-    #loginCover #loginErrorTip span { color: #be123c !important; }
-    #loginCover #loginSubmitBtn {
-      color: #ffffff !important;
-      background: linear-gradient(100deg, #0284c7 0%, #2563eb 55%, #4f46e5 100%) !important;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, .2) !important;
-    }
-    #loginCover #loginSubmitBtn:hover { filter: brightness(1.06); }
-    #loginCover .login-card .border-t { border-color: #e2e8f0 !important; }
-
-    /* 浮动微型气象情报徽章 */
-    #loginCover .login-intel-badge {
-      position: fixed; z-index: 2; width: 250px; padding: 14px 15px 12px;
-      border: 1px solid rgba(148, 163, 184, .27); border-radius: 15px;
-      background: rgba(255, 255, 255, .66); color: #334155;
-      box-shadow: 0 12px 36px rgba(51, 90, 128, .07), inset 0 1px rgba(255,255,255,.95);
-      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-      pointer-events: none; font-variant-numeric: tabular-nums;
-    }
-    #loginCover .login-intel-tl { top: 28px; left: 28px; }
-    #loginCover .login-intel-tr { top: 28px; right: 28px; }
-    #loginCover .login-intel-bl { bottom: 28px; left: 28px; }
-    #loginCover .login-intel-br { bottom: 28px; right: 28px; }
-    #loginCover .intel-overline { display: flex; align-items: center; gap: 7px; color: #64748b; font: 800 9px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .105em; }
-    #loginCover .intel-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,.11); }
-    #loginCover .intel-dot-blue { background: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,.1); }
-    #loginCover .intel-dot-green { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.1); }
-    #loginCover .intel-dot-amber { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.1); }
-    #loginCover .login-intel-badge strong { display: block; margin-top: 9px; color: #193b59; font-size: 12px; font-weight: 850; letter-spacing: .015em; }
-    #loginCover .intel-detail { margin-top: 5px; color: #73869a; font-size: 10px; line-height: 1.45; }
-    #loginCover .intel-meter { height: 4px; margin-top: 11px; overflow: hidden; border-radius: 99px; background: #e2e8f0; }
-    #loginCover .intel-meter span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #38bdf8, #2563eb); }
-    #loginCover .intel-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; color: #94a3b8; font: 700 8px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
-    #loginCover .intel-models { display: flex; align-items: center; gap: 8px; margin-top: 11px; }
-    #loginCover .intel-models span { padding: 4px 7px; border-radius: 6px; border: 1px solid #dbeafe; background: #eff6ff; color: #1d4ed8; font: 800 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
-    #loginCover .intel-models i { width: 28px; height: 1px; background: linear-gradient(90deg, #60a5fa, #a5b4fc); }
-    #loginCover .intel-sensor-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-    #loginCover .intel-sensor-list span { padding: 3px 6px; border-radius: 5px; background: #ecfdf5; border: 1px solid #d1fae5; color: #047857; font-size: 9px; }
-    #loginCover .intel-isobars { display: flex; gap: 5px; margin-top: 10px; align-items: center; }
-    #loginCover .intel-isobars span { padding: 3px 5px; border-radius: 5px; background: #f0f9ff; border: 1px solid #dbeafe; color: #0369a1; font: 800 9px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
-    #loginCover .intel-isobars small { font-size: 7px; font-weight: 600; }
-    @media (max-width: 1050px) {
-      #loginCover .login-intel-badge { width: 218px; padding: 12px; }
-      #loginCover .login-intel-tl { left: 16px; }
-      #loginCover .login-intel-tr { right: 16px; }
-      #loginCover .login-intel-bl { left: 16px; }
-      #loginCover .login-intel-br { right: 16px; }
-    }
-    @media (max-width: 850px) {
-      #loginCover .login-intel-badge { display: none; }
-      #loginCover .login-weather-art svg { opacity: .78; }
-      #loginCover .login-card { margin: 18px 0; }
-    }
-    @media (max-width: 480px) {
-      #loginCover { padding: 14px !important; align-items: center; }
-      #loginCover .login-card { padding: 24px 20px !important; border-radius: 23px !important; }
-      #loginCover .login-card h2 { font-size: 22px; }
-      #loginCover .login-weather-art svg { width: 150%; max-width: none; transform: translateX(-12%); }
-    }
-    /* 登录封面增强：浅色调 3D 立体感、跳动线条与动态粒子 */
-    #loginCover .login-perspective-floor {
       position: fixed;
-      left: -40%;
-      right: -40%;
-      bottom: -30%;
-      height: 74%;
-      z-index: 1;
-      background-image:
-        linear-gradient(to right, rgba(14, 165, 233, 0.20) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(14, 165, 233, 0.20) 1px, transparent 1px);
-      background-size: 48px 48px;
-      transform: perspective(650px) rotateX(65deg);
-      transform-origin: center top;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 32%, rgba(0, 0, 0, 0.96) 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 32%, rgba(0, 0, 0, 0.96) 100%);
-      animation: loginGridScroll 14s linear infinite;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 0;
+      overflow: hidden;
       pointer-events: none;
     }
-    @keyframes loginGridScroll {
-      0% { background-position: 0 0; }
-      100% { background-position: 0 48px; }
+    #loginCover .login-weather-art svg {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
     #loginParticlesCanvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       z-index: 1;
       pointer-events: none;
     }
-    #loginCover .login-shoot-h {
-      position: fixed;
-      z-index: 2;
-      height: 1.5px;
-      width: 190px;
-      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.85), rgba(2, 132, 199, 0.95), transparent);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
-      animation: loginShootH 6.2s linear infinite;
-      pointer-events: none;
-    }
-    #loginCover .login-shoot-v {
-      position: fixed;
-      z-index: 2;
-      width: 1.5px;
-      height: 150px;
-      background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.85), rgba(2, 132, 199, 0.95), transparent);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
-      animation: loginShootV 7.4s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes loginShootH {
-      0% { transform: translateX(-240px); opacity: 0; }
-      15% { opacity: 0.92; }
-      85% { opacity: 0.92; }
-      100% { transform: translateX(115vw); opacity: 0; }
-    }
-    @keyframes loginShootV {
-      0% { transform: translateY(-190px); opacity: 0; }
-      15% { opacity: 0.88; }
-      85% { opacity: 0.88; }
-      100% { transform: translateY(115vh); opacity: 0; }
-    }
-    @keyframes loginJumpBar {
-      0%, 100% { transform: scaleY(0.24); opacity: 0.42; }
-      50% { transform: scaleY(1); opacity: 0.96; }
-    }
-    #loginCover .login-jump-bar {
-      transform-origin: bottom center;
-      animation: loginJumpBar 1.15s ease-in-out infinite;
-    }
-    @keyframes loginOrbitSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes loginOrbitSpinRev {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-    #loginCover .login-orbit-ring {
-      animation: loginOrbitSpin 16s linear infinite;
-    }
-    #loginCover .login-orbit-ring-rev {
-      animation: loginOrbitSpinRev 10s linear infinite;
-    }
-    @keyframes loginScanSweep {
-      0% { transform: translateX(-100%); opacity: 0; }
-      30% { opacity: 0.95; }
-      70% { opacity: 0.95; }
-      100% { transform: translateX(220%); opacity: 0; }
-    }
-    #loginCover .login-scan-beam {
-      animation: loginScanSweep 3.8s ease-in-out infinite;
-    }
-    #loginCover .login-3d-scene {
+    /* 外层大舞台容器（圆角大白卡 + 四角蓝紫渐变弧线框标） */
+    #loginCover .login-stage-wrap {
       position: relative;
       z-index: 5;
-      perspective: 1150px;
       width: 100%;
-      max-width: 28rem;
+      max-width: 1180px;
+      margin: auto;
+      perspective: 1400px;
     }
-    #loginCover .login-card {
-      overflow: visible !important;
+    #loginCover .login-stage-board {
+      position: relative;
+      width: 100%;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.88) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+      box-shadow:
+        0 34px 90px -18px rgba(59, 91, 173, 0.18),
+        0 14px 36px -10px rgba(14, 165, 233, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      backdrop-filter: blur(26px) saturate(150%);
+      padding: 44px 48px;
+      overflow: visible;
       transform-style: preserve-3d;
-      transition: transform 0.16s ease-out, box-shadow 0.25s ease !important;
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+    }
+    #loginCover .login-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 38px;
+      align-items: center;
+    }
+    /* 四角彩色弧形边框修饰 */
+    #loginCover .stage-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 8;
+    }
+    #loginCover .stage-corner-tl {
+      top: -1.5px;
+      left: -1.5px;
+      border-top: 3px solid #6366f1;
+      border-left: 3px solid #6366f1;
+      border-top-left-radius: 34px;
+    }
+    #loginCover .stage-corner-tr {
+      top: -1.5px;
+      right: -1.5px;
+      border-top: 3px solid #06b6d4;
+      border-right: 3px solid #06b6d4;
+      border-top-right-radius: 34px;
+    }
+    #loginCover .stage-corner-bl {
+      bottom: -1.5px;
+      left: -1.5px;
+      border-bottom: 3px solid #06b6d4;
+      border-left: 3px solid #06b6d4;
+      border-bottom-left-radius: 34px;
+    }
+    #loginCover .stage-corner-br {
+      bottom: -1.5px;
+      right: -1.5px;
+      border-bottom: 3px solid #6366f1;
+      border-right: 3px solid #6366f1;
+      border-bottom-right-radius: 34px;
+    }
+    /* 顶部胶囊徽章 */
+    #loginCover .hero-engine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.07);
+      color: #4f46e5;
+      font: 800 11px/1.2 'Plus Jakarta Sans', ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    #loginCover .hero-engine-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: #4f46e5;
+    }
+    /* 主标题与渐变文字 */
+    #loginCover .hero-brand-title {
+      font-size: clamp(1.95rem, 3.1vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      margin: 18px 0 0 0;
+    }
+    #loginCover .hero-brand-gradient {
+      background: linear-gradient(92deg, #4f46e5 0%, #2563eb 42%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    #loginCover .hero-brand-subtitle {
+      font-size: clamp(1.18rem, 1.95vw, 1.56rem);
+      font-weight: 800;
+      color: #1e293b;
+      letter-spacing: -0.015em;
+      margin-top: 10px;
+    }
+    #loginCover .hero-brand-desc {
+      margin: 14px 0 0 0;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #64748b;
+      max-width: 615px;
+    }
+    #loginCover .hero-brand-desc strong.hl-indigo {
+      color: #4f46e5;
+      font-weight: 700;
+    }
+    #loginCover .hero-brand-desc strong.hl-dark {
+      color: #1e293b;
+      font-weight: 700;
+    }
+    /* 实时气象×零售要素微指标快览条 */
+    #loginCover .weather-element-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    #loginCover .weather-el-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9.5px;
+      border-radius: 10px;
+      background: rgba(248, 250, 252, 0.94);
+      border: 1px solid #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    #loginCover .weather-el-chip svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    /* 左下角 3 张矢量气象微图表展示卡 */
+    #loginCover .hero-mini-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    #loginCover .hero-mini-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.92);
+      border-radius: 22px;
+      padding: 16px 16px 14px;
       box-shadow:
-        0 34px 72px -14px rgba(14, 116, 144, 0.24),
-        0 14px 32px -8px rgba(37, 99, 235, 0.15),
-        0 0 0 1px rgba(56, 189, 248, 0.26),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.98) !important;
+        0 16px 36px -10px rgba(59, 91, 173, 0.10),
+        0 4px 12px -2px rgba(15, 23, 42, 0.04);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 172px;
     }
-    #loginCover .login-3d-backplate-1 {
-      transform: translateZ(-28px) translateY(12px) scale(0.955);
-      box-shadow: 0 24px 46px -12px rgba(2, 132, 199, 0.16);
+    #loginCover .hero-mini-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow:
+        0 22px 44px -10px rgba(79, 70, 229, 0.16),
+        0 6px 16px -4px rgba(14, 165, 233, 0.10);
     }
-    #loginCover .login-3d-backplate-2 {
-      transform: translateZ(-56px) translateY(24px) scale(0.91);
-      box-shadow: 0 24px 46px -12px rgba(14, 116, 144, 0.11);
+    #loginCover .mini-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
-    #loginCover .login-3d-pop-sm { transform: translateZ(18px); }
-    #loginCover .login-3d-pop { transform: translateZ(34px); }
+    #loginCover .mini-card-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1e293b;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    #loginCover .mini-card-tag {
+      padding: 2.5px 8px;
+      border-radius: 7px;
+      font: 800 10px/1.3 'Plus Jakarta Sans', ui-monospace, SFMono-Regular, monospace;
+      white-space: nowrap;
+    }
+    #loginCover .mini-tag-indigo {
+      background: #eef2ff;
+      color: #4f46e5;
+      border: 1px solid #e0e7ff;
+    }
+    #loginCover .mini-tag-emerald {
+      background: #ecfdf5;
+      color: #10b981;
+      border: 1px solid #d1fae5;
+    }
+    #loginCover .mini-tag-cyan {
+      background: #ecfeff;
+      color: #0891b2;
+      border: 1px solid #cffafe;
+    }
+    #loginCover .mini-card-chart {
+      margin: 10px 0 8px;
+      height: 76px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #loginCover .mini-card-chart svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    #loginCover .mini-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font: 800 10px/1.2 'Plus Jakarta Sans', ui-monospace, SFMono-Regular, monospace;
+      color: #94a3b8;
+      letter-spacing: 0.02em;
+      padding-top: 4px;
+      white-space: nowrap;
+    }
+    #loginCover .mini-foot-emerald { color: #10b981; font-weight: 800; }
+    #loginCover .mini-foot-indigo { color: #4f46e5; font-weight: 800; }
+    #loginCover .mini-foot-cyan { color: #0284c7; font-weight: 800; }
+    /* 右栏：工作台安全认证卡片 */
+    #loginCover .login-card {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 410px;
+      margin-left: auto;
+      color: #0f172a !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(226, 232, 240, 0.95) !important;
+      border-radius: 26px !important;
+      padding: 32px 30px 26px !important;
+      box-shadow:
+        0 26px 65px -12px rgba(59, 91, 173, 0.18),
+        0 8px 24px -6px rgba(15, 23, 42, 0.06) !important;
+      overflow: hidden !important;
+    }
+    #loginCover .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #4f46e5 0%, #3b82f6 50%, #06b6d4 100%);
+      pointer-events: none;
+    }
+    #loginCover .login-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    #loginCover .login-card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #loginCover .login-card h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a !important;
+      letter-spacing: -0.025em;
+    }
+    #loginCover .login-card p {
+      margin: 3px 0 0 0;
+      font-size: 12px;
+      color: #64748b !important;
+    }
+    #loginCover .login-brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 55%, #06b6d4 100%) !important;
+      box-shadow: 0 10px 22px -4px rgba(79, 70, 229, 0.38) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #loginCover .login-brand-icon svg {
+      width: 24px;
+      height: 24px;
+      color: #ffffff;
+    }
+    #loginCover .login-canvas-badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #f5f3ff;
+      border: 1px solid #e0e7ff;
+      color: #4f46e5;
+      font: 800 10px/1.2 'Plus Jakarta Sans', ui-monospace, SFMono-Regular, monospace;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    #loginCover .login-field-group {
+      margin-bottom: 18px;
+    }
+    #loginCover .login-card label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: #334155 !important;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    #loginCover .login-field-hint {
+      font-size: 11px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    #loginCover .login-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    #loginCover .login-input-icon-left {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #6366f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #loginCover .login-input-icon-right {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #loginCover #loginAccountSelect,
+    #loginCover #loginPasswordInput {
+      width: 100%;
+      color: #0f172a !important;
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 14px !important;
+      font-size: 13.5px !important;
+      font-weight: 600;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.02) !important;
+      transition: all 0.2s ease !important;
+      outline: none;
+    }
+    #loginCover #loginAccountSelect {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 13px 38px 13px 38px !important;
+      cursor: pointer;
+    }
+    #loginCover #loginPasswordInput {
+      padding: 13px 40px 13px 38px !important;
+    }
+    #loginCover #loginAccountSelect:focus,
+    #loginCover #loginPasswordInput:focus {
+      background: #ffffff !important;
+      border-color: #6366f1 !important;
+      outline: 3px solid rgba(99, 102, 241, 0.14) !important;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08) !important;
+    }
+    #loginCover #loginAccountSelect option {
+      color: #0f172a !important;
+      background: #ffffff !important;
+      font-weight: 600;
+    }
+    #loginCover #loginPasswordInput::placeholder {
+      color: #94a3b8 !important;
+      font-weight: 500;
+      opacity: 1;
+    }
+    #loginCover #togglePasswordBtn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8 !important;
+      background: transparent;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #loginCover #togglePasswordBtn:hover {
+      color: #4f46e5 !important;
+    }
+    #loginCover #loginErrorTip {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #be123c !important;
+      background: rgba(255, 241, 242, 0.96) !important;
+      border: 1px solid #fecdd3 !important;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #loginCover #loginErrorTip.hidden {
+      display: none !important;
+    }
+    #loginCover #loginErrorTip span {
+      color: #be123c !important;
+    }
     #loginCover #loginSubmitBtn {
-      transform: translateZ(26px);
-      box-shadow:
-        0 12px 24px -6px rgba(37, 99, 235, 0.42),
-        0 4px 0 0 #1e40af,
-        inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease !important;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+      color: #ffffff !important;
+      background: linear-gradient(92deg, #4f46e5 0%, #2563eb 52%, #06b6d4 100%) !important;
+      border: none;
+      border-radius: 14px !important;
+      padding: 14px 20px !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.42) !important;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease !important;
     }
     #loginCover #loginSubmitBtn:hover {
-      transform: translateZ(26px) translateY(-1px);
-      box-shadow:
-        0 16px 30px -6px rgba(37, 99, 235, 0.48),
-        0 5px 0 0 #1e40af,
-        inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px -6px rgba(37, 99, 235, 0.50) !important;
     }
     #loginCover #loginSubmitBtn:active {
-      transform: translateZ(26px) translateY(2px);
-      box-shadow:
-        0 4px 10px -4px rgba(37, 99, 235, 0.35),
-        0 1px 0 0 #1e40af !important;
+      transform: translateY(1px);
     }
-    #loginCover .login-intel-badge {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 16px 38px rgba(30, 64, 100, 0.11), inset 0 1px rgba(255,255,255,.95);
+    #loginCover .login-card-footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    #loginCover .login-ssl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    #loginCover .login-ssl-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    #loginCover .login-tech-tags {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    @media (max-width: 1024px) {
+      #loginCover .login-stage-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      #loginCover .login-stage-board {
+        padding: 32px 28px;
+      }
+      #loginCover .login-card {
+        max-width: 100%;
+        margin: 0;
+      }
+    }
+    @media (max-width: 768px) {
+      #loginCover .hero-mini-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      #loginCover .login-stage-board {
+        padding: 24px 18px;
+        border-radius: 24px;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
-      #loginCover *, #loginCover *::before, #loginCover *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      #loginCover *, #loginCover *::before, #loginCover *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
+    /* 省份各地级市未来N天天气趋势热力图（紧凑矩阵样式，仅限定 #provinceCityHeatmapSection，不污染其他模块） */
+    #provinceCityHeatmapSection {
+      position: relative;
+    }
+    #provinceCityHeatmapSection .prov-hm-shell {
+      overflow: auto;
+      max-width: 100%;
+      max-height: 460px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+    #provinceCityHeatmapSection .prov-hm-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: max-content;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    #provinceCityHeatmapSection .prov-hm-table th,
+    #provinceCityHeatmapSection .prov-hm-table td {
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      text-align: center;
+      vertical-align: middle;
+      padding: 2px 2px;
+    }
+    #provinceCityHeatmapSection .prov-hm-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      background: #eaf2fb;
+      color: #1e3a5f;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 44px;
+      padding: 4px 3px;
+      line-height: 1.2;
+    }
+    #provinceCityHeatmapSection .prov-hm-table .prov-hm-city-sticky {
+      position: sticky;
+      left: 0;
+      z-index: 8;
+      min-width: 88px;
+      width: 88px;
+      background: #f8fafc;
+      color: #0f172a;
+      text-align: left;
+      padding: 3px 7px;
+      border-right: 1.5px solid #cbd5e1;
+      font-weight: 800;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    #provinceCityHeatmapSection .prov-hm-table thead .prov-hm-city-sticky {
+      z-index: 16;
+      background: #dce9f8;
+    }
+    #provinceCityHeatmapSection .prov-hm-table .prov-hm-summary-sticky {
+      position: sticky;
+      left: 88px;
+      z-index: 7;
+      min-width: 68px;
+      width: 68px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 4px;
+      border-right: 1.5px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    #provinceCityHeatmapSection .prov-hm-table thead .prov-hm-summary-sticky {
+      z-index: 15;
+      background: #dce9f8;
+    }
+    #provinceCityHeatmapSection .prov-hm-cell {
+      padding: 2px !important;
+      position: relative;
+      cursor: default;
+      transition: filter 0.14s ease;
+    }
+    #provinceCityHeatmapSection .prov-hm-cell:hover {
+      filter: brightness(0.94);
+      z-index: 4;
+      box-shadow: inset 0 0 0 1.5px #0f172a;
+    }
+    #provinceCityHeatmapSection .prov-hm-cell-box {
+      border-radius: 4px;
+      padding: 3px 2px;
+      min-height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    #provinceCityHeatmapSection .prov-hm-cell-dual {
+      border-radius: 4px;
+      overflow: hidden;
+      min-height: 29px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    #provinceCityHeatmapSection .prov-hm-dual-top,
+    #provinceCityHeatmapSection .prov-hm-dual-bot {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      padding: 1px 2px;
+    }
+    #provinceCityHeatmapSection .prov-hm-dual-top {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    #provinceCityHeatmapSection .prov-hm-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.82);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22);
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-max {
+      background: #f59e0b;
+      color: #1c1917;
+      border-color: #fbbf24;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-min {
+      background: #0ea5e9;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-both {
+      background: linear-gradient(90deg, #f59e0b 0%, #0ea5e9 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-weather {
+      background: #10b981;
+      color: #ffffff;
+      border-color: #34d399;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-precip {
+      background: #3b82f6;
+      color: #ffffff;
+      border-color: #60a5fa;
+    }
+    #provinceCityHeatmapSection .prov-hm-weather-cell {
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 2px 2px;
+      min-height: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+    #provinceCityHeatmapSection .prov-hm-weather-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    #provinceCityHeatmapSection .prov-hm-legend-bar.precip-scale {
+      background: linear-gradient(90deg, #f1f5f9 0%, #bae6fd 24%, #38bdf8 50%, #2563eb 76%, #5b21b6 100%);
+    }
+    #provinceCityHeatmapSection .prov-hm-select {
+      background: rgba(15, 23, 42, 0.65);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+    #provinceCityHeatmapSection .prov-hm-select option,
+    #provinceCityHeatmapSection .prov-hm-select optgroup {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    #provinceCityHeatmapSection .prov-hm-legend-bar {
+      height: 7px;
+      width: 130px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 22%, #10b981 45%, #f59e0b 72%, #dc2626 100%);
+    }
 
     /* 2026-11 首页横向宽屏布局与距平图 */
     .city-live-horizontal-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:stretch; }
@@ -1254,6 +1719,80 @@
           </div>
           <div id="regionCitiesSmallMultiplesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             <div class="text-xs text-white/50 py-4 col-span-full text-center">正在加载区域各城市气温小序列折线图...</div>
+          </div>
+        </div>
+
+        <!-- 新增：动态选择省份各地级市未来 N 天天气趋势热力图（与全国七大区域未来天气矩阵同源预报） -->
+        <div id="provinceCityHeatmapSection" class="rounded-2xl border border-white/15 bg-slate-950/20 p-3 sm:p-4 space-y-3">
+          <!-- 顶部标题与动态控制条 -->
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-amber-400/25 to-sky-500/30 border border-white/20 text-amber-300 text-[11px]">
+                  <i class="fa-solid fa-fire-flame-curved"></i>
+                </span>
+                <h4 id="provinceHeatmapTitle" class="text-sm font-extrabold text-white tracking-tight">
+                  省份各地级市未来 15 天最高 / 最低温趋势热力图
+                </h4>
+                <span id="provinceHeatmapCityCountBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/30">
+                  -- 个地级市
+                </span>
+                <span id="provinceHeatmapSyncStatus" class="text-[10px] text-cyan-200/85 font-medium"></span>
+              </div>
+              <p class="text-[11px] text-white/60 mt-0.5">
+                15天的天气预报精准度较高，15天以上的天气预报数据仅根据历史数据推演，仅供参考。
+              </p>
+            </div>
+
+            <!-- 控件组：省份选择 + 温度维度 + 天数快捷选择 -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1.5">
+                <label for="provinceHeatmapSelect" class="text-[11px] font-bold text-white/75 shrink-0">
+                  <i class="fa-solid fa-location-dot text-amber-300 mr-1"></i>选择省份:
+                </label>
+                <select id="provinceHeatmapSelect" class="prov-hm-select" aria-label="选择省份查看各地级市天气趋势热力图"></select>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10" role="group" aria-label="热力图指标维度">
+                <button type="button" id="provHmMetricBothBtn" class="prov-hm-btn active-both" data-provhm-metric="both">最高 / 最低温</button>
+                <button type="button" id="provHmMetricMaxBtn" class="prov-hm-btn" data-provhm-metric="max">最高温</button>
+                <button type="button" id="provHmMetricMinBtn" class="prov-hm-btn" data-provhm-metric="min">最低温</button>
+                <button type="button" id="provHmMetricWeatherBtn" class="prov-hm-btn" data-provhm-metric="weather">天气状况</button>
+                <button type="button" id="provHmMetricPrecipBtn" class="prov-hm-btn" data-provhm-metric="precip">降水量</button>
+              </div>
+
+              <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10" role="group" aria-label="未来天数快捷选择">
+                <button type="button" class="prov-hm-btn" data-provhm-days="7">7天</button>
+                <button type="button" class="prov-hm-btn" data-provhm-days="10">10天</button>
+                <button type="button" class="prov-hm-btn active" data-provhm-days="15">15天</button>
+                <button type="button" class="prov-hm-btn" data-provhm-days="20">20天</button>
+                <button type="button" class="prov-hm-btn" data-provhm-days="30">30天</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 热力图主体紧凑滚动表格 -->
+          <div class="prov-hm-shell">
+            <table class="prov-hm-table" id="provinceCityHeatmapTable">
+              <thead id="provinceCityHeatmapHead"></thead>
+              <tbody id="provinceCityHeatmapBody">
+                <tr><td class="py-6 text-xs text-slate-500">正在加载省份各地级市未来趋势热力图...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 底部色阶图例与悬停明细 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-white/60">
+            <div id="provinceHeatmapLegendWrap" class="flex items-center gap-2 flex-wrap">
+              <span id="provinceHeatmapLegendTitle" class="font-bold text-white/75">温度色阶:</span>
+              <span id="provinceHeatmapLegendLow" class="text-sky-300 font-semibold">严寒(&le;0°)</span>
+              <div id="provinceHeatmapLegendBar" class="prov-hm-legend-bar" aria-hidden="true"></div>
+              <span id="provinceHeatmapLegendHigh" class="text-rose-300 font-semibold">酷热(&ge;32°)</span>
+              <span id="provinceHeatmapLegendNote" class="text-white/45 ml-1">· 双温模式下单元格上行为最高温、下行为最低温</span>
+            </div>
+            <div id="provinceHeatmapHoverTip" class="text-amber-200/90 font-medium truncate">
+              悬停任意色块查看该地级市当日最高温、最低温与天气状态
+            </div>
           </div>
         </div>
 
@@ -1997,291 +2536,389 @@
 
   </div>
 
-  <!-- 系统专属业务登录封面与登录页面 Cover (浅色天气系统风格 + 辅助鞋服零售决策 + 自定义账号管理) -->
-  <div id="loginCover" class="login-cover-light fixed inset-0 z-[100] flex items-center justify-center transition-all duration-500 overflow-y-auto p-4 sm:p-6">
-    <!-- 浅色专业气象底纹：纯内嵌 SVG（等压线、冷暖锋流线、雷达环、风羽标与晨光云层） -->
+  <!-- 系统专属业务登录封面与登录页面 Cover (参照 SkyPulse 气象视界双栏舞台设计 + 3张气象矢量图表微卡片) -->
+  <div id="loginCover" class="login-cover-light fixed inset-0 z-[100] flex items-center justify-center transition-all duration-500 overflow-y-auto p-4 sm:p-6 lg:p-10">
+    <!-- 浅色蓝紫气象流线、等压线、三维透视网格与天气矢量底纹 -->
     <div class="login-weather-art" aria-hidden="true">
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="presentation" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="loginSkyWash" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f8fafc"/>
-            <stop offset="42%" stop-color="#eaf5fc"/>
-            <stop offset="100%" stop-color="#dbeafe"/>
+            <stop offset="0%" stop-color="#f4f6ff"/>
+            <stop offset="50%" stop-color="#eef4ff"/>
+            <stop offset="100%" stop-color="#e5f4ff"/>
           </linearGradient>
-          <radialGradient id="loginMorningGlow" cx="18%" cy="16%" r="65%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity=".98"/>
-            <stop offset="45%" stop-color="#fef3c7" stop-opacity=".28"/>
-            <stop offset="100%" stop-color="#dbeafe" stop-opacity="0"/>
+          <radialGradient id="loginMorningGlow" cx="15%" cy="18%" r="55%">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.11"/>
+            <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
           </radialGradient>
-          <pattern id="loginLatLonGrid" width="90" height="72" patternUnits="userSpaceOnUse">
-            <path d="M90 0H0V72" fill="none" stroke="#7ba7c9" stroke-width=".8" stroke-opacity=".24"/>
-            <path d="M45 0V72M0 36H90" fill="none" stroke="#7ba7c9" stroke-width=".45" stroke-opacity=".11" stroke-dasharray="2 5"/>
-          </pattern>
+          <radialGradient id="loginRadarFill" cx="86%" cy="82%" r="55%">
+            <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.12"/>
+            <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
           <linearGradient id="loginFlowLine" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#0284c7" stop-opacity=".04"/>
-            <stop offset="48%" stop-color="#0284c7" stop-opacity=".44"/>
-            <stop offset="100%" stop-color="#2563eb" stop-opacity=".06"/>
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.10"/>
+            <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.12"/>
           </linearGradient>
           <linearGradient id="loginWarmFront" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stop-color="#f59e0b" stop-opacity=".04"/>
             <stop offset="50%" stop-color="#f59e0b" stop-opacity=".35"/>
             <stop offset="100%" stop-color="#fb7185" stop-opacity=".06"/>
           </linearGradient>
-          <radialGradient id="loginRadarFill">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity=".15"/>
-            <stop offset="70%" stop-color="#38bdf8" stop-opacity=".05"/>
-            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-          </radialGradient>
+          <pattern id="loginLatLonGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+            <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#6366f1" stroke-width="0.6" stroke-opacity="0.08"/>
+          </pattern>
         </defs>
+
         <rect width="1600" height="900" fill="url(#loginSkyWash)"/>
         <rect width="1600" height="900" fill="url(#loginMorningGlow)"/>
+        <rect width="1600" height="900" fill="url(#loginRadarFill)"/>
         <rect width="1600" height="900" fill="url(#loginLatLonGrid)"/>
-        <!-- 经纬度参考线 -->
-        <g fill="none" stroke="#5688ac" stroke-width=".9" stroke-opacity=".18">
-          <path d="M0 170 C360 210 620 130 880 170 S1320 210 1600 155"/>
-          <path d="M0 360 C350 390 650 320 920 360 S1330 390 1600 345"/>
-          <path d="M0 565 C330 525 650 600 960 555 S1330 525 1600 575"/>
-          <path d="M0 745 C380 705 690 770 1000 730 S1370 700 1600 740"/>
-          <path d="M260 0 C220 250 305 540 270 900"/>
-          <path d="M610 0 C660 240 560 600 625 900"/>
-          <path d="M1000 0 C950 260 1050 570 1005 900"/>
-          <path d="M1360 0 C1410 260 1310 570 1365 900"/>
+
+        <!-- 左下与底部三维透视气象经纬网格线 -->
+        <g stroke="#6366f1" stroke-opacity="0.18" stroke-width="1" fill="none">
+          <path d="M-80 620 L520 920"/>
+          <path d="M-80 690 L380 920"/>
+          <path d="M-80 760 L240 920"/>
+          <path d="M-40 900 L360 640"/>
+          <path d="M80 900 L480 660"/>
+          <path d="M220 900 L600 680"/>
+          <path d="M1260 40 L1660 220"/>
+          <path d="M1380 0 L1660 140"/>
         </g>
-        <!-- 气压等值线：1008—1024 hPa -->
-        <g fill="none" stroke="#4389b5" stroke-width="1.45" stroke-opacity=".31">
-          <path d="M-70 270 C90 165 260 174 370 242 C490 314 580 296 670 220 C775 130 900 145 1000 225 C1090 298 1190 305 1280 244 C1390 168 1500 180 1670 280"/>
-          <path d="M-70 298 C105 208 260 214 366 270 C484 335 577 328 674 255 C776 177 885 180 980 250 C1085 328 1193 336 1293 279 C1401 215 1512 223 1670 315"/>
-          <path d="M-70 324 C106 250 253 254 354 300 C475 356 574 356 674 290 C773 229 865 224 959 279 C1074 345 1190 370 1305 314 C1414 260 1526 266 1670 350"/>
-          <path d="M170 95 C260 35 370 48 425 108 C474 162 467 219 410 249 C350 281 266 268 221 223 C175 177 132 135 170 95Z"/>
-          <path d="M205 112 C278 65 359 75 401 119 C438 159 432 205 390 229 C343 256 282 245 246 211 C211 179 174 138 205 112Z"/>
-          <path d="M1050 660 C1170 555 1325 560 1438 642 C1538 714 1510 814 1403 851 C1275 896 1124 835 1072 755 C1049 720 1030 689 1050 660Z"/>
-          <path d="M1095 683 C1191 602 1313 604 1400 668 C1479 727 1455 794 1378 823 C1278 861 1160 814 1117 750 C1096 719 1080 700 1095 683Z"/>
+
+        <!-- 顶部与四周高空急流虚线轨迹 & 气象节点 -->
+        <g fill="none">
+          <path d="M40 8 L780 95" stroke="#818cf8" stroke-width="2.2" stroke-dasharray="12 12" stroke-opacity="0.38"/>
+          <path d="M1080 95 L1540 12" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10 10" stroke-opacity="0.35"/>
+          <path d="M-40 480 C160 410, 320 450, 480 510 S820 590, 1080 490 S1400 390, 1650 450" stroke="url(#loginFlowLine)" stroke-width="2"/>
+          <path d="M-40 535 C180 465, 340 505, 510 560 S840 640, 1110 540 S1420 440, 1650 505" stroke="url(#loginFlowLine)" stroke-width="1.4" stroke-dasharray="6 6"/>
         </g>
-        <!-- 暖锋与温带气旋光晕 -->
-        <g fill="none" stroke="url(#loginWarmFront)" stroke-width="2" stroke-dasharray="7 6">
-          <path d="M-20 650 C240 590 480 620 710 560 S1180 480 1620 530"/>
+
+        <!-- 背景气象星座节点与风压测站坐标点 -->
+        <g fill="#6366f1" fill-opacity="0.45">
+          <circle cx="48" cy="798" r="3.5"/>
+          <circle cx="145" cy="838" r="2.5"/>
+          <circle cx="96" cy="726" r="2.8"/>
+          <circle cx="1518" cy="755" r="3.5" fill="#06b6d4"/>
+          <circle cx="1465" cy="815" r="2.5" fill="#3b82f6"/>
         </g>
-        <!-- 雷达环与方位刻度 -->
-        <g transform="translate(1285 275)">
-          <circle r="210" fill="url(#loginRadarFill)"/>
-          <g fill="none" stroke="#0284c7" stroke-opacity=".25">
-            <circle r="45" stroke-width="1.2"/><circle r="90" stroke-width="1.1"/>
-            <circle r="135" stroke-width="1.1"/><circle r="180" stroke-width="1.1"/>
-            <circle r="208" stroke-width="1.1" stroke-dasharray="4 7"/>
-            <path d="M-220 0H220M0-220V220M-155-155L155 155M-155 155L155-155" stroke-width=".85" stroke-dasharray="3 6"/>
-          </g>
-          <path d="M0 0L0 -180 A180 180 0 0 1 127 -127Z" fill="#38bdf8" fill-opacity=".12"/>
-          <circle r="5" fill="#0284c7" fill-opacity=".68"/><circle r="2" fill="#ffffff"/>
-          <g fill="#477b9f" font-family="system-ui, sans-serif" font-size="10" letter-spacing="1.4">
-            <text x="-4" y="-230" text-anchor="middle">N</text><text x="230" y="4">E</text>
-            <text x="-4" y="242" text-anchor="middle">S</text><text x="-242" y="4">W</text>
-          </g>
-          <g stroke="#397da5" stroke-opacity=".36" stroke-width="1">
-            <path d="M0-210v10M74-196l-4 10M148-148l-10 10M196-74l-10 4M210 0h-10M196 74l-10-4M148 148l-10-10M74 196l-4-10M0 210v-10M-74 196l4-10M-148 148l10-10M-196 74l10-4M-210 0h10M-196-74l10 4M-148-148l10 10M-74-196l4 10"/>
-          </g>
+
+        <!-- 右上气象雷达同心环与风向标底纹 -->
+        <g transform="translate(1475 155)" stroke="#0ea5e9" stroke-opacity="0.16" fill="none">
+          <circle r="52" stroke-width="1"/>
+          <circle r="88" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle r="124" stroke-width="0.8"/>
+          <path d="M-135 0 H135 M0 -135 V135" stroke-width="0.7" stroke-dasharray="3 5"/>
         </g>
-        <!-- 高空风场流线 -->
-        <g fill="none" stroke="url(#loginFlowLine)" stroke-width="2.3" stroke-linecap="round">
-          <path d="M-40 490 C180 400 315 430 430 478 S660 560 820 480 S1090 385 1260 440 S1490 510 1650 430"/>
-          <path d="M-30 515 C180 430 318 457 443 503 S662 585 836 510 S1088 416 1268 468 S1495 540 1640 462"/>
-          <path d="M-30 540 C182 460 336 485 452 530 S675 612 854 540 S1100 446 1284 495 S1500 566 1640 494"/>
-        </g>
-        <!-- 风羽导向标 -->
-        <g stroke="#2878a8" stroke-width="2" stroke-linecap="round" stroke-opacity=".42" fill="none">
-          <g transform="translate(430 180) rotate(-24)"><path d="M0 0L78 0M59 0L49 -14M48 0L38 -14M37 0L27 -14M78 0L68 12"/></g>
-          <g transform="translate(890 705) rotate(18)"><path d="M0 0L72 0M54 0L44 -13M43 0L33 -13M32 0L22 -13M72 0L62 12"/></g>
-          <g transform="translate(1460 515) rotate(-38)"><path d="M0 0L65 0M49 0L39 -12M38 0L28 -12M65 0L55 11"/></g>
-        </g>
-        <g fill="#3c7397" fill-opacity=".42" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.1">
-          <text x="340" y="88">ISOBAR FIELD / 1008–1024 hPa · SYNOPTIC RETAIL RADAR</text>
-          <text x="340" y="106" font-size="9" letter-spacing="1.8">TEMPERATURE &amp; PRECIPITATION DRIVEN MERCHANDISING</text>
-          <text x="340" y="828">35°N · 110°E  /  SEVEN-REGION CLIMATE &amp; INVENTORY GRID</text>
-          <text x="340" y="846" font-size="9" letter-spacing="1.8">FOOTWEAR &amp; APPAREL NEW RETAIL WEATHER DECISION PLATFORM</text>
+
+        <!-- 矢量天气符号水印装饰（云系、太阳辐射、等压线标识） -->
+        <g transform="translate(95 135)" opacity="0.22" stroke="#4f46e5" stroke-width="1.6" fill="none">
+          <circle cx="24" cy="24" r="10"/>
+          <path d="M24 6 V11 M24 37 V42 M6 24 H11 M37 24 H42 M11 11 L15 15 M33 33 L37 37 M37 11 L33 15 M15 33 L11 37"/>
+          <path d="M28 34 H54 A10 10 0 0 0 54 15 A13 13 0 0 0 30 12 A9 9 0 0 0 28 34 Z" fill="#e0e7ff" fill-opacity="0.5"/>
         </g>
       </svg>
     </div>
 
-    <!-- 3D 透视流动网格地面 + 动态粒子与 3D 线框画布 + 穿梭激光线 -->
-    <div class="login-perspective-floor" aria-hidden="true"></div>
+    <!-- 动态气象粒子连线画布 -->
     <canvas id="loginParticlesCanvas" aria-hidden="true"></canvas>
-    <div class="login-shoot-h" style="top: 19%; left: 0; animation-delay: 0s;" aria-hidden="true"></div>
-    <div class="login-shoot-h" style="top: 78%; left: 0; animation-delay: 3.1s;" aria-hidden="true"></div>
-    <div class="login-shoot-v" style="left: 18%; top: 0; animation-delay: 1.4s;" aria-hidden="true"></div>
-    <div class="login-shoot-v" style="right: 18%; top: 0; animation-delay: 4.2s;" aria-hidden="true"></div>
 
-    <!-- 底部地平线气象脉冲频谱条 -->
-    <div class="hidden sm:flex items-end justify-center gap-1.5 fixed bottom-6 left-1/2 -translate-x-1/2 z-[4] h-9 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-sky-200/80 shadow-md shadow-sky-900/5 pointer-events-none" aria-hidden="true">
-      <span class="text-[9px] font-mono font-bold text-sky-700 mr-1.5 self-center tracking-wider">METEO × RETAIL</span>
-      <span class="login-jump-bar w-1 h-5 rounded-full bg-sky-400" style="animation-delay: 0.05s;"></span>
-      <span class="login-jump-bar w-1 h-6 rounded-full bg-cyan-500" style="animation-delay: 0.22s;"></span>
-      <span class="login-jump-bar w-1 h-4 rounded-full bg-blue-500" style="animation-delay: 0.38s;"></span>
-      <span class="login-jump-bar w-1 h-6 rounded-full bg-amber-400" style="animation-delay: 0.52s;"></span>
-      <span class="login-jump-bar w-1 h-5 rounded-full bg-cyan-400" style="animation-delay: 0.14s;"></span>
-      <span class="login-jump-bar w-1 h-6 rounded-full bg-sky-600" style="animation-delay: 0.42s;"></span>
-      <span class="login-jump-bar w-1 h-4 rounded-full bg-sky-400" style="animation-delay: 0.66s;"></span>
-      <span class="login-jump-bar w-1 h-6 rounded-full bg-cyan-500" style="animation-delay: 0.28s;"></span>
-      <span class="login-jump-bar w-1 h-5 rounded-full bg-blue-500" style="animation-delay: 0.56s;"></span>
-      <span class="login-jump-bar w-1 h-6 rounded-full bg-sky-400" style="animation-delay: 0.12s;"></span>
-    </div>
+    <!-- 居中宽幅双栏主舞台（参照 SkyPulse 气象视界布局） -->
+    <div class="login-stage-wrap">
+      <div id="loginCard3D" class="login-stage-board">
+        <!-- 四角蓝紫/青色弧形框标 -->
+        <div class="stage-corner stage-corner-tl" aria-hidden="true"></div>
+        <div class="stage-corner stage-corner-tr" aria-hidden="true"></div>
+        <div class="stage-corner stage-corner-bl" aria-hidden="true"></div>
+        <div class="stage-corner stage-corner-br" aria-hidden="true"></div>
 
-    <!-- 四角浅色调气象×新零售业务决策情报徽章 -->
-    <div class="login-intel-badge login-intel-tl" aria-hidden="true">
-      <div class="intel-overline"><span class="intel-dot"></span> COLD WAVE &amp; INVENTORY</div>
-      <strong>降温预警 · 秋冬备货决策</strong>
-      <div class="intel-detail">冷空气与昼夜温差预测 → 辅助羽绒/棉服/保暖鞋靴提前加单</div>
-      <div class="intel-meter"><span style="width:84%"></span></div>
-      <div class="intel-retail-tag"><i class="fa-solid fa-temperature-arrow-down"></i> 触发冬装补货与安全库存</div>
-    </div>
-    <div class="login-intel-badge login-intel-tr" aria-hidden="true">
-      <div class="intel-overline"><span class="intel-dot intel-dot-blue"></span> PRECIPITATION &amp; DISPLAY</div>
-      <strong>降水预报 · 陈列与营销联动</strong>
-      <div class="intel-models"><span>ECMWF</span><i></i><span>GFS</span></div>
-      <div class="intel-detail">未来 7/15/30 天降雨概率 → 指导防雨鞋靴/冲锋衣前置陈列</div>
-      <div class="intel-retail-tag"><i class="fa-solid fa-cloud-rain"></i> 线上线下联动主推雨季款</div>
-    </div>
-    <div class="login-intel-badge login-intel-bl" aria-hidden="true">
-      <div class="intel-overline"><span class="intel-dot intel-dot-green"></span> CLIMATE ANOMALY &amp; PRICING</div>
-      <strong>气温距平 · 换季节奏校准</strong>
-      <div class="intel-sensor-list"><span>偏暖监测</span><span>偏冷诊断</span><span>温差带</span></div>
-      <div class="intel-detail">对比常年同期偏高/偏低幅度 → 优化上新窗口与清仓折扣</div>
-      <div class="intel-retail-tag"><i class="fa-solid fa-chart-line"></i> 动态调优季中售罄率</div>
-    </div>
-    <div class="login-intel-badge login-intel-br" aria-hidden="true">
-      <div class="intel-overline"><span class="intel-dot intel-dot-amber"></span> REGIONAL LOGISTICS</div>
-      <strong>七大区热力 · 智慧仓配调拨</strong>
-      <div class="intel-isobars"><span>华北</span><span>华东</span><span>华南</span><span>西南</span><span>西北</span></div>
-      <div class="intel-detail">34 省市气象热力与历史同期回溯 → 辅助跨区调货与履约</div>
-      <div class="intel-retail-tag"><i class="fa-solid fa-truck-fast"></i> 精准匹配区域消费温区</div>
-    </div>
-
-    <!-- 3D 立体登录卡片主体（浅色调气象玻璃卡片） -->
-    <div class="login-3d-scene">
-      <div class="absolute -bottom-8 left-8 right-8 h-10 bg-sky-400/25 blur-2xl rounded-full pointer-events-none"></div>
-      <div id="loginCard3D" class="glass-card login-card rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-white/25 text-white relative transition-all duration-300">
-        <!-- 3D 立体叠层背板 -->
-        <div class="login-3d-backplate-1 absolute inset-0 rounded-3xl bg-sky-50/85 border border-sky-300/60 backdrop-blur-md -z-10 pointer-events-none"></div>
-        <div class="login-3d-backplate-2 absolute inset-0 rounded-3xl bg-cyan-50/65 border border-cyan-300/45 backdrop-blur-sm -z-20 pointer-events-none"></div>
-
-        <!-- 顶部扫描光束 -->
-        <div class="absolute top-0 left-0 right-0 h-[2.5px] rounded-t-3xl overflow-hidden pointer-events-none">
-          <div class="login-scan-beam w-1/3 h-full bg-gradient-to-r from-transparent via-sky-400 to-transparent"></div>
-        </div>
-
-        <!-- 科技 HUD 四角立体框标 -->
-        <div class="absolute -top-1.5 -left-1.5 w-4 h-4 border-t-2 border-l-2 border-sky-500 rounded-tl-md pointer-events-none"></div>
-        <div class="absolute -top-1.5 -right-1.5 w-4 h-4 border-t-2 border-r-2 border-sky-500 rounded-tr-md pointer-events-none"></div>
-        <div class="absolute -bottom-1.5 -left-1.5 w-4 h-4 border-b-2 border-l-2 border-sky-500 rounded-bl-md pointer-events-none"></div>
-        <div class="absolute -bottom-1.5 -right-1.5 w-4 h-4 border-b-2 border-r-2 border-sky-500 rounded-br-md pointer-events-none"></div>
-
-        <!-- 框内顶部 HUD 状态栏 + 跳动频谱线条 -->
-        <div class="login-3d-pop-sm flex items-center justify-between text-[10px] font-mono text-slate-500 mb-4 pb-2.5 border-b border-sky-100">
-          <span class="flex items-center gap-1.5 text-sky-700 font-bold">
-            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
-            METEO × RETAIL // DECISION HUB
-          </span>
-          <div class="flex items-center gap-2">
-            <div class="flex items-end gap-0.5 h-3" aria-hidden="true">
-              <span class="login-jump-bar w-0.5 h-3 bg-sky-400 rounded-full" style="animation-delay: 0.0s;"></span>
-              <span class="login-jump-bar w-0.5 h-2.5 bg-cyan-500 rounded-full" style="animation-delay: 0.2s;"></span>
-              <span class="login-jump-bar w-0.5 h-3 bg-blue-500 rounded-full" style="animation-delay: 0.4s;"></span>
-              <span class="login-jump-bar w-0.5 h-2 bg-amber-400 rounded-full" style="animation-delay: 0.1s;"></span>
-              <span class="login-jump-bar w-0.5 h-3 bg-cyan-400 rounded-full" style="animation-delay: 0.3s;"></span>
-            </div>
-            <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 font-bold">天气决策</span>
-          </div>
-        </div>
-
-        <!-- 顶部品牌图标与平台标识 -->
-        <div class="login-3d-pop text-center mb-5">
-          <div class="relative inline-flex items-center justify-center w-20 h-20 mb-2.5">
-            <div class="login-orbit-ring absolute inset-0 rounded-full border border-dashed border-sky-400/75"></div>
-            <div class="login-orbit-ring-rev absolute inset-2 rounded-full border border-cyan-400/70"></div>
-            <div class="login-brand-icon relative w-14 h-14 rounded-2xl flex items-center justify-center text-2xl text-white shadow-lg ring-4 ring-white/10">
-              <i class="fa-solid fa-cloud-sun-rain"></i>
-            </div>
-          </div>
-          <div class="login-card-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-2">
-            <i class="fa-solid fa-wind"></i>
-            <span>气象数据赋能鞋服零售决策中心</span>
-          </div>
-          <h2 class="text-xl sm:text-[22px] font-black tracking-tight leading-snug">鞋服电商-新零售天气数据决策平台</h2>
-          <p class="text-xs mt-1.5 leading-relaxed">以全国实况、15/30天预报及距平趋势辅助商品企划、补货调拨与门店陈列</p>
-        </div>
-
-        <!-- 场景标签栏 -->
-        <div class="login-3d-pop-sm grid grid-cols-3 gap-2 mb-4 text-center">
-          <div class="rounded-xl bg-sky-50/90 border border-sky-100 py-1.5 px-1">
-            <div class="text-[10px] font-extrabold text-sky-700"><i class="fa-solid fa-boxes-stacked mr-1"></i>智能备货</div>
-          </div>
-          <div class="rounded-xl bg-amber-50/90 border border-amber-100 py-1.5 px-1">
-            <div class="text-[10px] font-extrabold text-amber-700"><i class="fa-solid fa-calendar-check mr-1"></i>换季上新</div>
-          </div>
-          <div class="rounded-xl bg-indigo-50/90 border border-indigo-100 py-1.5 px-1">
-            <div class="text-[10px] font-extrabold text-indigo-700"><i class="fa-solid fa-truck-fast mr-1"></i>区域调拨</div>
-          </div>
-        </div>
-
-        <!-- 账号登录表单（仅管理员 10086 登录后可在系统内新增自定义账号） -->
-        <form id="loginForm" class="space-y-4" onsubmit="return false;">
+        <div class="login-stage-grid">
+          <!-- 左栏（7列）：鞋服电商-新零售天气数据决策平台品牌视觉 + 3张气象矢量图表微卡片 -->
           <div>
-            <label class="block text-xs font-semibold mb-1.5 flex items-center justify-between">
-              <span><i class="fa-solid fa-id-badge mr-1.5"></i>登录账号</span>
-              <span id="accountCountHint" class="text-[11px] text-slate-500">请选择授权账号</span>
-            </label>
-            <div class="relative">
-              <select 
-                id="loginAccountSelect" 
-                class="w-full pl-3.5 pr-10 py-2.5 rounded-xl text-sm outline-none transition duration-200 cursor-pointer"
-              >
-                <option value="">-- 请选择登录账号 --</option>
-              </select>
+            <div>
+              <!-- 顶部胶囊徽章 -->
+              <div class="hero-engine-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                </svg>
+                <span>METEO &times; RETAIL DECISION ENGINE &bull; 15Y+ CLIMATE ARCHIVES</span>
+              </div>
+
+              <!-- 主标题：保留原有系统名称 + 渐变高光 -->
+              <h1 class="hero-brand-title">
+                鞋服电商-<span class="hero-brand-gradient">新零售天气数据决策平台</span>
+              </h1>
+              <div class="hero-brand-subtitle">
+                15天及中长期气象预报与历史天气数据对比
+              </div>
+
+              <!-- 平台能力描述 -->
+              <p class="hero-brand-desc">
+                深度集成 <strong class="hl-indigo">ECMWF / GFS 数值模式</strong>、<strong class="hl-dark">全国 34 省级热力空间矩阵</strong> 与 <strong class="hl-dark">15年历史气候回溯引擎</strong>。支持逐日气温降水动态映射、异常突变监测，以全国实况、15/30天预报及距平趋势辅助商品企划、补货调拨与门店陈列。
+              </p>
+
+              <!-- 多维天气×新零售决策要素矢量微指标条 -->
+              <div class="weather-element-strip" aria-label="核心气象与零售决策要素">
+                <span class="weather-el-chip">
+                  <svg style="color:#f59e0b" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                  <span>日照温湿与换季上新</span>
+                </span>
+                <span class="weather-el-chip">
+                  <svg style="color:#2563eb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 13v8m-4-6v6m-4-8v8M20 16.58A5 5 0 0018 7h-1.26A8 8 0 104 15.25"/></svg>
+                  <span>定量降水与防雨陈列</span>
+                </span>
+                <span class="weather-el-chip">
+                  <svg style="color:#0891b2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg>
+                  <span>降温预警与冬装智能备货</span>
+                </span>
+                <span class="weather-el-chip">
+                  <svg style="color:#4f46e5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 12l4.5-4.5M12 3v3m9 6h-3M12 21v-3M3 12h3"/></svg>
+                  <span>七大区热力与区域调拨</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- 左下角 3 张精致气象矢量图表微卡片：气温矩阵热力图、气温变化距平棒棒糖图、天气趋势变化的折线面积图 -->
+            <div class="hero-mini-cards-grid">
+              <!-- 卡片 1：气温矩阵热力图 -->
+              <div class="hero-mini-card">
+                <div class="mini-card-head">
+                  <span class="mini-card-title">气温矩阵热力图</span>
+                  <span class="mini-card-tag mini-tag-indigo">HEATMAP</span>
+                </div>
+                <div class="mini-card-chart" aria-hidden="true">
+                  <svg viewBox="0 0 190 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Row 1: 高温区间 -->
+                    <rect x="12" y="10" width="21" height="12" rx="3" fill="#fed7aa"/>
+                    <rect x="36" y="10" width="21" height="12" rx="3" fill="#fdba74"/>
+                    <rect x="60" y="10" width="21" height="12" rx="3" fill="#fb923c"/>
+                    <rect x="84" y="10" width="21" height="12" rx="3" fill="#f97316"/>
+                    <rect x="108" y="10" width="21" height="12" rx="3" fill="#ef4444"/>
+                    <rect x="132" y="10" width="21" height="12" rx="3" fill="#fb923c"/>
+                    <rect x="156" y="10" width="21" height="12" rx="3" fill="#fdba74"/>
+                    <!-- Row 2: 偏暖区间 -->
+                    <rect x="12" y="25" width="21" height="12" rx="3" fill="#bae6fd"/>
+                    <rect x="36" y="25" width="21" height="12" rx="3" fill="#fde68a"/>
+                    <rect x="60" y="25" width="21" height="12" rx="3" fill="#fcd34d"/>
+                    <rect x="84" y="25" width="21" height="12" rx="3" fill="#fb923c"/>
+                    <rect x="108" y="25" width="21" height="12" rx="3" fill="#f97316"/>
+                    <rect x="132" y="25" width="21" height="12" rx="3" fill="#fcd34d"/>
+                    <rect x="156" y="25" width="21" height="12" rx="3" fill="#a7f3d0"/>
+                    <!-- Row 3: 舒适温区 -->
+                    <rect x="12" y="40" width="21" height="12" rx="3" fill="#7dd3fc"/>
+                    <rect x="36" y="40" width="21" height="12" rx="3" fill="#6ee7b7"/>
+                    <rect x="60" y="40" width="21" height="12" rx="3" fill="#34d399"/>
+                    <rect x="84" y="40" width="21" height="12" rx="3" fill="#fde68a"/>
+                    <rect x="108" y="40" width="21" height="12" rx="3" fill="#6ee7b7"/>
+                    <rect x="132" y="40" width="21" height="12" rx="3" fill="#38bdf8"/>
+                    <rect x="156" y="40" width="21" height="12" rx="3" fill="#7dd3fc"/>
+                    <!-- Row 4: 低温冷区 -->
+                    <rect x="12" y="55" width="21" height="12" rx="3" fill="#3b82f6"/>
+                    <rect x="36" y="55" width="21" height="12" rx="3" fill="#60a5fa"/>
+                    <rect x="60" y="55" width="21" height="12" rx="3" fill="#93c5fd"/>
+                    <rect x="84" y="55" width="21" height="12" rx="3" fill="#bae6fd"/>
+                    <rect x="108" y="55" width="21" height="12" rx="3" fill="#93c5fd"/>
+                    <rect x="132" y="55" width="21" height="12" rx="3" fill="#60a5fa"/>
+                    <rect x="156" y="55" width="21" height="12" rx="3" fill="#4f46e5"/>
+                    <!-- 矩阵高亮极值聚焦框 -->
+                    <rect x="106.5" y="8.5" width="24" height="15" rx="4" stroke="#dc2626" stroke-width="1.4"/>
+                  </svg>
+                </div>
+                <div class="mini-card-foot">
+                  <span>MATRIX &bull; 12M&times;15Y</span>
+                  <span class="mini-foot-indigo">温区热力分布</span>
+                </div>
+              </div>
+
+              <!-- 卡片 2：气温变化距平棒棒糖图 -->
+              <div class="hero-mini-card">
+                <div class="mini-card-head">
+                  <span class="mini-card-title">气温变化距平棒棒糖图</span>
+                  <span class="mini-card-tag mini-tag-emerald">&Delta;&deg;C 距平</span>
+                </div>
+                <div class="mini-card-chart" aria-hidden="true">
+                  <svg viewBox="0 0 190 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="12" y1="20" x2="178" y2="20" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+                    <line x1="12" y1="60" x2="178" y2="60" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+                    <line x1="12" y1="40" x2="178" y2="40" stroke="#94a3b8" stroke-width="1.5"/>
+                    <line x1="23" y1="40" x2="23" y2="21" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="23" cy="21" r="4" fill="#f97316" stroke="#ffffff" stroke-width="1.3"/>
+                    <line x1="41" y1="40" x2="41" y2="14" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="41" cy="14" r="4.3" fill="#ef4444" stroke="#ffffff" stroke-width="1.3"/>
+                    <line x1="59" y1="40" x2="59" y2="55" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="59" cy="55" r="4" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.3"/>
+                    <line x1="77" y1="40" x2="77" y2="64" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="77" cy="64" r="4.3" fill="#3b82f6" stroke="#ffffff" stroke-width="1.3"/>
+                    <line x1="95" y1="40" x2="95" y2="26" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="95" cy="26" r="3.8" fill="#f59e0b" stroke="#ffffff" stroke-width="1.3"/>
+                    <line x1="113" y1="40" x2="113" y2="12" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="113" cy="12" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.3"/>
+                    <line x1="131" y1="40" x2="131" y2="22" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="131" cy="22" r="4" fill="#f97316" stroke="#ffffff" stroke-width="1.3"/>
+                    <line x1="149" y1="40" x2="149" y2="57" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="149" cy="57" r="4" fill="#06b6d4" stroke="#ffffff" stroke-width="1.3"/>
+                    <line x1="167" y1="40" x2="167" y2="17" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="167" cy="17" r="4.2" fill="#ef4444" stroke="#ffffff" stroke-width="1.3"/>
+                  </svg>
+                </div>
+                <div class="mini-card-foot">
+                  <span>LOLLIPOP &bull; &Delta;&deg;C</span>
+                  <span class="mini-foot-emerald">&pm;2.9&deg;C 偏离</span>
+                </div>
+              </div>
+
+              <!-- 卡片 3：天气趋势变化的折线面积图 -->
+              <div class="hero-mini-card">
+                <div class="mini-card-head">
+                  <span class="mini-card-title">天气趋势变化的折线面积图</span>
+                  <span class="mini-card-tag mini-tag-cyan">15D 走势</span>
+                </div>
+                <div class="mini-card-chart" aria-hidden="true">
+                  <svg viewBox="0 0 190 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="miniAreaGrad1" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.34"/>
+                        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.03"/>
+                      </linearGradient>
+                      <linearGradient id="miniLineGrad1" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.02"/>
+                      </linearGradient>
+                    </defs>
+                    <line x1="12" y1="22" x2="178" y2="22" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="12" y1="42" x2="178" y2="42" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="12" y1="64" x2="178" y2="64" stroke="#cbd5e1" stroke-width="1.3"/>
+                    <path d="M14 44 L44 26 L76 33 L108 16 L142 28 L174 13 L174 64 L14 64 Z" fill="url(#miniAreaGrad1)"/>
+                    <path d="M14 44 L44 26 L76 33 L108 16 L142 28 L174 13" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 57 L44 45 L76 50 L108 36 L142 46 L174 32 L174 64 L14 64 Z" fill="url(#miniLineGrad1)"/>
+                    <path d="M14 57 L44 45 L76 50 L108 36 L142 46 L174 32" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="14" cy="44" r="2.8" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                    <circle cx="44" cy="26" r="3" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                    <circle cx="76" cy="33" r="2.8" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                    <circle cx="108" cy="16" r="3.4" fill="#ffffff" stroke="#4f46e5" stroke-width="2.2"/>
+                    <circle cx="142" cy="28" r="2.8" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                    <circle cx="174" cy="13" r="3.4" fill="#ffffff" stroke="#06b6d4" stroke-width="2.2"/>
+                    <circle cx="44" cy="45" r="2.4" fill="#ffffff" stroke="#06b6d4" stroke-width="1.8"/>
+                    <circle cx="108" cy="36" r="2.6" fill="#ffffff" stroke="#06b6d4" stroke-width="1.8"/>
+                    <circle cx="174" cy="32" r="2.6" fill="#ffffff" stroke="#06b6d4" stroke-width="1.8"/>
+                  </svg>
+                </div>
+                <div class="mini-card-foot">
+                  <span>AREA &bull; TREND LINE</span>
+                  <span class="mini-foot-cyan">高低双温包络</span>
+                </div>
+              </div>
             </div>
           </div>
 
+          <!-- 右栏（5列）：工作台安全认证卡片（完整保留 10086 主账号及自定义账号登录逻辑） -->
           <div>
-            <label class="block text-xs font-semibold mb-1.5 flex items-center justify-between">
-              <span><i class="fa-solid fa-key mr-1.5"></i>登录密码</span>
-              <span class="text-[11px] text-slate-400"><i class="fa-solid fa-lock text-[10px] mr-1"></i>身份安全校验</span>
-            </label>
-            <div class="relative">
-              <input 
-                type="password" 
-                id="loginPasswordInput" 
-                placeholder="请输入对应账号的密码..." 
-                autocomplete="current-password"
-                class="w-full pl-3.5 pr-11 py-2.5 rounded-xl text-sm outline-none transition duration-200"
-              >
-              <button 
-                type="button" 
-                id="togglePasswordBtn" 
-                class="absolute right-3.5 top-1/2 -translate-y-1/2 transition text-xs"
-                title="显示/隐藏密码"
-              >
-                <i id="togglePasswordIcon" class="fa-solid fa-eye-slash"></i>
-              </button>
+            <div class="login-card">
+              <!-- 卡片头部：图标 + 工作台安全认证 + 3D METEO 标签 -->
+              <div class="login-card-header">
+                <div class="login-card-header-left">
+                  <div class="login-brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15V9m5 6V5m5 10v-4"/>
+                      <circle cx="17" cy="7" r="2" fill="currentColor"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2>工作台安全认证</h2>
+                    <p>选择授权账号进入气象可视化工作台</p>
+                  </div>
+                </div>
+                <span class="login-canvas-badge">3D METEO</span>
+              </div>
+
+              <!-- 登录表单（完整保留原有 ID、accountCountHint 与自定义账号动态渲染） -->
+              <form id="loginForm" onsubmit="return false;">
+                <!-- 登录账号下拉框 -->
+                <div class="login-field-group">
+                  <label for="loginAccountSelect">
+                    <span>登录账号</span>
+                    <span id="accountCountHint" class="login-field-hint">请选择授权账号</span>
+                  </label>
+                  <div class="login-input-wrap">
+                    <div class="login-input-icon-left" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                      </svg>
+                    </div>
+                    <select id="loginAccountSelect">
+                      <option value="">-- 请选择登录账号 --</option>
+                    </select>
+                    <div class="login-input-icon-right" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 登录密码输入框 -->
+                <div class="login-field-group">
+                  <label for="loginPasswordInput">
+                    <span>登录密码 (已脱敏保护)</span>
+                  </label>
+                  <div class="login-input-wrap">
+                    <div class="login-input-icon-left" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                      </svg>
+                    </div>
+                    <input
+                      type="password"
+                      id="loginPasswordInput"
+                      placeholder="请输入对应账号的密码..."
+                      autocomplete="current-password"
+                    >
+                    <button
+                      type="button"
+                      id="togglePasswordBtn"
+                      title="显示/隐藏密码"
+                    >
+                      <svg id="togglePasswordIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 错误提示文本 -->
+                <div id="loginErrorTip" class="hidden">
+                  <i class="fa-solid fa-circle-exclamation shrink-0"></i>
+                  <span id="loginErrorMsg">账号或密码有误，请核对后重试</span>
+                </div>
+
+                <!-- 登录提交按钮 -->
+                <div>
+                  <button
+                    type="submit"
+                    id="loginSubmitBtn"
+                  >
+                    <span>进入天气数据决策平台</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                    </svg>
+                  </button>
+                </div>
+              </form>
+
+              <!-- 卡片底部安全标识栏 -->
+              <div class="login-card-footer">
+                <span class="login-ssl-badge">
+                  <span class="login-ssl-dot"></span>
+                  SSL 加密脱敏输入
+                </span>
+                <span class="login-tech-tags">ECMWF &bull; GFS &bull; RETAIL</span>
+              </div>
             </div>
           </div>
-
-          <div id="loginErrorTip" class="text-xs rounded-xl px-3 py-2 hidden flex items-center gap-2 border">
-            <i class="fa-solid fa-circle-exclamation shrink-0"></i>
-            <span id="loginErrorMsg">账号或密码有误，请核对后重试</span>
-          </div>
-
-          <div class="pt-1">
-            <button 
-              type="submit" 
-              id="loginSubmitBtn"
-              class="w-full py-3 rounded-xl text-white font-bold text-sm shadow-xl active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2"
-            >
-              <i class="fa-solid fa-cloud-sun"></i>
-              <span>进入天气数据决策平台</span>
-            </button>
-          </div>
-        </form>
-
-        <!-- 底部安全与系统状态说明 -->
-        <div class="login-3d-pop-sm mt-5 pt-3.5 border-t border-white/10 text-center">
-          <p class="text-[11px]">鞋服电商-新零售天气数据决策平台 · 气象驱动零售决策终端</p>
         </div>
       </div>
     </div>
@@ -2641,7 +3278,7 @@
       histSelectedYear: 2026, // 默认基准年份
       histCompareYear: 2025, // 默认对比年份
       histCompareMode: 'year', // 'year' 按年对比 | 'month' 按月对比
-      histSelectedMonth: 10, // 按月对比默认月份（如 10 月）
+      histSelectedMonth: new Date().getMonth() + 1, // 按月对比默认当前月份（与月度档案一致）
       matrixCitySelections: {
         status: { name: '北京', country: '中国', latitude: 39.9042, longitude: 116.4074 },
         temperature: { name: '北京', country: '中国', latitude: 39.9042, longitude: 116.4074 },
@@ -4389,6 +5026,7 @@
           maxTemp, minTemp, meanTemp,
           weatherCode: pattern?.weatherCode ?? 3,
           precipitationProb: pattern?.precipitationProb ?? 0,
+          precipitationSum: Number.isFinite(pattern?.precipitationSum) ? pattern.precipitationSum : null,
           estimated: true
         });
       }
@@ -4400,7 +5038,7 @@
     }
 
     async function fetchRegionalForecastForProvince(province) {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${province.lat}&longitude=${province.lon}&daily=weather_code,temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=16`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${province.lat}&longitude=${province.lon}&daily=weather_code,temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=Asia%2FShanghai&forecast_days=16`;
       const response = await fetch(url);
       if (!response.ok) throw new Error(`天气接口请求失败 (${response.status})`);
       const data = await response.json();
@@ -4416,6 +5054,7 @@
           maxTemp, minTemp, meanTemp,
           weatherCode: Number(data.daily.weather_code?.[i] ?? 3),
           precipitationProb: finiteWeatherNumber(data.daily.precipitation_probability_max?.[i]) ?? 0,
+          precipitationSum: finiteWeatherNumber(data.daily.precipitation_sum?.[i]),
           estimated: false
         };
       });
@@ -4973,6 +5612,9 @@
       }
 
       renderRegionalCitiesTrendChart(group, metric);
+      if (typeof renderProvinceCityHeatmap === 'function') {
+        renderProvinceCityHeatmap();
+      }
     }
 
     function renderRegionalCitiesTrendChart(group, metric) {
@@ -5175,7 +5817,916 @@
       });
     }
 
+    // 全国 34 省/直辖市/自治区/特别行政区主要地级市及气候微偏置数据库（用于区域天气模块省份地级市趋势热力图）
+    const ALL_PROVINCE_PREFECTURE_CITIES = {
+      '北京': [
+        { name: '朝阳区', lat: 39.9219, lon: 116.4436, tempOffset: 0.2 },
+        { name: '海淀区', lat: 39.9593, lon: 116.2981, tempOffset: -0.2 },
+        { name: '东城区', lat: 39.9289, lon: 116.4164, tempOffset: 0.3 },
+        { name: '西城区', lat: 39.9123, lon: 116.3659, tempOffset: 0.3 },
+        { name: '通州区', lat: 39.9097, lon: 116.6564, tempOffset: 0.1 },
+        { name: '大兴区', lat: 39.7269, lon: 116.3414, tempOffset: 0.4 },
+        { name: '昌平区', lat: 40.2207, lon: 116.2312, tempOffset: -0.9 },
+        { name: '顺义区', lat: 40.1302, lon: 116.6542, tempOffset: -0.5 },
+        { name: '怀柔区', lat: 40.3160, lon: 116.6319, tempOffset: -1.8 },
+        { name: '延庆区', lat: 40.4567, lon: 115.9749, tempOffset: -3.2 }
+      ],
+      '天津': [
+        { name: '和平区', lat: 39.1171, lon: 117.2145, tempOffset: 0.2 },
+        { name: '滨海新区', lat: 39.0033, lon: 117.7109, tempOffset: -0.4 },
+        { name: '南开区', lat: 39.1382, lon: 117.1507, tempOffset: 0.1 },
+        { name: '西青区', lat: 39.1412, lon: 117.0074, tempOffset: 0.0 },
+        { name: '武清区', lat: 39.3842, lon: 117.0444, tempOffset: -0.5 },
+        { name: '宝坻区', lat: 39.7176, lon: 117.3098, tempOffset: -0.9 },
+        { name: '静海区', lat: 38.9473, lon: 116.9743, tempOffset: 0.2 },
+        { name: '蓟州区', lat: 40.0457, lon: 117.4080, tempOffset: -1.6 }
+      ],
+      '河北': [
+        { name: '石家庄市', lat: 38.0428, lon: 114.5149, tempOffset: 0.0 },
+        { name: '唐山市', lat: 39.6309, lon: 118.1802, tempOffset: -1.4 },
+        { name: '秦皇岛市', lat: 39.9354, lon: 119.6005, tempOffset: -2.0 },
+        { name: '邯郸市', lat: 36.6256, lon: 114.5390, tempOffset: 1.3 },
+        { name: '邢台市', lat: 37.0706, lon: 114.5048, tempOffset: 0.8 },
+        { name: '保定市', lat: 38.8739, lon: 115.4648, tempOffset: -0.6 },
+        { name: '张家口市', lat: 40.7676, lon: 114.8875, tempOffset: -4.2 },
+        { name: '承德市', lat: 40.9515, lon: 117.9634, tempOffset: -3.5 },
+        { name: '沧州市', lat: 38.3045, lon: 116.8388, tempOffset: -0.2 },
+        { name: '廊坊市', lat: 39.5380, lon: 116.6838, tempOffset: -0.8 },
+        { name: '衡水市', lat: 37.7389, lon: 115.6702, tempOffset: 0.3 }
+      ],
+      '山西': [
+        { name: '太原市', lat: 37.8706, lon: 112.5489, tempOffset: 0.0 },
+        { name: '大同市', lat: 40.0768, lon: 113.3001, tempOffset: -3.6 },
+        { name: '阳泉市', lat: 37.8567, lon: 113.5805, tempOffset: -0.5 },
+        { name: '长治市', lat: 36.1954, lon: 113.1163, tempOffset: 0.6 },
+        { name: '晋城市', lat: 35.4909, lon: 112.8518, tempOffset: 1.4 },
+        { name: '朔州市', lat: 39.3316, lon: 112.4328, tempOffset: -2.8 },
+        { name: '晋中市', lat: 37.6870, lon: 112.7527, tempOffset: -0.2 },
+        { name: '运城市', lat: 35.0264, lon: 111.0070, tempOffset: 2.6 },
+        { name: '忻州市', lat: 38.4167, lon: 112.7342, tempOffset: -1.4 },
+        { name: '临汾市', lat: 36.0880, lon: 111.5190, tempOffset: 1.9 },
+        { name: '吕梁市', lat: 37.5183, lon: 111.1443, tempOffset: -0.8 }
+      ],
+      '内蒙古': [
+        { name: '呼和浩特市', lat: 40.8424, lon: 111.7492, tempOffset: 0.0 },
+        { name: '包头市', lat: 40.6574, lon: 109.8404, tempOffset: 0.4 },
+        { name: '乌海市', lat: 39.6550, lon: 106.7942, tempOffset: 1.5 },
+        { name: '赤峰市', lat: 42.2578, lon: 118.8869, tempOffset: -0.6 },
+        { name: '通辽市', lat: 43.6525, lon: 122.2442, tempOffset: -1.2 },
+        { name: '鄂尔多斯市', lat: 39.6083, lon: 109.7813, tempOffset: 0.8 },
+        { name: '呼伦贝尔市', lat: 49.2116, lon: 119.7657, tempOffset: -6.2 },
+        { name: '巴彦淖尔市', lat: 40.7432, lon: 107.3877, tempOffset: 0.6 },
+        { name: '乌兰察布市', lat: 40.9948, lon: 113.1326, tempOffset: -1.8 },
+        { name: '兴安盟', lat: 46.0775, lon: 122.0377, tempOffset: -3.5 },
+        { name: '锡林郭勒盟', lat: 43.9334, lon: 116.0482, tempOffset: -3.0 },
+        { name: '阿拉善盟', lat: 38.8519, lon: 105.7290, tempOffset: 1.8 }
+      ],
+      '辽宁': [
+        { name: '沈阳市', lat: 41.8057, lon: 123.4315, tempOffset: 0.0 },
+        { name: '大连市', lat: 38.9140, lon: 121.6147, tempOffset: 2.8 },
+        { name: '鞍山市', lat: 41.1086, lon: 122.9946, tempOffset: 0.5 },
+        { name: '抚顺市', lat: 41.8809, lon: 123.9572, tempOffset: -0.9 },
+        { name: '本溪市', lat: 41.2942, lon: 123.7665, tempOffset: -0.6 },
+        { name: '丹东市', lat: 40.0005, lon: 124.3544, tempOffset: 1.2 },
+        { name: '锦州市', lat: 41.1074, lon: 121.1270, tempOffset: 0.8 },
+        { name: '营口市', lat: 40.6670, lon: 122.2354, tempOffset: 1.1 },
+        { name: '阜新市', lat: 42.0216, lon: 121.6703, tempOffset: -0.4 },
+        { name: '辽阳市', lat: 41.2673, lon: 123.2370, tempOffset: 0.3 },
+        { name: '盘锦市', lat: 41.1199, lon: 122.0707, tempOffset: 0.6 },
+        { name: '铁岭市', lat: 42.2230, lon: 123.7262, tempOffset: -1.1 },
+        { name: '朝阳市', lat: 41.5735, lon: 120.4504, tempOffset: 0.4 },
+        { name: '葫芦岛市', lat: 40.7110, lon: 120.8369, tempOffset: 1.0 }
+      ],
+      '吉林': [
+        { name: '长春市', lat: 43.8171, lon: 125.3235, tempOffset: 0.0 },
+        { name: '吉林市', lat: 43.8378, lon: 126.5496, tempOffset: -0.6 },
+        { name: '四平市', lat: 43.1664, lon: 124.3504, tempOffset: 0.7 },
+        { name: '辽源市', lat: 42.8879, lon: 125.1435, tempOffset: 0.4 },
+        { name: '通化市', lat: 41.7284, lon: 125.9397, tempOffset: 0.8 },
+        { name: '白山市', lat: 41.9399, lon: 126.4236, tempOffset: -1.4 },
+        { name: '松原市', lat: 45.1418, lon: 124.8251, tempOffset: -1.2 },
+        { name: '白城市', lat: 45.6196, lon: 122.8390, tempOffset: -1.5 },
+        { name: '延边州', lat: 42.8913, lon: 129.5089, tempOffset: -0.5 }
+      ],
+      '黑龙江': PROVINCE_PRESET_CITIES['黑龙江'],
+      '上海': [
+        { name: '浦东新区', lat: 31.2215, lon: 121.5444, tempOffset: 0.0 },
+        { name: '黄浦区', lat: 31.2317, lon: 121.4844, tempOffset: 0.4 },
+        { name: '徐汇区', lat: 31.1885, lon: 121.4365, tempOffset: 0.3 },
+        { name: '静安区', lat: 31.2290, lon: 121.4474, tempOffset: 0.3 },
+        { name: '闵行区', lat: 31.1128, lon: 121.3817, tempOffset: 0.1 },
+        { name: '宝山区', lat: 31.4045, lon: 121.4896, tempOffset: -0.4 },
+        { name: '嘉定区', lat: 31.3747, lon: 121.2655, tempOffset: -0.5 },
+        { name: '松江区', lat: 31.0322, lon: 121.2278, tempOffset: -0.2 },
+        { name: '青浦区', lat: 31.1498, lon: 121.1242, tempOffset: -0.6 },
+        { name: '崇明区', lat: 31.6229, lon: 121.3975, tempOffset: -1.2 }
+      ],
+      '江苏': [
+        { name: '南京市', lat: 32.0603, lon: 118.7969, tempOffset: 0.0 },
+        { name: '无锡市', lat: 31.4912, lon: 120.3119, tempOffset: 0.5 },
+        { name: '徐州市', lat: 34.2044, lon: 117.2841, tempOffset: -1.8 },
+        { name: '常州市', lat: 31.8107, lon: 119.9741, tempOffset: 0.3 },
+        { name: '苏州市', lat: 31.2989, lon: 120.5853, tempOffset: 0.7 },
+        { name: '南通市', lat: 31.9802, lon: 120.8943, tempOffset: -0.2 },
+        { name: '连云港市', lat: 34.5967, lon: 119.2216, tempOffset: -2.2 },
+        { name: '淮安市', lat: 33.6104, lon: 119.0153, tempOffset: -1.1 },
+        { name: '盐城市', lat: 33.3474, lon: 120.1636, tempOffset: -1.0 },
+        { name: '扬州市', lat: 32.3942, lon: 119.4129, tempOffset: -0.3 },
+        { name: '镇江市', lat: 32.1879, lon: 119.4258, tempOffset: 0.1 },
+        { name: '泰州市', lat: 32.4558, lon: 119.9231, tempOffset: -0.2 },
+        { name: '宿迁市', lat: 33.9632, lon: 118.2755, tempOffset: -1.5 }
+      ],
+      '浙江': PROVINCE_PRESET_CITIES['浙江'],
+      '安徽': [
+        { name: '合肥市', lat: 31.8206, lon: 117.2272, tempOffset: 0.0 },
+        { name: '芜湖市', lat: 31.3529, lon: 118.4329, tempOffset: 0.6 },
+        { name: '蚌埠市', lat: 32.9163, lon: 117.3897, tempOffset: -0.9 },
+        { name: '淮南市', lat: 32.6255, lon: 116.9999, tempOffset: -0.7 },
+        { name: '马鞍山市', lat: 31.6705, lon: 118.5067, tempOffset: 0.4 },
+        { name: '淮北市', lat: 33.9558, lon: 116.7983, tempOffset: -1.6 },
+        { name: '铜陵市', lat: 30.9445, lon: 117.8115, tempOffset: 0.8 },
+        { name: '安庆市', lat: 30.5429, lon: 117.0635, tempOffset: 1.1 },
+        { name: '黄山市', lat: 29.7147, lon: 118.3375, tempOffset: -0.4 },
+        { name: '滁州市', lat: 32.3016, lon: 118.3171, tempOffset: -0.3 },
+        { name: '阜阳市', lat: 32.8896, lon: 115.8142, tempOffset: -0.8 },
+        { name: '宿州市', lat: 33.6461, lon: 116.9641, tempOffset: -1.4 },
+        { name: '六安市', lat: 31.7337, lon: 116.5197, tempOffset: 0.1 },
+        { name: '亳州市', lat: 33.8446, lon: 115.7787, tempOffset: -1.3 },
+        { name: '池州市', lat: 30.6648, lon: 117.4916, tempOffset: 0.9 },
+        { name: '宣城市', lat: 30.9407, lon: 118.7588, tempOffset: 0.6 }
+      ],
+      '福建': [
+        { name: '福州市', lat: 26.0745, lon: 119.2965, tempOffset: 0.0 },
+        { name: '厦门市', lat: 24.4798, lon: 118.0894, tempOffset: 1.4 },
+        { name: '莆田市', lat: 25.4541, lon: 119.0078, tempOffset: 0.5 },
+        { name: '三明市', lat: 26.2634, lon: 117.6387, tempOffset: -0.8 },
+        { name: '泉州市', lat: 24.8741, lon: 118.6757, tempOffset: 1.1 },
+        { name: '漳州市', lat: 24.5130, lon: 117.6471, tempOffset: 1.6 },
+        { name: '南平市', lat: 26.6418, lon: 118.1777, tempOffset: -1.4 },
+        { name: '龙岩市', lat: 25.0751, lon: 117.0177, tempOffset: -0.5 },
+        { name: '宁德市', lat: 26.6657, lon: 119.5479, tempOffset: -0.6 }
+      ],
+      '江西': [
+        { name: '南昌市', lat: 28.6820, lon: 115.8579, tempOffset: 0.0 },
+        { name: '景德镇市', lat: 29.2688, lon: 117.1784, tempOffset: -0.7 },
+        { name: '萍乡市', lat: 27.6229, lon: 113.8543, tempOffset: 0.3 },
+        { name: '九江市', lat: 29.7051, lon: 116.0019, tempOffset: -1.1 },
+        { name: '新余市', lat: 27.8178, lon: 114.9174, tempOffset: 0.4 },
+        { name: '鹰潭市', lat: 28.2602, lon: 117.0692, tempOffset: 0.2 },
+        { name: '赣州市', lat: 25.8318, lon: 114.9350, tempOffset: 1.8 },
+        { name: '吉安市', lat: 27.1130, lon: 114.9929, tempOffset: 0.9 },
+        { name: '宜春市', lat: 27.8156, lon: 114.4168, tempOffset: 0.3 },
+        { name: '抚州市', lat: 27.9492, lon: 116.3583, tempOffset: 0.5 },
+        { name: '上饶市', lat: 28.4549, lon: 117.9434, tempOffset: -0.2 }
+      ],
+      '山东': [
+        { name: '济南市', lat: 36.6512, lon: 117.1201, tempOffset: 0.0 },
+        { name: '青岛市', lat: 36.0671, lon: 120.3826, tempOffset: -1.5 },
+        { name: '淄博市', lat: 36.8135, lon: 118.0550, tempOffset: -0.2 },
+        { name: '枣庄市', lat: 34.8105, lon: 117.3237, tempOffset: 1.2 },
+        { name: '东营市', lat: 37.4347, lon: 118.6747, tempOffset: -1.1 },
+        { name: '烟台市', lat: 37.4638, lon: 121.4479, tempOffset: -2.0 },
+        { name: '潍坊市', lat: 36.7067, lon: 119.1618, tempOffset: -0.6 },
+        { name: '济宁市', lat: 35.4149, lon: 116.5871, tempOffset: 0.8 },
+        { name: '泰安市', lat: 36.2003, lon: 117.0876, tempOffset: -0.3 },
+        { name: '威海市', lat: 37.5131, lon: 122.1204, tempOffset: -2.4 },
+        { name: '日照市', lat: 35.4164, lon: 119.5269, tempOffset: -0.8 },
+        { name: '临沂市', lat: 35.1047, lon: 118.3564, tempOffset: 0.6 },
+        { name: '德州市', lat: 37.4341, lon: 116.3575, tempOffset: -0.5 },
+        { name: '聊城市', lat: 36.4567, lon: 115.9854, tempOffset: 0.2 },
+        { name: '滨州市', lat: 37.3820, lon: 117.9707, tempOffset: -0.9 },
+        { name: '菏泽市', lat: 35.2338, lon: 115.4807, tempOffset: 1.0 }
+      ],
+      '河南': [
+        { name: '郑州市', lat: 34.7466, lon: 113.6253, tempOffset: 0.0 },
+        { name: '开封市', lat: 34.7972, lon: 114.3076, tempOffset: -0.1 },
+        { name: '洛阳市', lat: 34.6197, lon: 112.4540, tempOffset: -0.4 },
+        { name: '平顶山市', lat: 33.7662, lon: 113.1928, tempOffset: 0.5 },
+        { name: '安阳市', lat: 36.0976, lon: 114.3928, tempOffset: -1.3 },
+        { name: '鹤壁市', lat: 35.7472, lon: 114.2973, tempOffset: -1.0 },
+        { name: '新乡市', lat: 35.3030, lon: 113.9268, tempOffset: -0.6 },
+        { name: '焦作市', lat: 35.2159, lon: 113.2418, tempOffset: -0.4 },
+        { name: '濮阳市', lat: 35.7621, lon: 115.0293, tempOffset: -0.9 },
+        { name: '许昌市', lat: 34.0355, lon: 113.8526, tempOffset: 0.4 },
+        { name: '漯河市', lat: 33.5814, lon: 114.0165, tempOffset: 0.7 },
+        { name: '三门峡市', lat: 34.7724, lon: 111.2002, tempOffset: -1.2 },
+        { name: '南阳市', lat: 32.9906, lon: 112.5283, tempOffset: 1.3 },
+        { name: '商丘市', lat: 34.4142, lon: 115.6564, tempOffset: 0.1 },
+        { name: '信阳市', lat: 32.1470, lon: 114.0913, tempOffset: 1.6 },
+        { name: '周口市', lat: 33.6261, lon: 114.6969, tempOffset: 0.6 },
+        { name: '驻马店市', lat: 33.0115, lon: 114.0223, tempOffset: 1.0 }
+      ],
+      '湖北': [
+        { name: '武汉市', lat: 30.5928, lon: 114.3055, tempOffset: 0.0 },
+        { name: '黄石市', lat: 30.1997, lon: 115.0385, tempOffset: 0.4 },
+        { name: '十堰市', lat: 32.6294, lon: 110.7980, tempOffset: -1.4 },
+        { name: '宜昌市', lat: 30.6919, lon: 111.2865, tempOffset: 0.3 },
+        { name: '襄阳市', lat: 32.0090, lon: 112.1224, tempOffset: -0.8 },
+        { name: '鄂州市', lat: 30.3919, lon: 114.8949, tempOffset: 0.2 },
+        { name: '荆门市', lat: 31.0354, lon: 112.1993, tempOffset: -0.2 },
+        { name: '孝感市', lat: 30.9246, lon: 113.9169, tempOffset: -0.2 },
+        { name: '荆州市', lat: 30.3351, lon: 112.2397, tempOffset: 0.5 },
+        { name: '黄冈市', lat: 30.4539, lon: 114.8723, tempOffset: 0.3 },
+        { name: '咸宁市', lat: 29.8414, lon: 114.3225, tempOffset: 0.6 },
+        { name: '随州市', lat: 31.6902, lon: 113.3825, tempOffset: -0.7 },
+        { name: '恩施州', lat: 30.2722, lon: 109.4869, tempOffset: -1.1 }
+      ],
+      '湖南': [
+        { name: '长沙市', lat: 28.2282, lon: 112.9388, tempOffset: 0.0 },
+        { name: '株洲市', lat: 27.8274, lon: 113.1338, tempOffset: 0.3 },
+        { name: '湘潭市', lat: 27.8297, lon: 112.9441, tempOffset: 0.2 },
+        { name: '衡阳市', lat: 26.8938, lon: 112.5719, tempOffset: 1.0 },
+        { name: '邵阳市', lat: 27.2389, lon: 111.4678, tempOffset: 0.5 },
+        { name: '岳阳市', lat: 29.3571, lon: 113.1289, tempOffset: -0.7 },
+        { name: '常德市', lat: 29.0316, lon: 111.6985, tempOffset: -0.5 },
+        { name: '张家界市', lat: 29.1171, lon: 110.4792, tempOffset: -1.2 },
+        { name: '益阳市', lat: 28.5539, lon: 112.3552, tempOffset: -0.2 },
+        { name: '郴州市', lat: 25.7705, lon: 113.0147, tempOffset: 1.4 },
+        { name: '永州市', lat: 26.4203, lon: 111.6134, tempOffset: 1.2 },
+        { name: '怀化市', lat: 27.5697, lon: 110.0016, tempOffset: 0.2 },
+        { name: '娄底市', lat: 27.6973, lon: 111.9945, tempOffset: 0.1 },
+        { name: '湘西州', lat: 28.3119, lon: 109.7389, tempOffset: -0.9 }
+      ],
+      '广东': PROVINCE_PRESET_CITIES['广东'],
+      '广西': [
+        { name: '南宁市', lat: 22.8170, lon: 108.3665, tempOffset: 0.0 },
+        { name: '柳州市', lat: 24.3264, lon: 109.4281, tempOffset: -1.2 },
+        { name: '桂林市', lat: 25.2736, lon: 110.2902, tempOffset: -2.2 },
+        { name: '梧州市', lat: 23.4770, lon: 111.2791, tempOffset: -0.4 },
+        { name: '北海市', lat: 21.4813, lon: 109.1199, tempOffset: 1.1 },
+        { name: '防城港市', lat: 21.6869, lon: 108.3547, tempOffset: 0.9 },
+        { name: '钦州市', lat: 21.9810, lon: 108.6542, tempOffset: 0.7 },
+        { name: '贵港市', lat: 23.1115, lon: 109.5989, tempOffset: -0.2 },
+        { name: '玉林市', lat: 22.6545, lon: 110.1810, tempOffset: 0.2 },
+        { name: '百色市', lat: 23.9024, lon: 106.6183, tempOffset: 0.5 },
+        { name: '贺州市', lat: 24.4036, lon: 111.5667, tempOffset: -1.4 },
+        { name: '河池市', lat: 24.6929, lon: 108.0853, tempOffset: -1.3 },
+        { name: '来宾市', lat: 23.7503, lon: 109.2215, tempOffset: -0.6 },
+        { name: '崇左市', lat: 22.3773, lon: 107.3650, tempOffset: 0.6 }
+      ],
+      '海南': [
+        { name: '海口市', lat: 20.0440, lon: 110.1999, tempOffset: 0.0 },
+        { name: '三亚市', lat: 18.2528, lon: 109.5120, tempOffset: 2.2 },
+        { name: '儋州市', lat: 19.5210, lon: 109.5808, tempOffset: 0.5 },
+        { name: '琼海市', lat: 19.2584, lon: 110.4746, tempOffset: 0.6 },
+        { name: '文昌市', lat: 19.5433, lon: 110.7977, tempOffset: 0.3 },
+        { name: '万宁市', lat: 18.7953, lon: 110.3897, tempOffset: 1.2 }
+      ],
+      '重庆': [
+        { name: '渝中区', lat: 29.5528, lon: 106.5690, tempOffset: 0.3 },
+        { name: '江北区', lat: 29.6062, lon: 106.5743, tempOffset: 0.2 },
+        { name: '渝北区', lat: 29.7181, lon: 106.6312, tempOffset: 0.0 },
+        { name: '南岸区', lat: 29.5005, lon: 106.6444, tempOffset: 0.1 },
+        { name: '沙坪坝区', lat: 29.5411, lon: 106.4575, tempOffset: 0.1 },
+        { name: '万州区', lat: 30.8078, lon: 108.4087, tempOffset: -0.4 },
+        { name: '涪陵区', lat: 29.7029, lon: 107.3901, tempOffset: 0.0 },
+        { name: '永川区', lat: 29.3561, lon: 105.9270, tempOffset: -0.3 },
+        { name: '黔江区', lat: 29.5332, lon: 108.7709, tempOffset: -1.9 }
+      ],
+      '四川': PROVINCE_PRESET_CITIES['四川'],
+      '贵州': [
+        { name: '贵阳市', lat: 26.6470, lon: 106.6302, tempOffset: 0.0 },
+        { name: '六盘水市', lat: 26.5927, lon: 104.8304, tempOffset: -2.4 },
+        { name: '遵义市', lat: 27.7257, lon: 106.9274, tempOffset: 0.6 },
+        { name: '安顺市', lat: 26.2531, lon: 105.9476, tempOffset: -0.4 },
+        { name: '毕节市', lat: 27.2985, lon: 105.3050, tempOffset: -1.6 },
+        { name: '铜仁市', lat: 27.7315, lon: 109.1896, tempOffset: 1.5 },
+        { name: '黔西南州', lat: 25.0878, lon: 104.9064, tempOffset: 1.8 },
+        { name: '黔东南州', lat: 26.5836, lon: 107.9829, tempOffset: 1.0 },
+        { name: '黔南州', lat: 26.2540, lon: 107.5221, tempOffset: 0.8 }
+      ],
+      '云南': [
+        { name: '昆明市', lat: 25.0406, lon: 102.7123, tempOffset: 0.0 },
+        { name: '曲靖市', lat: 25.4900, lon: 103.7962, tempOffset: -0.6 },
+        { name: '玉溪市', lat: 24.3518, lon: 102.5465, tempOffset: 1.2 },
+        { name: '保山市', lat: 25.1121, lon: 99.1618, tempOffset: 0.8 },
+        { name: '昭通市', lat: 27.3383, lon: 103.7175, tempOffset: -2.5 },
+        { name: '丽江市', lat: 26.8550, lon: 100.2278, tempOffset: -2.0 },
+        { name: '普洱市', lat: 22.8251, lon: 100.9665, tempOffset: 2.6 },
+        { name: '临沧市', lat: 23.8776, lon: 100.0796, tempOffset: 2.0 },
+        { name: '大理州', lat: 25.6065, lon: 100.2676, tempOffset: -0.8 },
+        { name: '红河州', lat: 23.3631, lon: 103.3748, tempOffset: 2.4 },
+        { name: '西双版纳州', lat: 22.0082, lon: 100.7979, tempOffset: 4.8 },
+        { name: '迪庆州', lat: 27.8189, lon: 99.7022, tempOffset: -6.2 }
+      ],
+      '西藏': [
+        { name: '拉萨市', lat: 29.6500, lon: 91.1000, tempOffset: 0.0 },
+        { name: '日喀则市', lat: 29.2669, lon: 88.8806, tempOffset: -1.4 },
+        { name: '昌都市', lat: 31.1409, lon: 97.1720, tempOffset: -0.8 },
+        { name: '林芝市', lat: 29.6491, lon: 94.3615, tempOffset: 2.4 },
+        { name: '山南市', lat: 29.2371, lon: 91.7731, tempOffset: 0.6 },
+        { name: '那曲市', lat: 31.4762, lon: 92.0512, tempOffset: -5.6 },
+        { name: '阿里地区', lat: 32.5010, lon: 80.1058, tempOffset: -4.8 }
+      ],
+      '陕西': [
+        { name: '西安市', lat: 34.3416, lon: 108.9398, tempOffset: 0.0 },
+        { name: '铜川市', lat: 34.8967, lon: 108.9452, tempOffset: -1.5 },
+        { name: '宝鸡市', lat: 34.3619, lon: 107.2375, tempOffset: -0.6 },
+        { name: '咸阳市', lat: 34.3296, lon: 108.7090, tempOffset: -0.1 },
+        { name: '渭南市', lat: 34.4999, lon: 109.5098, tempOffset: 0.2 },
+        { name: '延安市', lat: 36.5854, lon: 109.4896, tempOffset: -2.6 },
+        { name: '汉中市', lat: 33.0675, lon: 107.0233, tempOffset: 1.4 },
+        { name: '榆林市', lat: 38.2853, lon: 109.7346, tempOffset: -4.1 },
+        { name: '安康市', lat: 32.6848, lon: 109.0293, tempOffset: 1.8 },
+        { name: '商洛市', lat: 33.8704, lon: 109.9404, tempOffset: -0.4 }
+      ],
+      '甘肃': [
+        { name: '兰州市', lat: 36.0611, lon: 103.8343, tempOffset: 0.0 },
+        { name: '嘉峪关市', lat: 39.7731, lon: 98.2892, tempOffset: -2.4 },
+        { name: '金昌市', lat: 38.5201, lon: 102.1880, tempOffset: -1.8 },
+        { name: '白银市', lat: 36.5448, lon: 104.1376, tempOffset: -0.6 },
+        { name: '天水市', lat: 34.5809, lon: 105.7249, tempOffset: 1.5 },
+        { name: '武威市', lat: 37.9283, lon: 102.6380, tempOffset: -1.5 },
+        { name: '张掖市', lat: 38.9259, lon: 100.4498, tempOffset: -2.1 },
+        { name: '平凉市', lat: 35.5427, lon: 106.6651, tempOffset: 0.3 },
+        { name: '酒泉市', lat: 39.7325, lon: 98.4944, tempOffset: -2.6 },
+        { name: '庆阳市', lat: 35.7091, lon: 107.6436, tempOffset: -0.2 },
+        { name: '定西市', lat: 35.5807, lon: 104.6263, tempOffset: -1.4 },
+        { name: '陇南市', lat: 33.4008, lon: 104.9221, tempOffset: 3.1 }
+      ],
+      '青海': [
+        { name: '西宁市', lat: 36.6232, lon: 101.7789, tempOffset: 0.0 },
+        { name: '海东市', lat: 36.5022, lon: 102.1043, tempOffset: 0.8 },
+        { name: '海北州', lat: 36.9543, lon: 100.9009, tempOffset: -3.2 },
+        { name: '黄南州', lat: 35.5195, lon: 102.0152, tempOffset: -1.1 },
+        { name: '海南州', lat: 36.2864, lon: 100.6204, tempOffset: -1.6 },
+        { name: '果洛州', lat: 34.4717, lon: 100.2450, tempOffset: -4.8 },
+        { name: '玉树州', lat: 33.0058, lon: 97.0066, tempOffset: -3.6 },
+        { name: '海西州', lat: 37.3771, lon: 97.3698, tempOffset: -1.8 }
+      ],
+      '宁夏': [
+        { name: '银川市', lat: 38.4872, lon: 106.2309, tempOffset: 0.0 },
+        { name: '石嘴山市', lat: 39.0133, lon: 106.3830, tempOffset: -0.8 },
+        { name: '吴忠市', lat: 37.9975, lon: 106.1982, tempOffset: 0.4 },
+        { name: '固原市', lat: 36.0159, lon: 106.2426, tempOffset: -1.9 },
+        { name: '中卫市', lat: 37.5002, lon: 105.1968, tempOffset: 0.5 }
+      ],
+      '新疆': [
+        { name: '乌鲁木齐市', lat: 43.8256, lon: 87.6168, tempOffset: 0.0 },
+        { name: '克拉玛依市', lat: 45.5799, lon: 84.8892, tempOffset: -0.6 },
+        { name: '吐鲁番市', lat: 42.9513, lon: 89.1898, tempOffset: 4.6 },
+        { name: '哈密市', lat: 42.8185, lon: 93.5149, tempOffset: 1.8 },
+        { name: '昌吉州', lat: 44.0112, lon: 87.3082, tempOffset: 0.2 },
+        { name: '伊犁州', lat: 43.9169, lon: 81.3242, tempOffset: 1.1 },
+        { name: '阿克苏地区', lat: 41.1688, lon: 80.2606, tempOffset: 2.2 },
+        { name: '喀什地区', lat: 39.4677, lon: 75.9897, tempOffset: 3.1 },
+        { name: '和田地区', lat: 37.1142, lon: 79.9222, tempOffset: 3.4 },
+        { name: '巴州(库尔勒)', lat: 41.7641, lon: 86.1453, tempOffset: 2.5 },
+        { name: '阿勒泰地区', lat: 47.8449, lon: 88.1413, tempOffset: -3.8 }
+      ],
+      '香港': [
+        { name: '中西区', lat: 22.2864, lon: 114.1549, tempOffset: 0.2 },
+        { name: '九龙城', lat: 22.3282, lon: 114.1916, tempOffset: 0.1 },
+        { name: '沙田', lat: 22.3872, lon: 114.1953, tempOffset: -0.2 },
+        { name: '屯门', lat: 22.3908, lon: 113.9725, tempOffset: 0.0 },
+        { name: '元朗', lat: 22.4445, lon: 114.0222, tempOffset: -0.3 }
+      ],
+      '澳门': [
+        { name: '澳门半岛', lat: 22.1987, lon: 113.5439, tempOffset: 0.1 },
+        { name: '氹仔', lat: 22.1566, lon: 113.5588, tempOffset: 0.0 },
+        { name: '路环', lat: 22.1260, lon: 113.5625, tempOffset: -0.3 }
+      ],
+      '台湾': [
+        { name: '台北市', lat: 25.0330, lon: 121.5654, tempOffset: 0.0 },
+        { name: '新北市', lat: 25.0120, lon: 121.4657, tempOffset: -0.1 },
+        { name: '桃园市', lat: 24.9936, lon: 121.3010, tempOffset: -0.3 },
+        { name: '台中市', lat: 24.1477, lon: 120.6736, tempOffset: 0.9 },
+        { name: '台南市', lat: 22.9999, lon: 120.2269, tempOffset: 1.7 },
+        { name: '高雄市', lat: 22.6273, lon: 120.3014, tempOffset: 2.1 },
+        { name: '花莲县', lat: 23.9872, lon: 121.6016, tempOffset: 0.4 }
+      ]
+    };
+
+    const provinceHeatmapState = {
+      province: '广东',
+      days: 15,
+      metric: 'both', // 'both' | 'max' | 'min'
+      cityForecastCache: {}, // key: `${provName}::${cityName}` -> { daily, source, failed }
+      loadingProvince: null,
+      initialized: false
+    };
+
+    function getProvinceThermalColors(tempC) {
+      if (!Number.isFinite(tempC)) return { bg: '#f1f5f9', fg: '#475569' };
+      if (tempC <= -8) return { bg: '#1e3a8a', fg: '#ffffff' };
+      if (tempC <= -2) return { bg: '#1d4ed8', fg: '#ffffff' };
+      if (tempC <= 4)  return { bg: '#0284c7', fg: '#ffffff' };
+      if (tempC <= 10) return { bg: '#38bdf8', fg: '#0c4a6e' };
+      if (tempC <= 15) return { bg: '#6ee7b7', fg: '#064e3b' };
+      if (tempC <= 20) return { bg: '#a7f3d0', fg: '#065f46' };
+      if (tempC <= 24) return { bg: '#fde68a', fg: '#78350f' };
+      if (tempC <= 28) return { bg: '#fbbf24', fg: '#451a03' };
+      if (tempC <= 32) return { bg: '#f97316', fg: '#ffffff' };
+      return { bg: '#dc2626', fg: '#ffffff' };
+    }
+
+    function getProvincePrecipColors(mm) {
+      if (!Number.isFinite(mm) || mm <= 0.05) return { bg: '#f8fafc', fg: '#64748b' };
+      if (mm < 2)  return { bg: '#e0f2fe', fg: '#0369a1' };
+      if (mm < 10) return { bg: '#7dd3fc', fg: '#0c4a6e' };
+      if (mm < 25) return { bg: '#38bdf8', fg: '#082f49' };
+      if (mm < 50) return { bg: '#2563eb', fg: '#ffffff' };
+      return { bg: '#5b21b6', fg: '#ffffff' };
+    }
+
+    function estimatePrecipMmFromCode(code, prob) {
+      const c = Number(code);
+      const p = Number.isFinite(prob) ? prob : 0;
+      if (c >= 95) return Number((14.5 + p * 0.18).toFixed(1));
+      if (c === 65 || c === 82) return Number((26.0 + p * 0.22).toFixed(1));
+      if (c === 63 || c === 81) return Number((12.4 + p * 0.12).toFixed(1));
+      if (c === 61 || c === 80) return Number((3.8 + p * 0.05).toFixed(1));
+      if (c >= 51 && c <= 55) return Number((1.2 + p * 0.02).toFixed(1));
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return Number((2.5 + p * 0.04).toFixed(1));
+      return 0;
+    }
+
+    function getCompactWeatherMeta(code) {
+      const c = Number(code);
+      if (c === 0) {
+        return {
+          label: '晴',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#f59e0b"/><path stroke="#f59e0b" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>'
+        };
+      }
+      if (c === 1 || c === 2) {
+        return {
+          label: c === 1 ? '晴转多云' : '多云',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="9.5" cy="9" r="3.8" fill="#f59e0b"/><path stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" d="M9.5 2.5v1.6M3.8 9h1.6M5.2 4.8l1.1 1.1M13.8 4.8l-1.1 1.1"/><path d="M9 19h9.2a3.3 3.3 0 00.3-6.58A4.8 4.8 0 009.4 11.4 3.6 3.6 0 009 19z" fill="#60a5fa" stroke="#3b82f6" stroke-width="1.2"/></svg>'
+        };
+      }
+      if (c === 3) {
+        return {
+          label: '阴',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 18h11a3.8 3.8 0 00.5-7.56A5.4 5.4 0 007.4 9.2 4.1 4.1 0 006.5 18z" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/></svg>'
+        };
+      }
+      if (c === 45 || c === 48) {
+        return {
+          label: '雾',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 13h11a3.2 3.2 0 00.4-6.37A4.6 4.6 0 008.7 5.8 3.5 3.5 0 006.5 13z" fill="#cbd5e1"/><path stroke="#64748b" stroke-width="1.8" stroke-linecap="round" d="M4 16h16M6 19.5h12"/></svg>'
+        };
+      }
+      if (c >= 51 && c <= 55) {
+        return {
+          label: '细雨',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 14h11a3.4 3.4 0 00.4-6.77A4.9 4.9 0 008.2 6.2 3.7 3.7 0 006.5 14z" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.1"/><path stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" d="M8.5 17l-1 2.5M12.5 17l-1 2.5M16.5 17l-1 2.5"/></svg>'
+        };
+      }
+      if (c >= 61 && c <= 67) {
+        const lbl = c === 61 ? '小雨' : (c === 63 ? '中雨' : '大雨');
+        return {
+          label: lbl,
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 13.5h11a3.4 3.4 0 00.4-6.77A4.9 4.9 0 008.2 5.7 3.7 3.7 0 006.5 13.5z" fill="#60a5fa" stroke="#2563eb" stroke-width="1.2"/><path stroke="#2563eb" stroke-width="2" stroke-linecap="round" d="M8 16.5l-1.2 3.5M12.2 16.5L11 20M16.4 16.5L15.2 20"/></svg>'
+        };
+      }
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) {
+        return {
+          label: '降雪',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 13.5h11a3.3 3.3 0 00.4-6.57A4.8 4.8 0 008.3 6 3.6 3.6 0 006.5 13.5z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.1"/><circle cx="8.5" cy="18" r="1.4" fill="#0ea5e9"/><circle cx="12.5" cy="19.5" r="1.4" fill="#0284c7"/><circle cx="16.5" cy="18" r="1.4" fill="#0ea5e9"/></svg>'
+        };
+      }
+      if (c >= 80 && c <= 82) {
+        return {
+          label: '阵雨',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="7.5" r="3" fill="#f59e0b"/><path d="M7.5 14h10a3.1 3.1 0 00.3-6.18A4.4 4.4 0 009 7.2 3.3 3.3 0 007.5 14z" fill="#60a5fa" stroke="#2563eb" stroke-width="1.1"/><path stroke="#0284c7" stroke-width="1.9" stroke-linecap="round" d="M9 17l-1 3M13 17l-1 3M17 17l-1 3"/></svg>'
+        };
+      }
+      if (c >= 95) {
+        return {
+          label: '雷阵雨',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 13.5h11.5a3.4 3.4 0 00.4-6.77A4.9 4.9 0 008 5.7 3.7 3.7 0 006 13.5z" fill="#6366f1" stroke="#4338ca" stroke-width="1.2"/><polygon points="12.5,14 9.5,18.2 12,18.2 11,22 15.2,17 12.6,17" fill="#f59e0b"/></svg>'
+        };
+      }
+      return {
+        label: '多云',
+        svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 18h11a3.8 3.8 0 00.5-7.56A5.4 5.4 0 007.4 9.2 4.1 4.1 0 006.5 18z" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.2"/></svg>'
+      };
+    }
+
+    function isProvincialCapitalCity(prov, city) {
+      if (!prov || !city) return false;
+      const cleanCap = String(prov.capital || '').replace(/(市|区|特别行政区|自治州|地区)$/g, '');
+      const cleanCity = String(city.name || '').replace(/(市|区|特别行政区|自治州|地区)$/g, '');
+      if (cleanCap && cleanCity && cleanCap === cleanCity) return true;
+      return Math.abs((city.lat || 0) - (prov.lat || 0)) < 0.05 && Math.abs((city.lon || 0) - (prov.lon || 0)) < 0.05;
+    }
+
+    async function loadProvincePrefectureForecasts(provName) {
+      const prov = CHINA_PROVINCES.find(p => p.name === provName);
+      if (!prov) return;
+      const cities = ALL_PROVINCE_PREFECTURE_CITIES[prov.name] || [
+        { name: prov.capital + '市', lat: prov.lat, lon: prov.lon, tempOffset: 0 }
+      ];
+
+      const statusEl = document.getElementById('provinceHeatmapSyncStatus');
+      const pendingCities = cities.filter(city => {
+        if (isProvincialCapitalCity(prov, city) && state.regionForecastCache[prov.name]?.daily?.length) {
+          return false;
+        }
+        const key = `${prov.name}::${city.name}`;
+        return !(provinceHeatmapState.cityForecastCache[key]?.daily?.length);
+      });
+
+      if (!pendingCities.length) {
+        if (statusEl) statusEl.textContent = '';
+        return;
+      }
+
+      provinceHeatmapState.loadingProvince = provName;
+      if (statusEl) statusEl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i>正在同步各地级市预报…';
+
+      try {
+        for (let start = 0; start < pendingCities.length; start += 5) {
+          if (provinceHeatmapState.province !== provName) return;
+          const batch = pendingCities.slice(start, start + 5);
+          await Promise.all(batch.map(async city => {
+            const key = `${prov.name}::${city.name}`;
+            if (provinceHeatmapState.cityForecastCache[key]?.daily?.length) return;
+            try {
+              const res = await fetchRegionalForecastForProvince({
+                name: city.name,
+                lat: city.lat,
+                lon: city.lon
+              });
+              provinceHeatmapState.cityForecastCache[key] = res;
+            } catch (_) {
+              provinceHeatmapState.cityForecastCache[key] = { daily: [], failed: true };
+            }
+          }));
+          if (provinceHeatmapState.province === provName) {
+            renderProvinceCityHeatmap();
+          }
+        }
+      } finally {
+        if (provinceHeatmapState.loadingProvince === provName) {
+          provinceHeatmapState.loadingProvince = null;
+        }
+        if (provinceHeatmapState.province === provName) {
+          if (statusEl) statusEl.textContent = '';
+          renderProvinceCityHeatmap();
+        }
+      }
+    }
+
+    function buildProvincePrefectureForecastSeries(provName, daysCount) {
+      const prov = CHINA_PROVINCES.find(p => p.name === provName) || CHINA_PROVINCES[0];
+      const cities = ALL_PROVINCE_PREFECTURE_CITIES[prov.name] || [
+        { name: prov.capital + '市', lat: prov.lat, lon: prov.lon, tempOffset: 0 }
+      ];
+
+      const provCachedDaily = (state.regionForecastCache && state.regionForecastCache[prov.name] && Array.isArray(state.regionForecastCache[prov.name].daily))
+        ? state.regionForecastCache[prov.name].daily
+        : [];
+
+      let referenceDaily = provCachedDaily.slice(0, daysCount);
+      if (referenceDaily.length < daysCount) {
+        const seedDays = [];
+        for (let d = 0; d < Math.min(16, daysCount); d++) {
+          const parts = makeRegionalDateParts(null, d);
+          const baseMax = Number.isFinite(prov.maxTemp) ? prov.maxTemp : 22;
+          const baseMin = Number.isFinite(prov.minTemp) ? prov.minTemp : 12;
+          const wCode = prov.code ?? 1;
+          seedDays.push({
+            date: parts.dateStr,
+            dateStr: parts.shortDate,
+            weekday: parts.weekday,
+            maxTemp: baseMax,
+            minTemp: baseMin,
+            meanTemp: (baseMax + baseMin) / 2,
+            weatherCode: wCode,
+            precipitationProb: wCode >= 51 ? 65 : 10,
+            precipitationSum: estimatePrecipMmFromCode(wCode, wCode >= 51 ? 65 : 10),
+            estimated: true
+          });
+        }
+        const extended = createExtendedRegionalDaily(seedDays, prov).slice(0, daysCount);
+        referenceDaily = referenceDaily.length
+          ? referenceDaily.concat(extended.slice(referenceDaily.length))
+          : extended;
+      }
+
+      const dates = referenceDaily.map((item, idx) => {
+        const parts = makeRegionalDateParts(item.date || null, idx);
+        const rawParts = String(parts.dateStr || '').split('-');
+        const mmdd = rawParts.length >= 3 ? `${rawParts[1]}/${rawParts[2]}` : parts.shortDate;
+        return {
+          iso: parts.dateStr,
+          mmdd,
+          wk: idx === 0 ? '今日' : parts.weekday
+        };
+      });
+
+      const rows = cities.map(city => {
+        const cacheKey = `${prov.name}::${city.name}`;
+        const cityCached = provinceHeatmapState.cityForecastCache[cacheKey]?.daily;
+        const isCap = isProvincialCapitalCity(prov, city);
+
+        let rawDaily = null;
+        if (isCap && provCachedDaily.length) {
+          rawDaily = provCachedDaily.slice(0, daysCount);
+        } else if (Array.isArray(cityCached) && cityCached.length) {
+          rawDaily = cityCached.slice(0, daysCount);
+        }
+
+        const daily = dates.map((dt, dIdx) => {
+          const src = rawDaily && rawDaily[dIdx] ? rawDaily[dIdx] : null;
+          if (src && Number.isFinite(src.maxTemp) && Number.isFinite(src.minTemp)) {
+            const wCode = src.weatherCode ?? 1;
+            const pMm = Number.isFinite(src.precipitationSum)
+              ? Number(src.precipitationSum.toFixed(1))
+              : estimatePrecipMmFromCode(wCode, src.precipitationProb ?? 0);
+            return {
+              date: dt.iso,
+              mmdd: dt.mmdd,
+              wk: dt.wk,
+              maxTemp: src.maxTemp,
+              minTemp: src.minTemp,
+              weatherCode: wCode,
+              precipMm: pMm,
+              estimated: Boolean(src.estimated)
+            };
+          }
+          const base = referenceDaily[dIdx] || {};
+          const offset = isCap ? 0 : (Number(city.tempOffset) || 0);
+          const maxC = Number.isFinite(base.maxTemp) ? (base.maxTemp + offset) : null;
+          const minRaw = Number.isFinite(base.minTemp) ? (base.minTemp + offset) : null;
+          const minC = (maxC !== null && minRaw !== null) ? Math.min(minRaw, maxC - 1) : minRaw;
+          const wCode = base.weatherCode ?? 1;
+          const pMm = Number.isFinite(base.precipitationSum)
+            ? Number(base.precipitationSum.toFixed(1))
+            : estimatePrecipMmFromCode(wCode, base.precipitationProb ?? 0);
+          return {
+            date: dt.iso,
+            mmdd: dt.mmdd,
+            wk: dt.wk,
+            maxTemp: maxC,
+            minTemp: minC,
+            weatherCode: wCode,
+            precipMm: pMm,
+            estimated: true
+          };
+        });
+
+        const validMax = daily.map(d => d.maxTemp).filter(Number.isFinite);
+        const validMin = daily.map(d => d.minTemp).filter(Number.isFinite);
+        const totalPrecip = daily.reduce((acc, d) => acc + (Number.isFinite(d.precipMm) ? d.precipMm : 0), 0);
+        const rainyDays = daily.filter(d => Number(d.weatherCode) >= 51 || (d.precipMm || 0) >= 0.5).length;
+        const sunnyDays = daily.filter(d => Number(d.weatherCode) <= 1).length;
+        return {
+          cityName: city.name,
+          periodMax: validMax.length ? Math.max(...validMax) : null,
+          periodMin: validMin.length ? Math.min(...validMin) : null,
+          totalPrecip: Number(totalPrecip.toFixed(1)),
+          rainyDays,
+          sunnyDays,
+          daily
+        };
+      });
+
+      return { prov, dates, rows };
+    }
+
+    function renderProvinceCityHeatmap() {
+      const headEl = document.getElementById('provinceCityHeatmapHead');
+      const bodyEl = document.getElementById('provinceCityHeatmapBody');
+      if (!headEl || !bodyEl) return;
+
+      const provName = provinceHeatmapState.province || '广东';
+      const daysCount = Math.max(7, Math.min(30, Number(provinceHeatmapState.days) || 15));
+      const metric = provinceHeatmapState.metric || 'both';
+
+      const { dates, rows } = buildProvincePrefectureForecastSeries(provName, daysCount);
+      const unitSym = state.unit === 'F' ? '°F' : '°C';
+      const titleMap = {
+        both: `【${provName}】各地级市未来 ${daysCount} 天日最高 / 最低温趋势热力图`,
+        max: `【${provName}】各地级市未来 ${daysCount} 天日最高温趋势热力图`,
+        min: `【${provName}】各地级市未来 ${daysCount} 天日最低温趋势热力图`,
+        weather: `【${provName}】各地级市未来 ${daysCount} 天天气状况矩阵`,
+        precip: `【${provName}】各地级市未来 ${daysCount} 天降水量趋势热力图 (mm)`
+      };
+
+      const titleEl = document.getElementById('provinceHeatmapTitle');
+      if (titleEl) titleEl.textContent = titleMap[metric] || titleMap.both;
+
+      const badgeEl = document.getElementById('provinceHeatmapCityCountBadge');
+      if (badgeEl) badgeEl.textContent = `${rows.length} 城`;
+
+      // 同步快捷天数与指标维度按钮激活态
+      document.querySelectorAll('[data-provhm-days]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-provhm-days')) === daysCount);
+      });
+      const bBoth = document.getElementById('provHmMetricBothBtn');
+      const bMax = document.getElementById('provHmMetricMaxBtn');
+      const bMin = document.getElementById('provHmMetricMinBtn');
+      const bWeather = document.getElementById('provHmMetricWeatherBtn');
+      const bPrecip = document.getElementById('provHmMetricPrecipBtn');
+      if (bBoth) bBoth.className = `prov-hm-btn ${metric === 'both' ? 'active-both' : ''}`;
+      if (bMax) bMax.className = `prov-hm-btn ${metric === 'max' ? 'active-max' : ''}`;
+      if (bMin) bMin.className = `prov-hm-btn ${metric === 'min' ? 'active-min' : ''}`;
+      if (bWeather) bWeather.className = `prov-hm-btn ${metric === 'weather' ? 'active-weather' : ''}`;
+      if (bPrecip) bPrecip.className = `prov-hm-btn ${metric === 'precip' ? 'active-precip' : ''}`;
+
+      // 控制底部色阶显示：天气状况模式不需要色阶
+      const legendWrap = document.getElementById('provinceHeatmapLegendWrap');
+      const legendTitle = document.getElementById('provinceHeatmapLegendTitle');
+      const legendLow = document.getElementById('provinceHeatmapLegendLow');
+      const legendBar = document.getElementById('provinceHeatmapLegendBar');
+      const legendHigh = document.getElementById('provinceHeatmapLegendHigh');
+      const legendNote = document.getElementById('provinceHeatmapLegendNote');
+      if (legendWrap) {
+        if (metric === 'weather') {
+          legendWrap.style.display = 'none';
+        } else {
+          legendWrap.style.display = 'flex';
+          if (metric === 'precip') {
+            if (legendTitle) legendTitle.textContent = '降水量色阶:';
+            if (legendLow) legendLow.textContent = '无雨(0mm)';
+            if (legendBar) legendBar.className = 'prov-hm-legend-bar precip-scale';
+            if (legendHigh) legendHigh.textContent = '暴雨(≥50mm)';
+            if (legendNote) legendNote.textContent = '· 单元格数值为当日累计降水量 (mm)';
+          } else {
+            if (legendTitle) legendTitle.textContent = '温度色阶:';
+            if (legendLow) legendLow.textContent = '严寒(≤0°)';
+            if (legendBar) legendBar.className = 'prov-hm-legend-bar';
+            if (legendHigh) legendHigh.textContent = '酷热(≥32°)';
+            if (legendNote) legendNote.textContent = metric === 'both' ? '· 双温模式下单元格上行为最高温、下行为最低温' : '';
+          }
+        }
+      }
+
+      const summaryHeadLabel = metric === 'weather'
+        ? `${daysCount}日晴雨`
+        : (metric === 'precip' ? `${daysCount}日累计` : `${daysCount}日极值`);
+
+      // 渲染紧凑表头
+      const headCols = dates.map(dt => `
+        <th>
+          <div>${dt.mmdd}</div>
+          <div class="text-[9px] font-semibold text-slate-500">${dt.wk}</div>
+        </th>
+      `).join('');
+
+      headEl.innerHTML = `
+        <tr>
+          <th class="prov-hm-city-sticky">地级市</th>
+          <th class="prov-hm-summary-sticky">${summaryHeadLabel}</th>
+          ${headCols}
+        </tr>
+      `;
+
+      // 渲染紧凑表体
+      const rowsHtml = rows.map(row => {
+        const pMinDisp = Number.isFinite(row.periodMin) ? `${convertTemp(row.periodMin)}°` : '—';
+        const pMaxDisp = Number.isFinite(row.periodMax) ? `${convertTemp(row.periodMax)}°` : '—';
+        const summaryText = metric === 'weather'
+          ? `晴${row.sunnyDays}/雨${row.rainyDays}`
+          : (metric === 'precip' ? `${row.totalPrecip}mm` : `${pMinDisp}~${pMaxDisp}`);
+
+        const cellsHtml = row.daily.map(d => {
+          const hasMax = Number.isFinite(d.maxTemp);
+          const hasMin = Number.isFinite(d.minTemp);
+          const maxDisp = hasMax ? convertTemp(d.maxTemp) : '—';
+          const minDisp = hasMin ? convertTemp(d.minTemp) : '—';
+          const wMeta = getCompactWeatherMeta(d.weatherCode ?? 1);
+          const precipVal = Number.isFinite(d.precipMm) ? d.precipMm : 0;
+          const tipText = `${row.cityName} · ${d.date} (${d.wk}) | ${wMeta.label} · 最高 ${maxDisp}${unitSym} · 最低 ${minDisp}${unitSym} · 降水 ${precipVal}mm`;
+
+          if (metric === 'weather') {
+            return `
+              <td class="prov-hm-cell" data-provhm-tip="${tipText}" title="${tipText}">
+                <div class="prov-hm-weather-cell">
+                  ${wMeta.svg}
+                  <span class="prov-hm-weather-label">${wMeta.label}</span>
+                </div>
+              </td>
+            `;
+          }
+
+          if (metric === 'precip') {
+            const pCol = getProvincePrecipColors(precipVal);
+            const pDisp = precipVal > 0 ? precipVal.toFixed(1) : '0';
+            return `
+              <td class="prov-hm-cell" data-provhm-tip="${tipText}" title="${tipText}">
+                <div class="prov-hm-cell-box" style="background:${pCol.bg};color:${pCol.fg};">
+                  ${pDisp}
+                </div>
+              </td>
+            `;
+          }
+
+          const cMax = getProvinceThermalColors(d.maxTemp);
+          const cMin = getProvinceThermalColors(d.minTemp);
+
+          if (metric === 'both') {
+            return `
+              <td class="prov-hm-cell" data-provhm-tip="${tipText}" title="${tipText}">
+                <div class="prov-hm-cell-dual">
+                  <div class="prov-hm-dual-top" style="background:${cMax.bg};color:${cMax.fg};">${hasMax ? `${maxDisp}°` : '—'}</div>
+                  <div class="prov-hm-dual-bot" style="background:${cMin.bg};color:${cMin.fg};">${hasMin ? `${minDisp}°` : '—'}</div>
+                </div>
+              </td>
+            `;
+          }
+
+          const isMax = metric === 'max';
+          const hasVal = isMax ? hasMax : hasMin;
+          const valDisp = isMax ? maxDisp : minDisp;
+          const col = isMax ? cMax : cMin;
+          return `
+            <td class="prov-hm-cell" data-provhm-tip="${tipText}" title="${tipText}">
+              <div class="prov-hm-cell-box" style="background:${col.bg};color:${col.fg};">
+                ${hasVal ? `${valDisp}°` : '—'}
+              </div>
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr>
+            <td class="prov-hm-city-sticky">${row.cityName}</td>
+            <td class="prov-hm-summary-sticky">${summaryText}</td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join('');
+
+      bodyEl.innerHTML = rowsHtml;
+
+      const hoverTipEl = document.getElementById('provinceHeatmapHoverTip');
+      bodyEl.querySelectorAll('td[data-provhm-tip]').forEach(td => {
+        td.addEventListener('mouseenter', () => {
+          if (hoverTipEl) hoverTipEl.textContent = td.getAttribute('data-provhm-tip') || '';
+        });
+      });
+    }
+
+    function setupProvinceCityHeatmapControls() {
+      const selectEl = document.getElementById('provinceHeatmapSelect');
+      if (!selectEl || provinceHeatmapState.initialized) {
+        renderProvinceCityHeatmap();
+        return;
+      }
+      provinceHeatmapState.initialized = true;
+
+      // 初始天数与顶部区域天气矩阵保持一致
+      provinceHeatmapState.days = state.currentRange || 15;
+
+      // 按七大区 + 港澳台分组填充全部省份选项
+      const groupedNames = new Set();
+      let optHtml = '';
+      if (typeof REGIONAL_FORECAST_GROUPS !== 'undefined' && Array.isArray(REGIONAL_FORECAST_GROUPS)) {
+        REGIONAL_FORECAST_GROUPS.forEach(g => {
+          const validProvs = g.provinces.filter(p => ALL_PROVINCE_PREFECTURE_CITIES[p]);
+          if (!validProvs.length) return;
+          optHtml += `<optgroup label="${g.name}">`;
+          validProvs.forEach(pName => {
+            groupedNames.add(pName);
+            const cnt = ALL_PROVINCE_PREFECTURE_CITIES[pName].length;
+            optHtml += `<option value="${pName}" ${pName === provinceHeatmapState.province ? 'selected' : ''}>${pName}（${cnt}城）</option>`;
+          });
+          optHtml += '</optgroup>';
+        });
+      }
+      const others = Object.keys(ALL_PROVINCE_PREFECTURE_CITIES).filter(p => !groupedNames.has(p));
+      if (others.length) {
+        optHtml += '<optgroup label="港澳台地区">';
+        others.forEach(pName => {
+          const cnt = ALL_PROVINCE_PREFECTURE_CITIES[pName].length;
+          optHtml += `<option value="${pName}" ${pName === provinceHeatmapState.province ? 'selected' : ''}>${pName}（${cnt}城）</option>`;
+        });
+        optHtml += '</optgroup>';
+      }
+      selectEl.innerHTML = optHtml;
+      selectEl.value = provinceHeatmapState.province;
+
+      selectEl.addEventListener('change', () => {
+        provinceHeatmapState.province = selectEl.value || '广东';
+        renderProvinceCityHeatmap();
+        loadProvincePrefectureForecasts(provinceHeatmapState.province);
+        showToast(`已切换至【${provinceHeatmapState.province}】各地级市天气趋势热力图`, 'info');
+      });
+
+      document.querySelectorAll('[data-provhm-metric]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          provinceHeatmapState.metric = btn.getAttribute('data-provhm-metric') || 'both';
+          renderProvinceCityHeatmap();
+        });
+      });
+
+      document.querySelectorAll('[data-provhm-days]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          provinceHeatmapState.days = Number(btn.getAttribute('data-provhm-days')) || 15;
+          renderProvinceCityHeatmap();
+        });
+      });
+
+      renderProvinceCityHeatmap();
+      loadProvincePrefectureForecasts(provinceHeatmapState.province);
+    }
+
     function setupRegionForecastControls() {
+      setupProvinceCityHeatmapControls();
       [7, 15, 30].forEach(daysCount => {
         const rangeButton = document.getElementById(`regionRange${daysCount}Btn`);
         if (rangeButton) rangeButton.addEventListener('click', () => setForecastRange(daysCount));
@@ -5669,25 +7220,237 @@
       lastDynamicDateKey = currentKey;
     }
 
-    // 基于当前城市地理维度与气候演变模型生成过去15年历史气象数据 (2012 - 2026)
+    // 统一解析城市标准经纬度，确保同名城市在所有历史与月度模块拥有完全一致的坐标
+    function resolveCanonicalCityCoords(cityName, fallbackCoords = null) {
+      const clean = String(cityName || '').replace(/市|区|特别行政区|自治州/g, '').trim();
+      if (clean) {
+        const tierMatch = (typeof TIER_CITIES !== 'undefined' ? TIER_CITIES : HOT_CITIES).find(
+          c => c.name === clean || c.name.replace(/市|区/g, '') === clean
+        );
+        if (tierMatch && Number.isFinite(Number(tierMatch.latitude)) && Number.isFinite(Number(tierMatch.longitude))) {
+          return { latitude: Number(tierMatch.latitude), longitude: Number(tierMatch.longitude) };
+        }
+        const provMatch = CHINA_PROVINCES.find(
+          p => p.capital === clean || p.name === clean
+        );
+        if (provMatch && Number.isFinite(Number(provMatch.lat)) && Number.isFinite(Number(provMatch.lon))) {
+          return { latitude: Number(provMatch.lat), longitude: Number(provMatch.lon) };
+        }
+        if (typeof PROVINCE_PRESET_CITIES !== 'undefined') {
+          for (const list of Object.values(PROVINCE_PRESET_CITIES)) {
+            const preset = (list || []).find(c => c.name === cityName || c.name.replace(/市|区|地区|自治州/g, '') === clean);
+            if (preset && Number.isFinite(Number(preset.lat)) && Number.isFinite(Number(preset.lon))) {
+              return { latitude: Number(preset.lat), longitude: Number(preset.lon) };
+            }
+          }
+        }
+      }
+      if (fallbackCoords && Number.isFinite(Number(fallbackCoords.latitude)) && Number.isFinite(Number(fallbackCoords.longitude))) {
+        return { latitude: Number(fallbackCoords.latitude), longitude: Number(fallbackCoords.longitude) };
+      }
+      if (fallbackCoords && Number.isFinite(Number(fallbackCoords.lat)) && Number.isFinite(Number(fallbackCoords.lon))) {
+        return { latitude: Number(fallbackCoords.lat), longitude: Number(fallbackCoords.lon) };
+      }
+      return { latitude: 39.9042, longitude: 116.4074 };
+    }
+
+    // 全站唯一权威单月逐日与月度汇总气象数据生成引擎（【历史天气】与【月度回溯档案】所有图表、卡片、矩阵共用）
+    function generateCanonicalMonthData(cityName, lat, lon, year, month) {
+      const coords = resolveCanonicalCityCoords(cityName, { latitude: lat, longitude: lon });
+      const cLat = coords.latitude;
+      const cLon = coords.longitude;
+      const y = Number(year);
+      const m = Number(month);
+
+      const dateContext = getCurrentDateContext();
+      const isCurrentYear = (y === dateContext.year);
+      const isLeapYear = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      const daysInMonthList = [31, (isLeapYear ? 29 : 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      const daysInMonth = daysInMonthList[m - 1] || 30;
+
+      let status = 'completed';
+      let activeDaysCount = daysInMonth;
+
+      if (isCurrentYear) {
+        if (m < dateContext.month) {
+          status = 'completed';
+          activeDaysCount = daysInMonth;
+        } else if (m === dateContext.month) {
+          status = dateContext.observedDays >= daysInMonth ? 'completed' : 'ongoing';
+          activeDaysCount = Math.min(dateContext.observedDays, daysInMonth);
+        } else {
+          status = 'pending';
+          activeDaysCount = 0;
+        }
+      } else if (y > dateContext.year) {
+        status = 'pending';
+        activeDaysCount = 0;
+      }
+
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const baseAnnual = 28 - Math.abs(cLat) * 0.38;
+      const seasonalAmplitude = Math.max(7, Math.min(18, Math.abs(cLat) * 0.42));
+      const seasonPhase = (m - 1 - 6) / 12 * 2 * Math.PI;
+      const oscillation = Math.sin(y * 1.8 + cLon * 0.1) * 0.65;
+      const monthBaseTemp = baseAnnual + (y - 2012) * 0.08 + oscillation + Math.cos(seasonPhase) * seasonalAmplitude + Math.sin(m * 2 + y) * 0.5;
+
+      const days = [];
+      let extremeMax = -999;
+      let extremeMin = 999;
+      let extremeMaxDate = '';
+      let extremeMinDate = '';
+      let totalSunny = 0;
+      let totalCloudy = 0;
+      let totalRainy = 0;
+      let totalPrecipMm = 0;
+
+      let dAbove30 = status === 'pending' ? null : 0;
+      let d20to30 = status === 'pending' ? null : 0;
+      let d10to20 = status === 'pending' ? null : 0;
+      let dBelow10 = status === 'pending' ? null : 0;
+      const maxTierCounts = { above30: 0, '20to30': 0, '10to20': 0, '0to10': 0, below0: 0 };
+      const minTierCounts = { above30: 0, '20to30': 0, '10to20': 0, '0to10': 0, below0: 0 };
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateObj = new Date(y, m - 1, d);
+        const weekdayStr = weekdays[dateObj.getDay()];
+        const isPastDay = (status === 'completed') || (status === 'ongoing' && d <= activeDaysCount);
+
+        if (!isPastDay) {
+          days.push({
+            day: d,
+            dateStr: `${m}/${d}`,
+            weekday: weekdayStr,
+            fullDateString: `${y}年${m}月${d}日 ${weekdayStr}`,
+            status: 'pending',
+            maxTemp: null,
+            minTemp: null,
+            avgTemp: null,
+            precipMm: 0,
+            weatherCode: null,
+            weatherText: '待观测',
+            weatherIcon: 'fa-clock text-white/30'
+          });
+          continue;
+        }
+
+        const wave = Math.sin((d / daysInMonth) * Math.PI * 2.8 + m * 0.5) * 4.6;
+        const noise = Math.sin(d * 3.7 + y * 1.5 + cLon * 0.05) * 2.1;
+        const dayMax = Math.round(monthBaseTemp + 5.0 + wave + noise);
+        const diurnalRange = Math.max(5, Math.round(7 + Math.abs(Math.sin(d * 0.61 + m * 0.8 + y * 0.13)) * 4));
+        const dayMin = dayMax - diurnalRange;
+        const dayAvg = Math.round(((dayMax + dayMin) / 2) * 10) / 10;
+
+        if (dayMax > extremeMax) {
+          extremeMax = dayMax;
+          extremeMaxDate = `${m}月${d}日`;
+        }
+        if (dayMin < extremeMin) {
+          extremeMin = dayMin;
+          extremeMinDate = `${m}月${d}日`;
+        }
+
+        if (dayMax >= 30) dAbove30++;
+        else if (dayMax >= 20) d20to30++;
+        else if (dayMax >= 10) d10to20++;
+        else dBelow10++;
+
+        maxTierCounts[getTemperatureTierBucket(dayMax)]++;
+        minTierCounts[getTemperatureTierBucket(dayMin)]++;
+
+        const rainThreshold = 0.48 - Math.max(0, Math.sin((m - 2) / 12 * Math.PI) * 0.22);
+        const rainSeed = Math.sin(d * 2.1 + m * 3.3 + y * 1.3 + cLat * 0.1);
+        let code = 0;
+        let pMm = 0;
+
+        if (rainSeed > rainThreshold) {
+          code = rainSeed > 0.78 ? 63 : 61;
+          pMm = Math.round((rainSeed * 16 + 3) * 10) / 10;
+          totalRainy++;
+          totalPrecipMm += pMm;
+        } else if (rainSeed > -0.18) {
+          code = 2;
+          totalCloudy++;
+        } else {
+          code = 0;
+          totalSunny++;
+        }
+
+        const wInfo = parseWeatherCode(code, 1);
+        days.push({
+          day: d,
+          dateStr: `${m}/${d}`,
+          weekday: weekdayStr,
+          fullDateString: `${y}年${m}月${d}日 ${weekdayStr}`,
+          status: 'completed',
+          maxTemp: dayMax,
+          minTemp: dayMin,
+          avgTemp: dayAvg,
+          precipMm: pMm,
+          weatherCode: code,
+          weatherText: wInfo.text,
+          weatherIcon: wInfo.icon
+        });
+      }
+
+      const activeDaysList = days.filter(d => d.status === 'completed');
+      const avgTemp = activeDaysList.length > 0
+        ? Math.round((activeDaysList.reduce((acc, cur) => acc + cur.avgTemp, 0) / activeDaysList.length) * 10) / 10
+        : null;
+      const roundedPrecipMm = Math.round(totalPrecipMm * 10) / 10;
+
+      return {
+        city: cityName || (state.monthlyArchive ? state.monthlyArchive.city : '北京'),
+        year: y,
+        month: m,
+        name: `${m}月`,
+        status,
+        daysInMonth,
+        activeDaysCount,
+        extremeMax: extremeMax === -999 ? null : extremeMax,
+        extremeMaxDate: extremeMaxDate || '--',
+        extremeMin: extremeMin === 999 ? null : extremeMin,
+        extremeMinDate: extremeMinDate || '--',
+        maxTemp: extremeMax === -999 ? null : extremeMax,
+        minTemp: extremeMin === 999 ? null : extremeMin,
+        avgTemp,
+        totalSunny,
+        totalCloudy,
+        totalRainy,
+        totalPrecipMm: roundedPrecipMm,
+        sunnyDays: totalSunny,
+        cloudyDays: totalCloudy,
+        rainyDays: totalRainy,
+        precipMm: Math.round(roundedPrecipMm),
+        days,
+        dailyList: days,
+        daysAbove30: dAbove30,
+        days20to30: d20to30,
+        days10to20: d10to20,
+        daysBelow10: dBelow10,
+        maxDaysAbove30: maxTierCounts.above30,
+        maxDays20to30: maxTierCounts['20to30'],
+        maxDays10to20: maxTierCounts['10to20'],
+        maxDays0to10: maxTierCounts['0to10'],
+        maxDaysBelow0: maxTierCounts.below0,
+        minDaysAbove30: minTierCounts.above30,
+        minDays20to30: minTierCounts['20to30'],
+        minDays10to20: minTierCounts['10to20'],
+        minDays0to10: minTierCounts['0to10'],
+        minDaysBelow0: minTierCounts.below0
+      };
+    }
+
+    // 基于当前城市地理维度与统一权威单月生成引擎生成过去15年历史气象数据 (2012 - 2026)
     function generateHistoricalDataForCity(city, updateGlobalState = true) {
       const dateContext = getCurrentDateContext();
       const lastDataYear = Math.max(2026, dateContext.year);
-      const lat = city.latitude || 39.9;
-      const lon = city.longitude || 116.4;
-      const baseCityAnnualTemp = Math.round((28 - Math.abs(lat) * 0.38) * 10) / 10;
-      const seasonalAmplitude = Math.max(7, Math.min(18, Math.abs(lat) * 0.42));
+      const coords = resolveCanonicalCityCoords(city?.name, city);
 
       const years = {};
-      const monthlyBaselineSum = new Array(12).fill(0);
       const fifteenYearSummary = [];
 
       for (let y = 2012; y <= lastDataYear; y++) {
-        const yearOffset = y - 2012;
-        const warmingTrend = yearOffset * 0.08;
-        const oscillation = Math.sin(y * 1.8 + lon * 0.1) * 0.65;
-        const yearAnnualBase = baseCityAnnualTemp + warmingTrend + oscillation;
-
         const months = [];
         let totalSunny = 0;
         let totalRainy = 0;
@@ -5696,130 +7459,17 @@
         let extremeMax = -999;
         let extremeMin = 999;
 
-        const daysInMonthList = [31, (y % 4 === 0 ? 29 : 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-
         for (let m = 1; m <= 12; m++) {
-          const daysInMonth = daysInMonthList[m - 1];
-          const isCurrentYear = (y === dateContext.year);
-
-          let monthStatus = 'completed';
-          let activeDaysCount = daysInMonth;
-
-          if (isCurrentYear) {
-            if (m < dateContext.month) {
-              monthStatus = 'completed';
-              activeDaysCount = daysInMonth;
-            } else if (m === dateContext.month) {
-              monthStatus = dateContext.observedDays >= daysInMonth ? 'completed' : 'ongoing';
-              activeDaysCount = Math.min(dateContext.observedDays, daysInMonth);
-            } else {
-              monthStatus = 'pending';
-              activeDaysCount = 0;
-            }
+          const mData = generateCanonicalMonthData(city?.name || '北京', coords.latitude, coords.longitude, y, m);
+          if (mData.status !== 'pending') {
+            if (mData.maxTemp !== null && mData.maxTemp > extremeMax) extremeMax = mData.maxTemp;
+            if (mData.minTemp !== null && mData.minTemp < extremeMin) extremeMin = mData.minTemp;
+            totalSunny += mData.sunnyDays;
+            totalRainy += mData.rainyDays;
+            totalCloudy += mData.cloudyDays;
+            totalPrecip += mData.precipMm;
           }
-
-          let monthAvg = null;
-          let monthMax = null;
-          let monthMin = null;
-          let sunnyDays = 0;
-          let cloudyDays = 0;
-          let rainyDays = 0;
-          let precipMm = 0;
-          let dAbove30 = null;
-          let d20to30 = null;
-          let d10to20 = null;
-          let dBelow10 = null;
-          const dailyList = [];
-          const maxTierCounts = { above30: 0, '20to30': 0, '10to20': 0, '0to10': 0, below0: 0 };
-          const minTierCounts = { above30: 0, '20to30': 0, '10to20': 0, '0to10': 0, below0: 0 };
-
-          if (monthStatus !== 'pending') {
-            const seasonPhase = (m - 1 - 6) / 12 * 2 * Math.PI;
-            monthAvg = Math.round((yearAnnualBase + Math.cos(seasonPhase) * seasonalAmplitude + (Math.sin(m * 2 + y) * 0.5)) * 10) / 10;
-            monthMax = Math.round((monthAvg + 5.5 + Math.abs(Math.sin(m * 1.4 + y)) * 2) * 10) / 10;
-            monthMin = Math.round((monthAvg - 5.5 - Math.abs(Math.cos(m * 1.2 + y)) * 2) * 10) / 10;
-
-            if (monthMax > extremeMax) extremeMax = monthMax;
-            if (monthMin < extremeMin) extremeMin = monthMin;
-
-            const rainFactor = Math.max(0.12, Math.sin((m - 2) / 12 * Math.PI) * 0.35);
-            rainyDays = activeDaysCount > 0
-              ? Math.max(1, Math.min(activeDaysCount, Math.round(activeDaysCount * rainFactor + Math.sin(y * 3 + m) * 1.5)))
-              : 0;
-            sunnyDays = activeDaysCount > 0
-              ? Math.max(1, Math.round((activeDaysCount - rainyDays) * (0.55 + Math.sin(y + m * 0.7) * 0.08)))
-              : 0;
-            cloudyDays = Math.max(0, activeDaysCount - rainyDays - sunnyDays);
-            precipMm = Math.round(rainyDays * (7 + Math.abs(Math.sin(m * 1.7)) * 10));
-
-            dAbove30 = 0;
-            d20to30 = 0;
-            d10to20 = 0;
-            dBelow10 = 0;
-
-            for (let d = 1; d <= daysInMonth; d++) {
-              if (d <= activeDaysCount) {
-                const dayWave = Math.sin((d / daysInMonth) * Math.PI * 2.6 + m * 0.7) * (monthMax - monthMin) * 0.45;
-                const dayNoise = Math.sin(d * 4.2 + y) * 1.4;
-                // 用日最高温估算日间温度，再结合逐日昼夜温差估算日最低温；两套分档分别统计。
-                const dayMax = Math.round((monthAvg + 3.2 + dayWave + dayNoise) * 10) / 10;
-                const diurnalRange = 7 + Math.abs(Math.sin(d * 0.61 + m * 0.8 + y * 0.13)) * 5;
-                const dayMin = Math.round((dayMax - diurnalRange) * 10) / 10;
-                const dayAvg = Math.round(((dayMax + dayMin) / 2) * 10) / 10;
-
-                if (dayMax >= 30) dAbove30++;
-                else if (dayMax >= 20) d20to30++;
-                else if (dayMax >= 10) d10to20++;
-                else dBelow10++;
-
-                maxTierCounts[getTemperatureTierBucket(dayMax)]++;
-                minTierCounts[getTemperatureTierBucket(dayMin)]++;
-                dailyList.push({ day: d, avgTemp: dayAvg, maxTemp: dayMax, minTemp: dayMin });
-              } else {
-                dailyList.push({ day: d, avgTemp: null, maxTemp: null, minTemp: null });
-              }
-            }
-
-            totalSunny += sunnyDays;
-            totalRainy += rainyDays;
-            totalCloudy += cloudyDays;
-            totalPrecip += precipMm;
-            monthlyBaselineSum[m - 1] += monthAvg;
-          } else {
-            for (let d = 1; d <= daysInMonth; d++) {
-              dailyList.push({ day: d, avgTemp: null, maxTemp: null, minTemp: null });
-            }
-          }
-
-          months.push({
-            month: m,
-            name: `${m}月`,
-            status: monthStatus,
-            activeDaysCount,
-            daysInMonth,
-            avgTemp: monthAvg,
-            maxTemp: monthMax,
-            minTemp: monthMin,
-            sunnyDays,
-            cloudyDays,
-            rainyDays,
-            precipMm,
-            dailyList,
-            daysAbove30: dAbove30,
-            days20to30: d20to30,
-            days10to20: d10to20,
-            daysBelow10: dBelow10,
-            maxDaysAbove30: maxTierCounts.above30,
-            maxDays20to30: maxTierCounts['20to30'],
-            maxDays10to20: maxTierCounts['10to20'],
-            maxDays0to10: maxTierCounts['0to10'],
-            maxDaysBelow0: maxTierCounts.below0,
-            minDaysAbove30: minTierCounts.above30,
-            minDays20to30: minTierCounts['20to30'],
-            minDays10to20: minTierCounts['10to20'],
-            minDays0to10: minTierCounts['0to10'],
-            minDaysBelow0: minTierCounts.below0
-          });
+          months.push(mData);
         }
 
         const validMonths = months.filter(m => m.avgTemp !== null);
@@ -5830,8 +7480,8 @@
         years[y] = {
           year: y,
           yearAvgTemp,
-          extremeMax,
-          extremeMin,
+          extremeMax: extremeMax === -999 ? 0 : extremeMax,
+          extremeMin: extremeMin === 999 ? 0 : extremeMin,
           totalSunny,
           totalRainy,
           totalCloudy,
@@ -6034,13 +7684,14 @@
           compMonthObj ? compMonthObj.daysInMonth : 30
         );
         labels = Array.from({ length: maxDays }, (_, idx) => `${idx + 1}日`);
+        const formatVal = (v) => (v === null || v === undefined) ? null : (state.unit === 'F' ? convertTemp(v) : v);
         selTemps = Array.from({ length: maxDays }, (_, idx) => {
           const item = selMonthObj && selMonthObj.dailyList ? selMonthObj.dailyList[idx] : null;
-          return item && item[key] !== null && item[key] !== undefined ? item[key] : null;
+          return item ? formatVal(item[key]) : null;
         });
         compTemps = Array.from({ length: maxDays }, (_, idx) => {
           const item = compMonthObj && compMonthObj.dailyList ? compMonthObj.dailyList[idx] : null;
-          return item && item[key] !== null && item[key] !== undefined ? item[key] : null;
+          return item ? formatVal(item[key]) : null;
         });
         selSeriesLabel = `${selYear}年${selMonth}月 (${metricName})`;
         compSeriesLabel = `${compYear}年${selMonth}月 (${metricName})`;
@@ -6052,8 +7703,9 @@
       } else {
         metricName = metric === 'avg' ? '月均温' : (metric === 'max' ? '最高温' : '最低温');
         labels = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
-        selTemps = selData.months.map(m => (m && m[key] !== null && m[key] !== undefined) ? m[key] : null);
-        compTemps = compData.months.map(m => (m && m[key] !== null && m[key] !== undefined) ? m[key] : null);
+        const formatVal = (v) => (v === null || v === undefined) ? null : (state.unit === 'F' ? convertTemp(v) : v);
+        selTemps = selData.months.map(m => m ? formatVal(m[key]) : null);
+        compTemps = compData.months.map(m => m ? formatVal(m[key]) : null);
         selSeriesLabel = `${selYear}年 (${metricName})`;
         compSeriesLabel = `${compYear}年 (${metricName})`;
 
@@ -7178,7 +8830,9 @@
       }
       function displayValue(value) {
         if (value === null || value === undefined || value === '' || !Number.isFinite(Number(value))) return '—';
-        return metric === 'precip' ? String(Math.round(Number(value))) : Number(value).toFixed(1);
+        if (metric === 'precip') return String(Math.round(Number(value)));
+        const num = Number(value);
+        return Number.isInteger(num) ? String(num) : num.toFixed(1);
       }
 
       const months = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -7235,150 +8889,17 @@
       bindMatrixHoverEvents(container);
     }
 
-    // 基于指定城市、年份与月份生成整月逐日气象历史档案
+    // 基于指定城市、年份与月份生成整月逐日气象历史档案（与【历史天气】共用同一权威生成引擎）
     function generateMonthlyArchiveData(city, year, month) {
-      const dateContext = getCurrentDateContext();
-      const isCurrentYear = (year === dateContext.year);
-      const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
-      const daysInMonthList = [31, (isLeapYear ? 29 : 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-      const daysInMonth = daysInMonthList[month - 1];
-
-      let status = 'completed';
-      let activeDaysCount = daysInMonth;
-
-      if (isCurrentYear) {
-        if (month < dateContext.month) {
-          status = 'completed';
-          activeDaysCount = daysInMonth;
-        } else if (month === dateContext.month) {
-          status = dateContext.observedDays >= daysInMonth ? 'completed' : 'ongoing';
-          activeDaysCount = Math.min(dateContext.observedDays, daysInMonth);
-        } else {
-          status = 'pending';
-          activeDaysCount = 0;
-        }
-      }
-
-      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-      const lat = state.monthlyArchive.cityCoords ? state.monthlyArchive.cityCoords.latitude : 23.02;
-      const lon = state.monthlyArchive.cityCoords ? state.monthlyArchive.cityCoords.longitude : 113.75;
-
-      const baseAnnual = 28 - Math.abs(lat) * 0.38;
-      const seasonalAmplitude = Math.max(7, Math.min(18, Math.abs(lat) * 0.42));
-      const seasonPhase = (month - 1 - 6) / 12 * 2 * Math.PI;
-      const monthBaseTemp = baseAnnual + (year - 2012) * 0.08 + Math.cos(seasonPhase) * seasonalAmplitude + Math.sin(month * 2 + year) * 0.6;
-
-      const days = [];
-      let extremeMax = -999;
-      let extremeMin = 999;
-      let extremeMaxDate = '';
-      let extremeMinDate = '';
-      let totalSunny = 0;
-      let totalCloudy = 0;
-      let totalRainy = 0;
-      let totalPrecipMm = 0;
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateObj = new Date(year, month - 1, d);
-        const weekdayStr = weekdays[dateObj.getDay()];
-        const isPastDay = (status === 'completed') || (status === 'ongoing' && d <= activeDaysCount);
-
-        if (!isPastDay) {
-          days.push({
-            day: d,
-            dateStr: `${month}/${d}`,
-            weekday: weekdayStr,
-            fullDateString: `${year}年${month}月${d}日 ${weekdayStr}`,
-            status: 'pending',
-            maxTemp: null,
-            minTemp: null,
-            precipMm: 0,
-            weatherCode: 1,
-            weatherText: '待观测',
-            weatherIcon: 'fa-clock text-white/30'
-          });
-          continue;
-        }
-
-        const wave = Math.sin((d / daysInMonth) * Math.PI * 2.8 + month * 0.5) * 5.2;
-        const noise = Math.sin(d * 3.7 + year * 1.5) * 2.4;
-        const dayMax = Math.round((monthBaseTemp + 5.5 + wave + noise) * 10) / 10;
-        const dayMin = Math.round((monthBaseTemp - 4.5 + wave * 0.8 + noise * 0.5) * 10) / 10;
-
-        if (dayMax > extremeMax) {
-          extremeMax = dayMax;
-          extremeMaxDate = `${month}月${d}日`;
-        }
-        if (dayMin < extremeMin) {
-          extremeMin = dayMin;
-          extremeMinDate = `${month}月${d}日`;
-        }
-
-        const rainSeed = Math.sin(d * 2.1 + month * 3.3 + year);
-        let code = 0;
-        let pMm = 0;
-
-        if (rainSeed > 0.42) {
-          code = rainSeed > 0.78 ? 63 : 61;
-          pMm = Math.round((rainSeed * 18 + 4) * 10) / 10;
-          totalRainy++;
-          totalPrecipMm += pMm;
-        } else if (rainSeed > -0.2) {
-          code = 2;
-          totalCloudy++;
-        } else {
-          code = 0;
-          totalSunny++;
-        }
-
-        const wInfo = parseWeatherCode(code, 1);
-        days.push({
-          day: d,
-          dateStr: `${month}/${d}`,
-          weekday: weekdayStr,
-          fullDateString: `${year}年${month}月${d}日 ${weekdayStr}`,
-          status: 'completed',
-          maxTemp: dayMax,
-          minTemp: dayMin,
-          precipMm: pMm,
-          weatherCode: code,
-          weatherText: wInfo.text,
-          weatherIcon: wInfo.icon
-        });
-      }
-
-      const activeDaysList = days.filter(d => d.status === 'completed');
-      const avgTemp = activeDaysList.length > 0
-        ? Math.round((activeDaysList.reduce((acc, cur) => acc + (cur.maxTemp + cur.minTemp) / 2, 0) / activeDaysList.length) * 10) / 10
-        : null;
-
-      return {
-        city: city || state.monthlyArchive.city,
-        year,
-        month,
-        status,
-        daysInMonth,
-        activeDaysCount,
-        extremeMax: extremeMax === -999 ? null : extremeMax,
-        extremeMaxDate: extremeMaxDate || '--',
-        extremeMin: extremeMin === 999 ? null : extremeMin,
-        extremeMinDate: extremeMinDate || '--',
-        avgTemp,
-        totalSunny,
-        totalCloudy,
-        totalRainy,
-        totalPrecipMm: Math.round(totalPrecipMm * 10) / 10,
-        days
-      };
+      const targetCity = city || state.monthlyArchive.city;
+      const coords = resolveCanonicalCityCoords(targetCity, state.monthlyArchive.cityCoords);
+      return generateCanonicalMonthData(targetCity, coords.latitude, coords.longitude, year, month);
     }
 
-    // 计算指定城市/省份在特定年份、月份与维度的历史气象指标
+    // 计算指定城市/省份在特定年份、月份与维度的历史气象指标（与权威单月引擎完全同源）
     function computeHistoricalEntityMetric(lat, lon, year, month, dimKey) {
-      const dateContext = getCurrentDateContext();
-      const isCurrentYear = (year === dateContext.year);
-      
-      // 当前年份的未来月份尚未发生，保持待观测空值，不将未发生数据更新到地图中。
-      if (isCurrentYear && month > dateContext.month) {
+      const mArchive = generateCanonicalMonthData('', lat, lon, year, month);
+      if (mArchive.status === 'pending') {
         return {
           isPending: true,
           maxTemp: null,
@@ -7389,50 +8910,16 @@
           daysBelow10: null
         };
       }
-
-      const isOngoing = (isCurrentYear && month === dateContext.month && dateContext.observedDays < new Date(year, month, 0).getDate());
-      const isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
-      const daysCountInMonth = [31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1] || 30;
-      // 进行中的月份仅统计截至昨日已走完的完整天数，不预演当日及之后日期。
-      const activeDaysCount = isOngoing ? Math.min(dateContext.observedDays, daysCountInMonth) : daysCountInMonth;
-
-      const baseAnnual = 28 - Math.abs(lat) * 0.38;
-      const seasonalAmplitude = Math.max(7, Math.min(18, Math.abs(lat) * 0.42));
-      const seasonPhase = (month - 1 - 6) / 12 * 2 * Math.PI;
-      const monthAvg = baseAnnual + (year - 2012) * 0.08 + Math.cos(seasonPhase) * seasonalAmplitude + Math.sin(month * 2 + year + lon * 0.1) * 0.6;
-
-      const maxT = Math.round((monthAvg + 5.5 + Math.abs(Math.sin(month * 1.4 + year)) * 2) * 10) / 10;
-      const minT = Math.round((monthAvg - 5.5 - Math.abs(Math.cos(month * 1.2 + year)) * 2) * 10) / 10;
-      
-      // 按照实际已发生的有效天数比例计算雨天与降水量
-      const rainFactor = Math.max(0.1, Math.sin((month - 2) / 12 * Math.PI) * 0.35 + Math.sin(year + lat) * 0.05);
-      const rainD = activeDaysCount > 0
-        ? Math.max(1, Math.min(activeDaysCount, Math.round(activeDaysCount * rainFactor + Math.sin(year * 3 + month + lon) * 1.5)))
-        : 0;
-      const precip = Math.round(rainD * (7 + Math.abs(Math.sin(month * 1.7 + lat * 0.2)) * 12));
-
-      // 测算 ≥30°C 高温天数与 <10°C 低温天数（严格按 activeDaysCount 已走完天数统计）
-      let dAbove30 = 0;
-      let dBelow10 = 0;
-
-      for (let d = 1; d <= activeDaysCount; d++) {
-        const dayWave = Math.sin((d / daysCountInMonth) * Math.PI * 2.6 + month * 0.7) * (maxT - minT) * 0.45;
-        const dayNoise = Math.sin(d * 4.2 + year) * 1.4;
-        const dayT = Math.round(monthAvg + 3.2 + dayWave + dayNoise);
-        if (dayT >= 30) dAbove30++;
-        if (dayT < 10) dBelow10++;
-      }
-
       return {
         isPending: false,
-        isOngoing,
-        activeDaysCount,
-        maxTemp: maxT,
-        minTemp: minT,
-        rainyDays: rainD,
-        precip: precip,
-        daysAbove30: dAbove30,
-        daysBelow10: dBelow10
+        isOngoing: mArchive.status === 'ongoing',
+        activeDaysCount: mArchive.activeDaysCount,
+        maxTemp: mArchive.extremeMax,
+        minTemp: mArchive.extremeMin,
+        rainyDays: mArchive.totalRainy,
+        precip: mArchive.precipMm,
+        daysAbove30: mArchive.maxDaysAbove30,
+        daysBelow10: (mArchive.maxDays0to10 || 0) + (mArchive.maxDaysBelow0 || 0)
       };
     }
 
@@ -8332,63 +9819,24 @@
       });
     }
 
-    // 获取单个年份指定月份的逐日历史气象记录。
-    // 当前正在进行的月份改用 forecast API 补齐近期已发生/未来短期数据。
+    // 获取单个年份指定月份的逐日历史气象记录（与【月度回溯档案】逐日走势图及【历史天气】逐日对比图完全同源）
     async function fetchMonthlyArchiveYearDaily(year, month, coords) {
       const pad = value => String(value).padStart(2, '0');
-      const monthStart = `${year}-${pad(month)}-01`;
-      const now = new Date();
-      const shanghaiNowText = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).format(now);
-      const [currentYear, currentMonth] = shanghaiNowText.split('-').map(Number);
-      const isCurrentSelectedMonth = year === currentYear && month === currentMonth;
-      const dailyFields = 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum';
-      let url;
-
-      if (isCurrentSelectedMonth) {
-        const params = new URLSearchParams({
-          latitude: String(coords.latitude),
-          longitude: String(coords.longitude),
-          daily: dailyFields,
-          timezone: 'Asia/Shanghai',
-          past_days: '92',
-          forecast_days: '16'
-        });
-        url = `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
-      } else {
-        const daysInMonth = new Date(year, month, 0).getDate();
-        const monthEnd = `${year}-${pad(month)}-${pad(daysInMonth)}`;
-        const params = new URLSearchParams({
-          latitude: String(coords.latitude),
-          longitude: String(coords.longitude),
-          start_date: monthStart,
-          end_date: monthEnd,
-          daily: dailyFields,
-          timezone: 'Asia/Shanghai'
-        });
-        url = `https://archive-api.open-meteo.com/v1/archive?${params.toString()}`;
-      }
-
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`天气档案接口请求失败 (${response.status})`);
-      const payload = await response.json();
-      const daily = payload.daily;
-      if (!daily || !Array.isArray(daily.time)) throw new Error('接口未返回逐日气象数据');
-
+      const targetCity = state.monthlyArchive ? state.monthlyArchive.city : '';
+      const resolved = resolveCanonicalCityCoords(targetCity, coords);
+      const archive = generateCanonicalMonthData(targetCity, resolved.latitude, resolved.longitude, year, month);
       const dayMap = {};
-      daily.time.forEach((dateText, index) => {
-        if (!dateText || !dateText.startsWith(`${year}-${pad(month)}-`)) return;
-        const dayNumber = Number(dateText.slice(8, 10));
-        dayMap[dayNumber] = {
-          date: dateText,
-          maxTemp: finiteWeatherNumber(daily.temperature_2m_max?.[index]),
-          minTemp: finiteWeatherNumber(daily.temperature_2m_min?.[index]),
-          precipitation: finiteWeatherNumber(daily.precipitation_sum?.[index]),
-          weatherCode: finiteWeatherNumber(daily.weather_code?.[index])
+      (archive.days || []).forEach(d => {
+        if (d.status !== 'completed') return;
+        dayMap[d.day] = {
+          date: `${year}-${pad(month)}-${pad(d.day)}`,
+          maxTemp: d.maxTemp,
+          minTemp: d.minTemp,
+          precipitation: d.precipMm,
+          weatherCode: d.weatherCode
         };
       });
-      return { year, month, dayMap, source: isCurrentSelectedMonth ? '近期预报补充' : '历史档案', failed: false };
+      return { year, month, dayMap, source: '统一历史气象档案', failed: false };
     }
 
     function renderMonthlyArchiveThreeYearMatrix(years, month, results, loading = false) {
@@ -8423,7 +9871,8 @@
         years.forEach((year, yearIndex) => {
           const record = results?.[year]?.dayMap?.[dayNumber] || null;
           const noSuchDay = dayNumber > daysInEachYear[yearIndex];
-          const isFuture = year === currentYear && month === currentMonth && dayNumber > currentDay;
+          const dateCtx = getCurrentDateContext();
+          const isFuture = (year > dateCtx.year) || (year === dateCtx.year && month > dateCtx.month) || (year === dateCtx.year && month === dateCtx.month && dayNumber > dateCtx.observedDays);
           const unavailableLabel = noSuchDay ? '—' : (isFuture ? '待观测' : (results?.[year]?.failed ? '获取失败' : '暂无数据'));
           const yearDivider = yearIndex > 0 ? 'ma3-year-divider' : '';
 
@@ -9569,6 +11018,8 @@
         (selectedAccount === ADMIN_ACCOUNT_ID || SUB_ACCOUNT_CREDENTIALS[selectedAccount] || customAccounts[selectedAccount])
       ) {
         accountSelect.value = selectedAccount;
+      } else {
+        accountSelect.value = ADMIN_ACCOUNT_ID;
       }
     }
 
@@ -9853,7 +11304,11 @@
           const isPass = passwordInput.type === 'password';
           passwordInput.type = isPass ? 'text' : 'password';
           if (togglePasswordIcon) {
-            togglePasswordIcon.className = isPass ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+            if (togglePasswordIcon.tagName && togglePasswordIcon.tagName.toLowerCase() === 'svg') {
+              togglePasswordIcon.style.color = isPass ? '#4f46e5' : '#94a3b8';
+            } else {
+              togglePasswordIcon.className = isPass ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+            }
           }
         });
       }
@@ -9893,8 +11348,8 @@
         const rect = wrapper.getBoundingClientRect();
         mouseNormX = (e.clientX - rect.left) / rect.width - 0.5;
         mouseNormY = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotateY = (mouseNormX * 10).toFixed(2);
-        const rotateX = (-mouseNormY * 10).toFixed(2);
+        const rotateY = (mouseNormX * 2.2).toFixed(2);
+        const rotateX = (-mouseNormY * 2.2).toFixed(2);
         card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
       });
 
