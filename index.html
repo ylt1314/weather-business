@@ -905,6 +905,219 @@
       }
     }
 
+    /* 省份各地级市未来N天天气趋势热力图（紧凑矩阵样式，仅限定 #provinceCityHeatmapSection，不污染其他模块） */
+    #provinceCityHeatmapSection {
+      position: relative;
+    }
+    #provinceCityHeatmapSection .prov-hm-shell {
+      overflow: auto;
+      max-width: 100%;
+      max-height: 460px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+    #provinceCityHeatmapSection .prov-hm-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: max-content;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    #provinceCityHeatmapSection .prov-hm-table th,
+    #provinceCityHeatmapSection .prov-hm-table td {
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      text-align: center;
+      vertical-align: middle;
+      padding: 2px 2px;
+    }
+    #provinceCityHeatmapSection .prov-hm-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      background: #eaf2fb;
+      color: #1e3a5f;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 44px;
+      padding: 4px 3px;
+      line-height: 1.2;
+    }
+    #provinceCityHeatmapSection .prov-hm-table .prov-hm-city-sticky {
+      position: sticky;
+      left: 0;
+      z-index: 8;
+      min-width: 88px;
+      width: 88px;
+      background: #f8fafc;
+      color: #0f172a;
+      text-align: left;
+      padding: 3px 7px;
+      border-right: 1.5px solid #cbd5e1;
+      font-weight: 800;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    #provinceCityHeatmapSection .prov-hm-table thead .prov-hm-city-sticky {
+      z-index: 16;
+      background: #dce9f8;
+    }
+    #provinceCityHeatmapSection .prov-hm-table .prov-hm-summary-sticky {
+      position: sticky;
+      left: 88px;
+      z-index: 7;
+      min-width: 68px;
+      width: 68px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 4px;
+      border-right: 1.5px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    #provinceCityHeatmapSection .prov-hm-table thead .prov-hm-summary-sticky {
+      z-index: 15;
+      background: #dce9f8;
+    }
+    #provinceCityHeatmapSection .prov-hm-cell {
+      padding: 2px !important;
+      position: relative;
+      cursor: default;
+      transition: filter 0.14s ease;
+    }
+    #provinceCityHeatmapSection .prov-hm-cell:hover {
+      filter: brightness(0.94);
+      z-index: 4;
+      box-shadow: inset 0 0 0 1.5px #0f172a;
+    }
+    #provinceCityHeatmapSection .prov-hm-cell-box {
+      border-radius: 4px;
+      padding: 3px 2px;
+      min-height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    #provinceCityHeatmapSection .prov-hm-cell-dual {
+      border-radius: 4px;
+      overflow: hidden;
+      min-height: 29px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    #provinceCityHeatmapSection .prov-hm-dual-top,
+    #provinceCityHeatmapSection .prov-hm-dual-bot {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      padding: 1px 2px;
+    }
+    #provinceCityHeatmapSection .prov-hm-dual-top {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    #provinceCityHeatmapSection .prov-hm-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.82);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22);
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-max {
+      background: #f59e0b;
+      color: #1c1917;
+      border-color: #fbbf24;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-min {
+      background: #0ea5e9;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-both {
+      background: linear-gradient(90deg, #f59e0b 0%, #0ea5e9 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-weather {
+      background: #10b981;
+      color: #ffffff;
+      border-color: #34d399;
+    }
+    #provinceCityHeatmapSection .prov-hm-btn.active-precip {
+      background: #3b82f6;
+      color: #ffffff;
+      border-color: #60a5fa;
+    }
+    #provinceCityHeatmapSection .prov-hm-weather-cell {
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 2px 2px;
+      min-height: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+    #provinceCityHeatmapSection .prov-hm-weather-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    #provinceCityHeatmapSection .prov-hm-legend-bar.precip-scale {
+      background: linear-gradient(90deg, #f1f5f9 0%, #bae6fd 24%, #38bdf8 50%, #2563eb 76%, #5b21b6 100%);
+    }
+    #provinceCityHeatmapSection .prov-hm-select {
+      background: rgba(15, 23, 42, 0.65);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+    #provinceCityHeatmapSection .prov-hm-select option,
+    #provinceCityHeatmapSection .prov-hm-select optgroup {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    #provinceCityHeatmapSection .prov-hm-legend-bar {
+      height: 7px;
+      width: 130px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 22%, #10b981 45%, #f59e0b 72%, #dc2626 100%);
+    }
+
     /* 2026-11 首页横向宽屏布局与距平图 */
     .city-live-horizontal-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:stretch; }
     .city-live-horizontal-grid > section { min-width:0; width:100%; margin:0; grid-column:1 / -1; }
@@ -1506,6 +1719,80 @@
           </div>
           <div id="regionCitiesSmallMultiplesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             <div class="text-xs text-white/50 py-4 col-span-full text-center">正在加载区域各城市气温小序列折线图...</div>
+          </div>
+        </div>
+
+        <!-- 新增：动态选择省份各地级市未来 N 天天气趋势热力图（与全国七大区域未来天气矩阵同源预报） -->
+        <div id="provinceCityHeatmapSection" class="rounded-2xl border border-white/15 bg-slate-950/20 p-3 sm:p-4 space-y-3">
+          <!-- 顶部标题与动态控制条 -->
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-br from-amber-400/25 to-sky-500/30 border border-white/20 text-amber-300 text-[11px]">
+                  <i class="fa-solid fa-fire-flame-curved"></i>
+                </span>
+                <h4 id="provinceHeatmapTitle" class="text-sm font-extrabold text-white tracking-tight">
+                  省份各地级市未来 15 天最高 / 最低温趋势热力图
+                </h4>
+                <span id="provinceHeatmapCityCountBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/30">
+                  -- 个地级市
+                </span>
+                <span id="provinceHeatmapSyncStatus" class="text-[10px] text-cyan-200/85 font-medium"></span>
+              </div>
+              <p class="text-[11px] text-white/60 mt-0.5">
+                15天的天气预报精准度较高，15天以上的天气预报数据仅根据历史数据推演，仅供参考。
+              </p>
+            </div>
+
+            <!-- 控件组：省份选择 + 温度维度 + 天数快捷选择 -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1.5">
+                <label for="provinceHeatmapSelect" class="text-[11px] font-bold text-white/75 shrink-0">
+                  <i class="fa-solid fa-location-dot text-amber-300 mr-1"></i>选择省份:
+                </label>
+                <select id="provinceHeatmapSelect" class="prov-hm-select" aria-label="选择省份查看各地级市天气趋势热力图"></select>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10" role="group" aria-label="热力图指标维度">
+                <button type="button" id="provHmMetricBothBtn" class="prov-hm-btn active-both" data-provhm-metric="both">最高 / 最低温</button>
+                <button type="button" id="provHmMetricMaxBtn" class="prov-hm-btn" data-provhm-metric="max">最高温</button>
+                <button type="button" id="provHmMetricMinBtn" class="prov-hm-btn" data-provhm-metric="min">最低温</button>
+                <button type="button" id="provHmMetricWeatherBtn" class="prov-hm-btn" data-provhm-metric="weather">天气状况</button>
+                <button type="button" id="provHmMetricPrecipBtn" class="prov-hm-btn" data-provhm-metric="precip">降水量</button>
+              </div>
+
+              <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10" role="group" aria-label="未来天数快捷选择">
+                <button type="button" class="prov-hm-btn" data-provhm-days="7">7天</button>
+                <button type="button" class="prov-hm-btn" data-provhm-days="10">10天</button>
+                <button type="button" class="prov-hm-btn active" data-provhm-days="15">15天</button>
+                <button type="button" class="prov-hm-btn" data-provhm-days="20">20天</button>
+                <button type="button" class="prov-hm-btn" data-provhm-days="30">30天</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 热力图主体紧凑滚动表格 -->
+          <div class="prov-hm-shell">
+            <table class="prov-hm-table" id="provinceCityHeatmapTable">
+              <thead id="provinceCityHeatmapHead"></thead>
+              <tbody id="provinceCityHeatmapBody">
+                <tr><td class="py-6 text-xs text-slate-500">正在加载省份各地级市未来趋势热力图...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 底部色阶图例与悬停明细 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-white/60">
+            <div id="provinceHeatmapLegendWrap" class="flex items-center gap-2 flex-wrap">
+              <span id="provinceHeatmapLegendTitle" class="font-bold text-white/75">温度色阶:</span>
+              <span id="provinceHeatmapLegendLow" class="text-sky-300 font-semibold">严寒(&le;0°)</span>
+              <div id="provinceHeatmapLegendBar" class="prov-hm-legend-bar" aria-hidden="true"></div>
+              <span id="provinceHeatmapLegendHigh" class="text-rose-300 font-semibold">酷热(&ge;32°)</span>
+              <span id="provinceHeatmapLegendNote" class="text-white/45 ml-1">· 双温模式下单元格上行为最高温、下行为最低温</span>
+            </div>
+            <div id="provinceHeatmapHoverTip" class="text-amber-200/90 font-medium truncate">
+              悬停任意色块查看该地级市当日最高温、最低温与天气状态
+            </div>
           </div>
         </div>
 
@@ -4739,6 +5026,7 @@
           maxTemp, minTemp, meanTemp,
           weatherCode: pattern?.weatherCode ?? 3,
           precipitationProb: pattern?.precipitationProb ?? 0,
+          precipitationSum: Number.isFinite(pattern?.precipitationSum) ? pattern.precipitationSum : null,
           estimated: true
         });
       }
@@ -4750,7 +5038,7 @@
     }
 
     async function fetchRegionalForecastForProvince(province) {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${province.lat}&longitude=${province.lon}&daily=weather_code,temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=16`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${province.lat}&longitude=${province.lon}&daily=weather_code,temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=Asia%2FShanghai&forecast_days=16`;
       const response = await fetch(url);
       if (!response.ok) throw new Error(`天气接口请求失败 (${response.status})`);
       const data = await response.json();
@@ -4766,6 +5054,7 @@
           maxTemp, minTemp, meanTemp,
           weatherCode: Number(data.daily.weather_code?.[i] ?? 3),
           precipitationProb: finiteWeatherNumber(data.daily.precipitation_probability_max?.[i]) ?? 0,
+          precipitationSum: finiteWeatherNumber(data.daily.precipitation_sum?.[i]),
           estimated: false
         };
       });
@@ -5323,6 +5612,9 @@
       }
 
       renderRegionalCitiesTrendChart(group, metric);
+      if (typeof renderProvinceCityHeatmap === 'function') {
+        renderProvinceCityHeatmap();
+      }
     }
 
     function renderRegionalCitiesTrendChart(group, metric) {
@@ -5525,7 +5817,916 @@
       });
     }
 
+    // 全国 34 省/直辖市/自治区/特别行政区主要地级市及气候微偏置数据库（用于区域天气模块省份地级市趋势热力图）
+    const ALL_PROVINCE_PREFECTURE_CITIES = {
+      '北京': [
+        { name: '朝阳区', lat: 39.9219, lon: 116.4436, tempOffset: 0.2 },
+        { name: '海淀区', lat: 39.9593, lon: 116.2981, tempOffset: -0.2 },
+        { name: '东城区', lat: 39.9289, lon: 116.4164, tempOffset: 0.3 },
+        { name: '西城区', lat: 39.9123, lon: 116.3659, tempOffset: 0.3 },
+        { name: '通州区', lat: 39.9097, lon: 116.6564, tempOffset: 0.1 },
+        { name: '大兴区', lat: 39.7269, lon: 116.3414, tempOffset: 0.4 },
+        { name: '昌平区', lat: 40.2207, lon: 116.2312, tempOffset: -0.9 },
+        { name: '顺义区', lat: 40.1302, lon: 116.6542, tempOffset: -0.5 },
+        { name: '怀柔区', lat: 40.3160, lon: 116.6319, tempOffset: -1.8 },
+        { name: '延庆区', lat: 40.4567, lon: 115.9749, tempOffset: -3.2 }
+      ],
+      '天津': [
+        { name: '和平区', lat: 39.1171, lon: 117.2145, tempOffset: 0.2 },
+        { name: '滨海新区', lat: 39.0033, lon: 117.7109, tempOffset: -0.4 },
+        { name: '南开区', lat: 39.1382, lon: 117.1507, tempOffset: 0.1 },
+        { name: '西青区', lat: 39.1412, lon: 117.0074, tempOffset: 0.0 },
+        { name: '武清区', lat: 39.3842, lon: 117.0444, tempOffset: -0.5 },
+        { name: '宝坻区', lat: 39.7176, lon: 117.3098, tempOffset: -0.9 },
+        { name: '静海区', lat: 38.9473, lon: 116.9743, tempOffset: 0.2 },
+        { name: '蓟州区', lat: 40.0457, lon: 117.4080, tempOffset: -1.6 }
+      ],
+      '河北': [
+        { name: '石家庄市', lat: 38.0428, lon: 114.5149, tempOffset: 0.0 },
+        { name: '唐山市', lat: 39.6309, lon: 118.1802, tempOffset: -1.4 },
+        { name: '秦皇岛市', lat: 39.9354, lon: 119.6005, tempOffset: -2.0 },
+        { name: '邯郸市', lat: 36.6256, lon: 114.5390, tempOffset: 1.3 },
+        { name: '邢台市', lat: 37.0706, lon: 114.5048, tempOffset: 0.8 },
+        { name: '保定市', lat: 38.8739, lon: 115.4648, tempOffset: -0.6 },
+        { name: '张家口市', lat: 40.7676, lon: 114.8875, tempOffset: -4.2 },
+        { name: '承德市', lat: 40.9515, lon: 117.9634, tempOffset: -3.5 },
+        { name: '沧州市', lat: 38.3045, lon: 116.8388, tempOffset: -0.2 },
+        { name: '廊坊市', lat: 39.5380, lon: 116.6838, tempOffset: -0.8 },
+        { name: '衡水市', lat: 37.7389, lon: 115.6702, tempOffset: 0.3 }
+      ],
+      '山西': [
+        { name: '太原市', lat: 37.8706, lon: 112.5489, tempOffset: 0.0 },
+        { name: '大同市', lat: 40.0768, lon: 113.3001, tempOffset: -3.6 },
+        { name: '阳泉市', lat: 37.8567, lon: 113.5805, tempOffset: -0.5 },
+        { name: '长治市', lat: 36.1954, lon: 113.1163, tempOffset: 0.6 },
+        { name: '晋城市', lat: 35.4909, lon: 112.8518, tempOffset: 1.4 },
+        { name: '朔州市', lat: 39.3316, lon: 112.4328, tempOffset: -2.8 },
+        { name: '晋中市', lat: 37.6870, lon: 112.7527, tempOffset: -0.2 },
+        { name: '运城市', lat: 35.0264, lon: 111.0070, tempOffset: 2.6 },
+        { name: '忻州市', lat: 38.4167, lon: 112.7342, tempOffset: -1.4 },
+        { name: '临汾市', lat: 36.0880, lon: 111.5190, tempOffset: 1.9 },
+        { name: '吕梁市', lat: 37.5183, lon: 111.1443, tempOffset: -0.8 }
+      ],
+      '内蒙古': [
+        { name: '呼和浩特市', lat: 40.8424, lon: 111.7492, tempOffset: 0.0 },
+        { name: '包头市', lat: 40.6574, lon: 109.8404, tempOffset: 0.4 },
+        { name: '乌海市', lat: 39.6550, lon: 106.7942, tempOffset: 1.5 },
+        { name: '赤峰市', lat: 42.2578, lon: 118.8869, tempOffset: -0.6 },
+        { name: '通辽市', lat: 43.6525, lon: 122.2442, tempOffset: -1.2 },
+        { name: '鄂尔多斯市', lat: 39.6083, lon: 109.7813, tempOffset: 0.8 },
+        { name: '呼伦贝尔市', lat: 49.2116, lon: 119.7657, tempOffset: -6.2 },
+        { name: '巴彦淖尔市', lat: 40.7432, lon: 107.3877, tempOffset: 0.6 },
+        { name: '乌兰察布市', lat: 40.9948, lon: 113.1326, tempOffset: -1.8 },
+        { name: '兴安盟', lat: 46.0775, lon: 122.0377, tempOffset: -3.5 },
+        { name: '锡林郭勒盟', lat: 43.9334, lon: 116.0482, tempOffset: -3.0 },
+        { name: '阿拉善盟', lat: 38.8519, lon: 105.7290, tempOffset: 1.8 }
+      ],
+      '辽宁': [
+        { name: '沈阳市', lat: 41.8057, lon: 123.4315, tempOffset: 0.0 },
+        { name: '大连市', lat: 38.9140, lon: 121.6147, tempOffset: 2.8 },
+        { name: '鞍山市', lat: 41.1086, lon: 122.9946, tempOffset: 0.5 },
+        { name: '抚顺市', lat: 41.8809, lon: 123.9572, tempOffset: -0.9 },
+        { name: '本溪市', lat: 41.2942, lon: 123.7665, tempOffset: -0.6 },
+        { name: '丹东市', lat: 40.0005, lon: 124.3544, tempOffset: 1.2 },
+        { name: '锦州市', lat: 41.1074, lon: 121.1270, tempOffset: 0.8 },
+        { name: '营口市', lat: 40.6670, lon: 122.2354, tempOffset: 1.1 },
+        { name: '阜新市', lat: 42.0216, lon: 121.6703, tempOffset: -0.4 },
+        { name: '辽阳市', lat: 41.2673, lon: 123.2370, tempOffset: 0.3 },
+        { name: '盘锦市', lat: 41.1199, lon: 122.0707, tempOffset: 0.6 },
+        { name: '铁岭市', lat: 42.2230, lon: 123.7262, tempOffset: -1.1 },
+        { name: '朝阳市', lat: 41.5735, lon: 120.4504, tempOffset: 0.4 },
+        { name: '葫芦岛市', lat: 40.7110, lon: 120.8369, tempOffset: 1.0 }
+      ],
+      '吉林': [
+        { name: '长春市', lat: 43.8171, lon: 125.3235, tempOffset: 0.0 },
+        { name: '吉林市', lat: 43.8378, lon: 126.5496, tempOffset: -0.6 },
+        { name: '四平市', lat: 43.1664, lon: 124.3504, tempOffset: 0.7 },
+        { name: '辽源市', lat: 42.8879, lon: 125.1435, tempOffset: 0.4 },
+        { name: '通化市', lat: 41.7284, lon: 125.9397, tempOffset: 0.8 },
+        { name: '白山市', lat: 41.9399, lon: 126.4236, tempOffset: -1.4 },
+        { name: '松原市', lat: 45.1418, lon: 124.8251, tempOffset: -1.2 },
+        { name: '白城市', lat: 45.6196, lon: 122.8390, tempOffset: -1.5 },
+        { name: '延边州', lat: 42.8913, lon: 129.5089, tempOffset: -0.5 }
+      ],
+      '黑龙江': PROVINCE_PRESET_CITIES['黑龙江'],
+      '上海': [
+        { name: '浦东新区', lat: 31.2215, lon: 121.5444, tempOffset: 0.0 },
+        { name: '黄浦区', lat: 31.2317, lon: 121.4844, tempOffset: 0.4 },
+        { name: '徐汇区', lat: 31.1885, lon: 121.4365, tempOffset: 0.3 },
+        { name: '静安区', lat: 31.2290, lon: 121.4474, tempOffset: 0.3 },
+        { name: '闵行区', lat: 31.1128, lon: 121.3817, tempOffset: 0.1 },
+        { name: '宝山区', lat: 31.4045, lon: 121.4896, tempOffset: -0.4 },
+        { name: '嘉定区', lat: 31.3747, lon: 121.2655, tempOffset: -0.5 },
+        { name: '松江区', lat: 31.0322, lon: 121.2278, tempOffset: -0.2 },
+        { name: '青浦区', lat: 31.1498, lon: 121.1242, tempOffset: -0.6 },
+        { name: '崇明区', lat: 31.6229, lon: 121.3975, tempOffset: -1.2 }
+      ],
+      '江苏': [
+        { name: '南京市', lat: 32.0603, lon: 118.7969, tempOffset: 0.0 },
+        { name: '无锡市', lat: 31.4912, lon: 120.3119, tempOffset: 0.5 },
+        { name: '徐州市', lat: 34.2044, lon: 117.2841, tempOffset: -1.8 },
+        { name: '常州市', lat: 31.8107, lon: 119.9741, tempOffset: 0.3 },
+        { name: '苏州市', lat: 31.2989, lon: 120.5853, tempOffset: 0.7 },
+        { name: '南通市', lat: 31.9802, lon: 120.8943, tempOffset: -0.2 },
+        { name: '连云港市', lat: 34.5967, lon: 119.2216, tempOffset: -2.2 },
+        { name: '淮安市', lat: 33.6104, lon: 119.0153, tempOffset: -1.1 },
+        { name: '盐城市', lat: 33.3474, lon: 120.1636, tempOffset: -1.0 },
+        { name: '扬州市', lat: 32.3942, lon: 119.4129, tempOffset: -0.3 },
+        { name: '镇江市', lat: 32.1879, lon: 119.4258, tempOffset: 0.1 },
+        { name: '泰州市', lat: 32.4558, lon: 119.9231, tempOffset: -0.2 },
+        { name: '宿迁市', lat: 33.9632, lon: 118.2755, tempOffset: -1.5 }
+      ],
+      '浙江': PROVINCE_PRESET_CITIES['浙江'],
+      '安徽': [
+        { name: '合肥市', lat: 31.8206, lon: 117.2272, tempOffset: 0.0 },
+        { name: '芜湖市', lat: 31.3529, lon: 118.4329, tempOffset: 0.6 },
+        { name: '蚌埠市', lat: 32.9163, lon: 117.3897, tempOffset: -0.9 },
+        { name: '淮南市', lat: 32.6255, lon: 116.9999, tempOffset: -0.7 },
+        { name: '马鞍山市', lat: 31.6705, lon: 118.5067, tempOffset: 0.4 },
+        { name: '淮北市', lat: 33.9558, lon: 116.7983, tempOffset: -1.6 },
+        { name: '铜陵市', lat: 30.9445, lon: 117.8115, tempOffset: 0.8 },
+        { name: '安庆市', lat: 30.5429, lon: 117.0635, tempOffset: 1.1 },
+        { name: '黄山市', lat: 29.7147, lon: 118.3375, tempOffset: -0.4 },
+        { name: '滁州市', lat: 32.3016, lon: 118.3171, tempOffset: -0.3 },
+        { name: '阜阳市', lat: 32.8896, lon: 115.8142, tempOffset: -0.8 },
+        { name: '宿州市', lat: 33.6461, lon: 116.9641, tempOffset: -1.4 },
+        { name: '六安市', lat: 31.7337, lon: 116.5197, tempOffset: 0.1 },
+        { name: '亳州市', lat: 33.8446, lon: 115.7787, tempOffset: -1.3 },
+        { name: '池州市', lat: 30.6648, lon: 117.4916, tempOffset: 0.9 },
+        { name: '宣城市', lat: 30.9407, lon: 118.7588, tempOffset: 0.6 }
+      ],
+      '福建': [
+        { name: '福州市', lat: 26.0745, lon: 119.2965, tempOffset: 0.0 },
+        { name: '厦门市', lat: 24.4798, lon: 118.0894, tempOffset: 1.4 },
+        { name: '莆田市', lat: 25.4541, lon: 119.0078, tempOffset: 0.5 },
+        { name: '三明市', lat: 26.2634, lon: 117.6387, tempOffset: -0.8 },
+        { name: '泉州市', lat: 24.8741, lon: 118.6757, tempOffset: 1.1 },
+        { name: '漳州市', lat: 24.5130, lon: 117.6471, tempOffset: 1.6 },
+        { name: '南平市', lat: 26.6418, lon: 118.1777, tempOffset: -1.4 },
+        { name: '龙岩市', lat: 25.0751, lon: 117.0177, tempOffset: -0.5 },
+        { name: '宁德市', lat: 26.6657, lon: 119.5479, tempOffset: -0.6 }
+      ],
+      '江西': [
+        { name: '南昌市', lat: 28.6820, lon: 115.8579, tempOffset: 0.0 },
+        { name: '景德镇市', lat: 29.2688, lon: 117.1784, tempOffset: -0.7 },
+        { name: '萍乡市', lat: 27.6229, lon: 113.8543, tempOffset: 0.3 },
+        { name: '九江市', lat: 29.7051, lon: 116.0019, tempOffset: -1.1 },
+        { name: '新余市', lat: 27.8178, lon: 114.9174, tempOffset: 0.4 },
+        { name: '鹰潭市', lat: 28.2602, lon: 117.0692, tempOffset: 0.2 },
+        { name: '赣州市', lat: 25.8318, lon: 114.9350, tempOffset: 1.8 },
+        { name: '吉安市', lat: 27.1130, lon: 114.9929, tempOffset: 0.9 },
+        { name: '宜春市', lat: 27.8156, lon: 114.4168, tempOffset: 0.3 },
+        { name: '抚州市', lat: 27.9492, lon: 116.3583, tempOffset: 0.5 },
+        { name: '上饶市', lat: 28.4549, lon: 117.9434, tempOffset: -0.2 }
+      ],
+      '山东': [
+        { name: '济南市', lat: 36.6512, lon: 117.1201, tempOffset: 0.0 },
+        { name: '青岛市', lat: 36.0671, lon: 120.3826, tempOffset: -1.5 },
+        { name: '淄博市', lat: 36.8135, lon: 118.0550, tempOffset: -0.2 },
+        { name: '枣庄市', lat: 34.8105, lon: 117.3237, tempOffset: 1.2 },
+        { name: '东营市', lat: 37.4347, lon: 118.6747, tempOffset: -1.1 },
+        { name: '烟台市', lat: 37.4638, lon: 121.4479, tempOffset: -2.0 },
+        { name: '潍坊市', lat: 36.7067, lon: 119.1618, tempOffset: -0.6 },
+        { name: '济宁市', lat: 35.4149, lon: 116.5871, tempOffset: 0.8 },
+        { name: '泰安市', lat: 36.2003, lon: 117.0876, tempOffset: -0.3 },
+        { name: '威海市', lat: 37.5131, lon: 122.1204, tempOffset: -2.4 },
+        { name: '日照市', lat: 35.4164, lon: 119.5269, tempOffset: -0.8 },
+        { name: '临沂市', lat: 35.1047, lon: 118.3564, tempOffset: 0.6 },
+        { name: '德州市', lat: 37.4341, lon: 116.3575, tempOffset: -0.5 },
+        { name: '聊城市', lat: 36.4567, lon: 115.9854, tempOffset: 0.2 },
+        { name: '滨州市', lat: 37.3820, lon: 117.9707, tempOffset: -0.9 },
+        { name: '菏泽市', lat: 35.2338, lon: 115.4807, tempOffset: 1.0 }
+      ],
+      '河南': [
+        { name: '郑州市', lat: 34.7466, lon: 113.6253, tempOffset: 0.0 },
+        { name: '开封市', lat: 34.7972, lon: 114.3076, tempOffset: -0.1 },
+        { name: '洛阳市', lat: 34.6197, lon: 112.4540, tempOffset: -0.4 },
+        { name: '平顶山市', lat: 33.7662, lon: 113.1928, tempOffset: 0.5 },
+        { name: '安阳市', lat: 36.0976, lon: 114.3928, tempOffset: -1.3 },
+        { name: '鹤壁市', lat: 35.7472, lon: 114.2973, tempOffset: -1.0 },
+        { name: '新乡市', lat: 35.3030, lon: 113.9268, tempOffset: -0.6 },
+        { name: '焦作市', lat: 35.2159, lon: 113.2418, tempOffset: -0.4 },
+        { name: '濮阳市', lat: 35.7621, lon: 115.0293, tempOffset: -0.9 },
+        { name: '许昌市', lat: 34.0355, lon: 113.8526, tempOffset: 0.4 },
+        { name: '漯河市', lat: 33.5814, lon: 114.0165, tempOffset: 0.7 },
+        { name: '三门峡市', lat: 34.7724, lon: 111.2002, tempOffset: -1.2 },
+        { name: '南阳市', lat: 32.9906, lon: 112.5283, tempOffset: 1.3 },
+        { name: '商丘市', lat: 34.4142, lon: 115.6564, tempOffset: 0.1 },
+        { name: '信阳市', lat: 32.1470, lon: 114.0913, tempOffset: 1.6 },
+        { name: '周口市', lat: 33.6261, lon: 114.6969, tempOffset: 0.6 },
+        { name: '驻马店市', lat: 33.0115, lon: 114.0223, tempOffset: 1.0 }
+      ],
+      '湖北': [
+        { name: '武汉市', lat: 30.5928, lon: 114.3055, tempOffset: 0.0 },
+        { name: '黄石市', lat: 30.1997, lon: 115.0385, tempOffset: 0.4 },
+        { name: '十堰市', lat: 32.6294, lon: 110.7980, tempOffset: -1.4 },
+        { name: '宜昌市', lat: 30.6919, lon: 111.2865, tempOffset: 0.3 },
+        { name: '襄阳市', lat: 32.0090, lon: 112.1224, tempOffset: -0.8 },
+        { name: '鄂州市', lat: 30.3919, lon: 114.8949, tempOffset: 0.2 },
+        { name: '荆门市', lat: 31.0354, lon: 112.1993, tempOffset: -0.2 },
+        { name: '孝感市', lat: 30.9246, lon: 113.9169, tempOffset: -0.2 },
+        { name: '荆州市', lat: 30.3351, lon: 112.2397, tempOffset: 0.5 },
+        { name: '黄冈市', lat: 30.4539, lon: 114.8723, tempOffset: 0.3 },
+        { name: '咸宁市', lat: 29.8414, lon: 114.3225, tempOffset: 0.6 },
+        { name: '随州市', lat: 31.6902, lon: 113.3825, tempOffset: -0.7 },
+        { name: '恩施州', lat: 30.2722, lon: 109.4869, tempOffset: -1.1 }
+      ],
+      '湖南': [
+        { name: '长沙市', lat: 28.2282, lon: 112.9388, tempOffset: 0.0 },
+        { name: '株洲市', lat: 27.8274, lon: 113.1338, tempOffset: 0.3 },
+        { name: '湘潭市', lat: 27.8297, lon: 112.9441, tempOffset: 0.2 },
+        { name: '衡阳市', lat: 26.8938, lon: 112.5719, tempOffset: 1.0 },
+        { name: '邵阳市', lat: 27.2389, lon: 111.4678, tempOffset: 0.5 },
+        { name: '岳阳市', lat: 29.3571, lon: 113.1289, tempOffset: -0.7 },
+        { name: '常德市', lat: 29.0316, lon: 111.6985, tempOffset: -0.5 },
+        { name: '张家界市', lat: 29.1171, lon: 110.4792, tempOffset: -1.2 },
+        { name: '益阳市', lat: 28.5539, lon: 112.3552, tempOffset: -0.2 },
+        { name: '郴州市', lat: 25.7705, lon: 113.0147, tempOffset: 1.4 },
+        { name: '永州市', lat: 26.4203, lon: 111.6134, tempOffset: 1.2 },
+        { name: '怀化市', lat: 27.5697, lon: 110.0016, tempOffset: 0.2 },
+        { name: '娄底市', lat: 27.6973, lon: 111.9945, tempOffset: 0.1 },
+        { name: '湘西州', lat: 28.3119, lon: 109.7389, tempOffset: -0.9 }
+      ],
+      '广东': PROVINCE_PRESET_CITIES['广东'],
+      '广西': [
+        { name: '南宁市', lat: 22.8170, lon: 108.3665, tempOffset: 0.0 },
+        { name: '柳州市', lat: 24.3264, lon: 109.4281, tempOffset: -1.2 },
+        { name: '桂林市', lat: 25.2736, lon: 110.2902, tempOffset: -2.2 },
+        { name: '梧州市', lat: 23.4770, lon: 111.2791, tempOffset: -0.4 },
+        { name: '北海市', lat: 21.4813, lon: 109.1199, tempOffset: 1.1 },
+        { name: '防城港市', lat: 21.6869, lon: 108.3547, tempOffset: 0.9 },
+        { name: '钦州市', lat: 21.9810, lon: 108.6542, tempOffset: 0.7 },
+        { name: '贵港市', lat: 23.1115, lon: 109.5989, tempOffset: -0.2 },
+        { name: '玉林市', lat: 22.6545, lon: 110.1810, tempOffset: 0.2 },
+        { name: '百色市', lat: 23.9024, lon: 106.6183, tempOffset: 0.5 },
+        { name: '贺州市', lat: 24.4036, lon: 111.5667, tempOffset: -1.4 },
+        { name: '河池市', lat: 24.6929, lon: 108.0853, tempOffset: -1.3 },
+        { name: '来宾市', lat: 23.7503, lon: 109.2215, tempOffset: -0.6 },
+        { name: '崇左市', lat: 22.3773, lon: 107.3650, tempOffset: 0.6 }
+      ],
+      '海南': [
+        { name: '海口市', lat: 20.0440, lon: 110.1999, tempOffset: 0.0 },
+        { name: '三亚市', lat: 18.2528, lon: 109.5120, tempOffset: 2.2 },
+        { name: '儋州市', lat: 19.5210, lon: 109.5808, tempOffset: 0.5 },
+        { name: '琼海市', lat: 19.2584, lon: 110.4746, tempOffset: 0.6 },
+        { name: '文昌市', lat: 19.5433, lon: 110.7977, tempOffset: 0.3 },
+        { name: '万宁市', lat: 18.7953, lon: 110.3897, tempOffset: 1.2 }
+      ],
+      '重庆': [
+        { name: '渝中区', lat: 29.5528, lon: 106.5690, tempOffset: 0.3 },
+        { name: '江北区', lat: 29.6062, lon: 106.5743, tempOffset: 0.2 },
+        { name: '渝北区', lat: 29.7181, lon: 106.6312, tempOffset: 0.0 },
+        { name: '南岸区', lat: 29.5005, lon: 106.6444, tempOffset: 0.1 },
+        { name: '沙坪坝区', lat: 29.5411, lon: 106.4575, tempOffset: 0.1 },
+        { name: '万州区', lat: 30.8078, lon: 108.4087, tempOffset: -0.4 },
+        { name: '涪陵区', lat: 29.7029, lon: 107.3901, tempOffset: 0.0 },
+        { name: '永川区', lat: 29.3561, lon: 105.9270, tempOffset: -0.3 },
+        { name: '黔江区', lat: 29.5332, lon: 108.7709, tempOffset: -1.9 }
+      ],
+      '四川': PROVINCE_PRESET_CITIES['四川'],
+      '贵州': [
+        { name: '贵阳市', lat: 26.6470, lon: 106.6302, tempOffset: 0.0 },
+        { name: '六盘水市', lat: 26.5927, lon: 104.8304, tempOffset: -2.4 },
+        { name: '遵义市', lat: 27.7257, lon: 106.9274, tempOffset: 0.6 },
+        { name: '安顺市', lat: 26.2531, lon: 105.9476, tempOffset: -0.4 },
+        { name: '毕节市', lat: 27.2985, lon: 105.3050, tempOffset: -1.6 },
+        { name: '铜仁市', lat: 27.7315, lon: 109.1896, tempOffset: 1.5 },
+        { name: '黔西南州', lat: 25.0878, lon: 104.9064, tempOffset: 1.8 },
+        { name: '黔东南州', lat: 26.5836, lon: 107.9829, tempOffset: 1.0 },
+        { name: '黔南州', lat: 26.2540, lon: 107.5221, tempOffset: 0.8 }
+      ],
+      '云南': [
+        { name: '昆明市', lat: 25.0406, lon: 102.7123, tempOffset: 0.0 },
+        { name: '曲靖市', lat: 25.4900, lon: 103.7962, tempOffset: -0.6 },
+        { name: '玉溪市', lat: 24.3518, lon: 102.5465, tempOffset: 1.2 },
+        { name: '保山市', lat: 25.1121, lon: 99.1618, tempOffset: 0.8 },
+        { name: '昭通市', lat: 27.3383, lon: 103.7175, tempOffset: -2.5 },
+        { name: '丽江市', lat: 26.8550, lon: 100.2278, tempOffset: -2.0 },
+        { name: '普洱市', lat: 22.8251, lon: 100.9665, tempOffset: 2.6 },
+        { name: '临沧市', lat: 23.8776, lon: 100.0796, tempOffset: 2.0 },
+        { name: '大理州', lat: 25.6065, lon: 100.2676, tempOffset: -0.8 },
+        { name: '红河州', lat: 23.3631, lon: 103.3748, tempOffset: 2.4 },
+        { name: '西双版纳州', lat: 22.0082, lon: 100.7979, tempOffset: 4.8 },
+        { name: '迪庆州', lat: 27.8189, lon: 99.7022, tempOffset: -6.2 }
+      ],
+      '西藏': [
+        { name: '拉萨市', lat: 29.6500, lon: 91.1000, tempOffset: 0.0 },
+        { name: '日喀则市', lat: 29.2669, lon: 88.8806, tempOffset: -1.4 },
+        { name: '昌都市', lat: 31.1409, lon: 97.1720, tempOffset: -0.8 },
+        { name: '林芝市', lat: 29.6491, lon: 94.3615, tempOffset: 2.4 },
+        { name: '山南市', lat: 29.2371, lon: 91.7731, tempOffset: 0.6 },
+        { name: '那曲市', lat: 31.4762, lon: 92.0512, tempOffset: -5.6 },
+        { name: '阿里地区', lat: 32.5010, lon: 80.1058, tempOffset: -4.8 }
+      ],
+      '陕西': [
+        { name: '西安市', lat: 34.3416, lon: 108.9398, tempOffset: 0.0 },
+        { name: '铜川市', lat: 34.8967, lon: 108.9452, tempOffset: -1.5 },
+        { name: '宝鸡市', lat: 34.3619, lon: 107.2375, tempOffset: -0.6 },
+        { name: '咸阳市', lat: 34.3296, lon: 108.7090, tempOffset: -0.1 },
+        { name: '渭南市', lat: 34.4999, lon: 109.5098, tempOffset: 0.2 },
+        { name: '延安市', lat: 36.5854, lon: 109.4896, tempOffset: -2.6 },
+        { name: '汉中市', lat: 33.0675, lon: 107.0233, tempOffset: 1.4 },
+        { name: '榆林市', lat: 38.2853, lon: 109.7346, tempOffset: -4.1 },
+        { name: '安康市', lat: 32.6848, lon: 109.0293, tempOffset: 1.8 },
+        { name: '商洛市', lat: 33.8704, lon: 109.9404, tempOffset: -0.4 }
+      ],
+      '甘肃': [
+        { name: '兰州市', lat: 36.0611, lon: 103.8343, tempOffset: 0.0 },
+        { name: '嘉峪关市', lat: 39.7731, lon: 98.2892, tempOffset: -2.4 },
+        { name: '金昌市', lat: 38.5201, lon: 102.1880, tempOffset: -1.8 },
+        { name: '白银市', lat: 36.5448, lon: 104.1376, tempOffset: -0.6 },
+        { name: '天水市', lat: 34.5809, lon: 105.7249, tempOffset: 1.5 },
+        { name: '武威市', lat: 37.9283, lon: 102.6380, tempOffset: -1.5 },
+        { name: '张掖市', lat: 38.9259, lon: 100.4498, tempOffset: -2.1 },
+        { name: '平凉市', lat: 35.5427, lon: 106.6651, tempOffset: 0.3 },
+        { name: '酒泉市', lat: 39.7325, lon: 98.4944, tempOffset: -2.6 },
+        { name: '庆阳市', lat: 35.7091, lon: 107.6436, tempOffset: -0.2 },
+        { name: '定西市', lat: 35.5807, lon: 104.6263, tempOffset: -1.4 },
+        { name: '陇南市', lat: 33.4008, lon: 104.9221, tempOffset: 3.1 }
+      ],
+      '青海': [
+        { name: '西宁市', lat: 36.6232, lon: 101.7789, tempOffset: 0.0 },
+        { name: '海东市', lat: 36.5022, lon: 102.1043, tempOffset: 0.8 },
+        { name: '海北州', lat: 36.9543, lon: 100.9009, tempOffset: -3.2 },
+        { name: '黄南州', lat: 35.5195, lon: 102.0152, tempOffset: -1.1 },
+        { name: '海南州', lat: 36.2864, lon: 100.6204, tempOffset: -1.6 },
+        { name: '果洛州', lat: 34.4717, lon: 100.2450, tempOffset: -4.8 },
+        { name: '玉树州', lat: 33.0058, lon: 97.0066, tempOffset: -3.6 },
+        { name: '海西州', lat: 37.3771, lon: 97.3698, tempOffset: -1.8 }
+      ],
+      '宁夏': [
+        { name: '银川市', lat: 38.4872, lon: 106.2309, tempOffset: 0.0 },
+        { name: '石嘴山市', lat: 39.0133, lon: 106.3830, tempOffset: -0.8 },
+        { name: '吴忠市', lat: 37.9975, lon: 106.1982, tempOffset: 0.4 },
+        { name: '固原市', lat: 36.0159, lon: 106.2426, tempOffset: -1.9 },
+        { name: '中卫市', lat: 37.5002, lon: 105.1968, tempOffset: 0.5 }
+      ],
+      '新疆': [
+        { name: '乌鲁木齐市', lat: 43.8256, lon: 87.6168, tempOffset: 0.0 },
+        { name: '克拉玛依市', lat: 45.5799, lon: 84.8892, tempOffset: -0.6 },
+        { name: '吐鲁番市', lat: 42.9513, lon: 89.1898, tempOffset: 4.6 },
+        { name: '哈密市', lat: 42.8185, lon: 93.5149, tempOffset: 1.8 },
+        { name: '昌吉州', lat: 44.0112, lon: 87.3082, tempOffset: 0.2 },
+        { name: '伊犁州', lat: 43.9169, lon: 81.3242, tempOffset: 1.1 },
+        { name: '阿克苏地区', lat: 41.1688, lon: 80.2606, tempOffset: 2.2 },
+        { name: '喀什地区', lat: 39.4677, lon: 75.9897, tempOffset: 3.1 },
+        { name: '和田地区', lat: 37.1142, lon: 79.9222, tempOffset: 3.4 },
+        { name: '巴州(库尔勒)', lat: 41.7641, lon: 86.1453, tempOffset: 2.5 },
+        { name: '阿勒泰地区', lat: 47.8449, lon: 88.1413, tempOffset: -3.8 }
+      ],
+      '香港': [
+        { name: '中西区', lat: 22.2864, lon: 114.1549, tempOffset: 0.2 },
+        { name: '九龙城', lat: 22.3282, lon: 114.1916, tempOffset: 0.1 },
+        { name: '沙田', lat: 22.3872, lon: 114.1953, tempOffset: -0.2 },
+        { name: '屯门', lat: 22.3908, lon: 113.9725, tempOffset: 0.0 },
+        { name: '元朗', lat: 22.4445, lon: 114.0222, tempOffset: -0.3 }
+      ],
+      '澳门': [
+        { name: '澳门半岛', lat: 22.1987, lon: 113.5439, tempOffset: 0.1 },
+        { name: '氹仔', lat: 22.1566, lon: 113.5588, tempOffset: 0.0 },
+        { name: '路环', lat: 22.1260, lon: 113.5625, tempOffset: -0.3 }
+      ],
+      '台湾': [
+        { name: '台北市', lat: 25.0330, lon: 121.5654, tempOffset: 0.0 },
+        { name: '新北市', lat: 25.0120, lon: 121.4657, tempOffset: -0.1 },
+        { name: '桃园市', lat: 24.9936, lon: 121.3010, tempOffset: -0.3 },
+        { name: '台中市', lat: 24.1477, lon: 120.6736, tempOffset: 0.9 },
+        { name: '台南市', lat: 22.9999, lon: 120.2269, tempOffset: 1.7 },
+        { name: '高雄市', lat: 22.6273, lon: 120.3014, tempOffset: 2.1 },
+        { name: '花莲县', lat: 23.9872, lon: 121.6016, tempOffset: 0.4 }
+      ]
+    };
+
+    const provinceHeatmapState = {
+      province: '广东',
+      days: 15,
+      metric: 'both', // 'both' | 'max' | 'min'
+      cityForecastCache: {}, // key: `${provName}::${cityName}` -> { daily, source, failed }
+      loadingProvince: null,
+      initialized: false
+    };
+
+    function getProvinceThermalColors(tempC) {
+      if (!Number.isFinite(tempC)) return { bg: '#f1f5f9', fg: '#475569' };
+      if (tempC <= -8) return { bg: '#1e3a8a', fg: '#ffffff' };
+      if (tempC <= -2) return { bg: '#1d4ed8', fg: '#ffffff' };
+      if (tempC <= 4)  return { bg: '#0284c7', fg: '#ffffff' };
+      if (tempC <= 10) return { bg: '#38bdf8', fg: '#0c4a6e' };
+      if (tempC <= 15) return { bg: '#6ee7b7', fg: '#064e3b' };
+      if (tempC <= 20) return { bg: '#a7f3d0', fg: '#065f46' };
+      if (tempC <= 24) return { bg: '#fde68a', fg: '#78350f' };
+      if (tempC <= 28) return { bg: '#fbbf24', fg: '#451a03' };
+      if (tempC <= 32) return { bg: '#f97316', fg: '#ffffff' };
+      return { bg: '#dc2626', fg: '#ffffff' };
+    }
+
+    function getProvincePrecipColors(mm) {
+      if (!Number.isFinite(mm) || mm <= 0.05) return { bg: '#f8fafc', fg: '#64748b' };
+      if (mm < 2)  return { bg: '#e0f2fe', fg: '#0369a1' };
+      if (mm < 10) return { bg: '#7dd3fc', fg: '#0c4a6e' };
+      if (mm < 25) return { bg: '#38bdf8', fg: '#082f49' };
+      if (mm < 50) return { bg: '#2563eb', fg: '#ffffff' };
+      return { bg: '#5b21b6', fg: '#ffffff' };
+    }
+
+    function estimatePrecipMmFromCode(code, prob) {
+      const c = Number(code);
+      const p = Number.isFinite(prob) ? prob : 0;
+      if (c >= 95) return Number((14.5 + p * 0.18).toFixed(1));
+      if (c === 65 || c === 82) return Number((26.0 + p * 0.22).toFixed(1));
+      if (c === 63 || c === 81) return Number((12.4 + p * 0.12).toFixed(1));
+      if (c === 61 || c === 80) return Number((3.8 + p * 0.05).toFixed(1));
+      if (c >= 51 && c <= 55) return Number((1.2 + p * 0.02).toFixed(1));
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return Number((2.5 + p * 0.04).toFixed(1));
+      return 0;
+    }
+
+    function getCompactWeatherMeta(code) {
+      const c = Number(code);
+      if (c === 0) {
+        return {
+          label: '晴',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#f59e0b"/><path stroke="#f59e0b" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>'
+        };
+      }
+      if (c === 1 || c === 2) {
+        return {
+          label: c === 1 ? '晴转多云' : '多云',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="9.5" cy="9" r="3.8" fill="#f59e0b"/><path stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" d="M9.5 2.5v1.6M3.8 9h1.6M5.2 4.8l1.1 1.1M13.8 4.8l-1.1 1.1"/><path d="M9 19h9.2a3.3 3.3 0 00.3-6.58A4.8 4.8 0 009.4 11.4 3.6 3.6 0 009 19z" fill="#60a5fa" stroke="#3b82f6" stroke-width="1.2"/></svg>'
+        };
+      }
+      if (c === 3) {
+        return {
+          label: '阴',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 18h11a3.8 3.8 0 00.5-7.56A5.4 5.4 0 007.4 9.2 4.1 4.1 0 006.5 18z" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/></svg>'
+        };
+      }
+      if (c === 45 || c === 48) {
+        return {
+          label: '雾',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 13h11a3.2 3.2 0 00.4-6.37A4.6 4.6 0 008.7 5.8 3.5 3.5 0 006.5 13z" fill="#cbd5e1"/><path stroke="#64748b" stroke-width="1.8" stroke-linecap="round" d="M4 16h16M6 19.5h12"/></svg>'
+        };
+      }
+      if (c >= 51 && c <= 55) {
+        return {
+          label: '细雨',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 14h11a3.4 3.4 0 00.4-6.77A4.9 4.9 0 008.2 6.2 3.7 3.7 0 006.5 14z" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.1"/><path stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" d="M8.5 17l-1 2.5M12.5 17l-1 2.5M16.5 17l-1 2.5"/></svg>'
+        };
+      }
+      if (c >= 61 && c <= 67) {
+        const lbl = c === 61 ? '小雨' : (c === 63 ? '中雨' : '大雨');
+        return {
+          label: lbl,
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 13.5h11a3.4 3.4 0 00.4-6.77A4.9 4.9 0 008.2 5.7 3.7 3.7 0 006.5 13.5z" fill="#60a5fa" stroke="#2563eb" stroke-width="1.2"/><path stroke="#2563eb" stroke-width="2" stroke-linecap="round" d="M8 16.5l-1.2 3.5M12.2 16.5L11 20M16.4 16.5L15.2 20"/></svg>'
+        };
+      }
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) {
+        return {
+          label: '降雪',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 13.5h11a3.3 3.3 0 00.4-6.57A4.8 4.8 0 008.3 6 3.6 3.6 0 006.5 13.5z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.1"/><circle cx="8.5" cy="18" r="1.4" fill="#0ea5e9"/><circle cx="12.5" cy="19.5" r="1.4" fill="#0284c7"/><circle cx="16.5" cy="18" r="1.4" fill="#0ea5e9"/></svg>'
+        };
+      }
+      if (c >= 80 && c <= 82) {
+        return {
+          label: '阵雨',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="7.5" r="3" fill="#f59e0b"/><path d="M7.5 14h10a3.1 3.1 0 00.3-6.18A4.4 4.4 0 009 7.2 3.3 3.3 0 007.5 14z" fill="#60a5fa" stroke="#2563eb" stroke-width="1.1"/><path stroke="#0284c7" stroke-width="1.9" stroke-linecap="round" d="M9 17l-1 3M13 17l-1 3M17 17l-1 3"/></svg>'
+        };
+      }
+      if (c >= 95) {
+        return {
+          label: '雷阵雨',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 13.5h11.5a3.4 3.4 0 00.4-6.77A4.9 4.9 0 008 5.7 3.7 3.7 0 006 13.5z" fill="#6366f1" stroke="#4338ca" stroke-width="1.2"/><polygon points="12.5,14 9.5,18.2 12,18.2 11,22 15.2,17 12.6,17" fill="#f59e0b"/></svg>'
+        };
+      }
+      return {
+        label: '多云',
+        svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 18h11a3.8 3.8 0 00.5-7.56A5.4 5.4 0 007.4 9.2 4.1 4.1 0 006.5 18z" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.2"/></svg>'
+      };
+    }
+
+    function isProvincialCapitalCity(prov, city) {
+      if (!prov || !city) return false;
+      const cleanCap = String(prov.capital || '').replace(/(市|区|特别行政区|自治州|地区)$/g, '');
+      const cleanCity = String(city.name || '').replace(/(市|区|特别行政区|自治州|地区)$/g, '');
+      if (cleanCap && cleanCity && cleanCap === cleanCity) return true;
+      return Math.abs((city.lat || 0) - (prov.lat || 0)) < 0.05 && Math.abs((city.lon || 0) - (prov.lon || 0)) < 0.05;
+    }
+
+    async function loadProvincePrefectureForecasts(provName) {
+      const prov = CHINA_PROVINCES.find(p => p.name === provName);
+      if (!prov) return;
+      const cities = ALL_PROVINCE_PREFECTURE_CITIES[prov.name] || [
+        { name: prov.capital + '市', lat: prov.lat, lon: prov.lon, tempOffset: 0 }
+      ];
+
+      const statusEl = document.getElementById('provinceHeatmapSyncStatus');
+      const pendingCities = cities.filter(city => {
+        if (isProvincialCapitalCity(prov, city) && state.regionForecastCache[prov.name]?.daily?.length) {
+          return false;
+        }
+        const key = `${prov.name}::${city.name}`;
+        return !(provinceHeatmapState.cityForecastCache[key]?.daily?.length);
+      });
+
+      if (!pendingCities.length) {
+        if (statusEl) statusEl.textContent = '';
+        return;
+      }
+
+      provinceHeatmapState.loadingProvince = provName;
+      if (statusEl) statusEl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i>正在同步各地级市预报…';
+
+      try {
+        for (let start = 0; start < pendingCities.length; start += 5) {
+          if (provinceHeatmapState.province !== provName) return;
+          const batch = pendingCities.slice(start, start + 5);
+          await Promise.all(batch.map(async city => {
+            const key = `${prov.name}::${city.name}`;
+            if (provinceHeatmapState.cityForecastCache[key]?.daily?.length) return;
+            try {
+              const res = await fetchRegionalForecastForProvince({
+                name: city.name,
+                lat: city.lat,
+                lon: city.lon
+              });
+              provinceHeatmapState.cityForecastCache[key] = res;
+            } catch (_) {
+              provinceHeatmapState.cityForecastCache[key] = { daily: [], failed: true };
+            }
+          }));
+          if (provinceHeatmapState.province === provName) {
+            renderProvinceCityHeatmap();
+          }
+        }
+      } finally {
+        if (provinceHeatmapState.loadingProvince === provName) {
+          provinceHeatmapState.loadingProvince = null;
+        }
+        if (provinceHeatmapState.province === provName) {
+          if (statusEl) statusEl.textContent = '';
+          renderProvinceCityHeatmap();
+        }
+      }
+    }
+
+    function buildProvincePrefectureForecastSeries(provName, daysCount) {
+      const prov = CHINA_PROVINCES.find(p => p.name === provName) || CHINA_PROVINCES[0];
+      const cities = ALL_PROVINCE_PREFECTURE_CITIES[prov.name] || [
+        { name: prov.capital + '市', lat: prov.lat, lon: prov.lon, tempOffset: 0 }
+      ];
+
+      const provCachedDaily = (state.regionForecastCache && state.regionForecastCache[prov.name] && Array.isArray(state.regionForecastCache[prov.name].daily))
+        ? state.regionForecastCache[prov.name].daily
+        : [];
+
+      let referenceDaily = provCachedDaily.slice(0, daysCount);
+      if (referenceDaily.length < daysCount) {
+        const seedDays = [];
+        for (let d = 0; d < Math.min(16, daysCount); d++) {
+          const parts = makeRegionalDateParts(null, d);
+          const baseMax = Number.isFinite(prov.maxTemp) ? prov.maxTemp : 22;
+          const baseMin = Number.isFinite(prov.minTemp) ? prov.minTemp : 12;
+          const wCode = prov.code ?? 1;
+          seedDays.push({
+            date: parts.dateStr,
+            dateStr: parts.shortDate,
+            weekday: parts.weekday,
+            maxTemp: baseMax,
+            minTemp: baseMin,
+            meanTemp: (baseMax + baseMin) / 2,
+            weatherCode: wCode,
+            precipitationProb: wCode >= 51 ? 65 : 10,
+            precipitationSum: estimatePrecipMmFromCode(wCode, wCode >= 51 ? 65 : 10),
+            estimated: true
+          });
+        }
+        const extended = createExtendedRegionalDaily(seedDays, prov).slice(0, daysCount);
+        referenceDaily = referenceDaily.length
+          ? referenceDaily.concat(extended.slice(referenceDaily.length))
+          : extended;
+      }
+
+      const dates = referenceDaily.map((item, idx) => {
+        const parts = makeRegionalDateParts(item.date || null, idx);
+        const rawParts = String(parts.dateStr || '').split('-');
+        const mmdd = rawParts.length >= 3 ? `${rawParts[1]}/${rawParts[2]}` : parts.shortDate;
+        return {
+          iso: parts.dateStr,
+          mmdd,
+          wk: idx === 0 ? '今日' : parts.weekday
+        };
+      });
+
+      const rows = cities.map(city => {
+        const cacheKey = `${prov.name}::${city.name}`;
+        const cityCached = provinceHeatmapState.cityForecastCache[cacheKey]?.daily;
+        const isCap = isProvincialCapitalCity(prov, city);
+
+        let rawDaily = null;
+        if (isCap && provCachedDaily.length) {
+          rawDaily = provCachedDaily.slice(0, daysCount);
+        } else if (Array.isArray(cityCached) && cityCached.length) {
+          rawDaily = cityCached.slice(0, daysCount);
+        }
+
+        const daily = dates.map((dt, dIdx) => {
+          const src = rawDaily && rawDaily[dIdx] ? rawDaily[dIdx] : null;
+          if (src && Number.isFinite(src.maxTemp) && Number.isFinite(src.minTemp)) {
+            const wCode = src.weatherCode ?? 1;
+            const pMm = Number.isFinite(src.precipitationSum)
+              ? Number(src.precipitationSum.toFixed(1))
+              : estimatePrecipMmFromCode(wCode, src.precipitationProb ?? 0);
+            return {
+              date: dt.iso,
+              mmdd: dt.mmdd,
+              wk: dt.wk,
+              maxTemp: src.maxTemp,
+              minTemp: src.minTemp,
+              weatherCode: wCode,
+              precipMm: pMm,
+              estimated: Boolean(src.estimated)
+            };
+          }
+          const base = referenceDaily[dIdx] || {};
+          const offset = isCap ? 0 : (Number(city.tempOffset) || 0);
+          const maxC = Number.isFinite(base.maxTemp) ? (base.maxTemp + offset) : null;
+          const minRaw = Number.isFinite(base.minTemp) ? (base.minTemp + offset) : null;
+          const minC = (maxC !== null && minRaw !== null) ? Math.min(minRaw, maxC - 1) : minRaw;
+          const wCode = base.weatherCode ?? 1;
+          const pMm = Number.isFinite(base.precipitationSum)
+            ? Number(base.precipitationSum.toFixed(1))
+            : estimatePrecipMmFromCode(wCode, base.precipitationProb ?? 0);
+          return {
+            date: dt.iso,
+            mmdd: dt.mmdd,
+            wk: dt.wk,
+            maxTemp: maxC,
+            minTemp: minC,
+            weatherCode: wCode,
+            precipMm: pMm,
+            estimated: true
+          };
+        });
+
+        const validMax = daily.map(d => d.maxTemp).filter(Number.isFinite);
+        const validMin = daily.map(d => d.minTemp).filter(Number.isFinite);
+        const totalPrecip = daily.reduce((acc, d) => acc + (Number.isFinite(d.precipMm) ? d.precipMm : 0), 0);
+        const rainyDays = daily.filter(d => Number(d.weatherCode) >= 51 || (d.precipMm || 0) >= 0.5).length;
+        const sunnyDays = daily.filter(d => Number(d.weatherCode) <= 1).length;
+        return {
+          cityName: city.name,
+          periodMax: validMax.length ? Math.max(...validMax) : null,
+          periodMin: validMin.length ? Math.min(...validMin) : null,
+          totalPrecip: Number(totalPrecip.toFixed(1)),
+          rainyDays,
+          sunnyDays,
+          daily
+        };
+      });
+
+      return { prov, dates, rows };
+    }
+
+    function renderProvinceCityHeatmap() {
+      const headEl = document.getElementById('provinceCityHeatmapHead');
+      const bodyEl = document.getElementById('provinceCityHeatmapBody');
+      if (!headEl || !bodyEl) return;
+
+      const provName = provinceHeatmapState.province || '广东';
+      const daysCount = Math.max(7, Math.min(30, Number(provinceHeatmapState.days) || 15));
+      const metric = provinceHeatmapState.metric || 'both';
+
+      const { dates, rows } = buildProvincePrefectureForecastSeries(provName, daysCount);
+      const unitSym = state.unit === 'F' ? '°F' : '°C';
+      const titleMap = {
+        both: `【${provName}】各地级市未来 ${daysCount} 天日最高 / 最低温趋势热力图`,
+        max: `【${provName}】各地级市未来 ${daysCount} 天日最高温趋势热力图`,
+        min: `【${provName}】各地级市未来 ${daysCount} 天日最低温趋势热力图`,
+        weather: `【${provName}】各地级市未来 ${daysCount} 天天气状况矩阵`,
+        precip: `【${provName}】各地级市未来 ${daysCount} 天降水量趋势热力图 (mm)`
+      };
+
+      const titleEl = document.getElementById('provinceHeatmapTitle');
+      if (titleEl) titleEl.textContent = titleMap[metric] || titleMap.both;
+
+      const badgeEl = document.getElementById('provinceHeatmapCityCountBadge');
+      if (badgeEl) badgeEl.textContent = `${rows.length} 城`;
+
+      // 同步快捷天数与指标维度按钮激活态
+      document.querySelectorAll('[data-provhm-days]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-provhm-days')) === daysCount);
+      });
+      const bBoth = document.getElementById('provHmMetricBothBtn');
+      const bMax = document.getElementById('provHmMetricMaxBtn');
+      const bMin = document.getElementById('provHmMetricMinBtn');
+      const bWeather = document.getElementById('provHmMetricWeatherBtn');
+      const bPrecip = document.getElementById('provHmMetricPrecipBtn');
+      if (bBoth) bBoth.className = `prov-hm-btn ${metric === 'both' ? 'active-both' : ''}`;
+      if (bMax) bMax.className = `prov-hm-btn ${metric === 'max' ? 'active-max' : ''}`;
+      if (bMin) bMin.className = `prov-hm-btn ${metric === 'min' ? 'active-min' : ''}`;
+      if (bWeather) bWeather.className = `prov-hm-btn ${metric === 'weather' ? 'active-weather' : ''}`;
+      if (bPrecip) bPrecip.className = `prov-hm-btn ${metric === 'precip' ? 'active-precip' : ''}`;
+
+      // 控制底部色阶显示：天气状况模式不需要色阶
+      const legendWrap = document.getElementById('provinceHeatmapLegendWrap');
+      const legendTitle = document.getElementById('provinceHeatmapLegendTitle');
+      const legendLow = document.getElementById('provinceHeatmapLegendLow');
+      const legendBar = document.getElementById('provinceHeatmapLegendBar');
+      const legendHigh = document.getElementById('provinceHeatmapLegendHigh');
+      const legendNote = document.getElementById('provinceHeatmapLegendNote');
+      if (legendWrap) {
+        if (metric === 'weather') {
+          legendWrap.style.display = 'none';
+        } else {
+          legendWrap.style.display = 'flex';
+          if (metric === 'precip') {
+            if (legendTitle) legendTitle.textContent = '降水量色阶:';
+            if (legendLow) legendLow.textContent = '无雨(0mm)';
+            if (legendBar) legendBar.className = 'prov-hm-legend-bar precip-scale';
+            if (legendHigh) legendHigh.textContent = '暴雨(≥50mm)';
+            if (legendNote) legendNote.textContent = '· 单元格数值为当日累计降水量 (mm)';
+          } else {
+            if (legendTitle) legendTitle.textContent = '温度色阶:';
+            if (legendLow) legendLow.textContent = '严寒(≤0°)';
+            if (legendBar) legendBar.className = 'prov-hm-legend-bar';
+            if (legendHigh) legendHigh.textContent = '酷热(≥32°)';
+            if (legendNote) legendNote.textContent = metric === 'both' ? '· 双温模式下单元格上行为最高温、下行为最低温' : '';
+          }
+        }
+      }
+
+      const summaryHeadLabel = metric === 'weather'
+        ? `${daysCount}日晴雨`
+        : (metric === 'precip' ? `${daysCount}日累计` : `${daysCount}日极值`);
+
+      // 渲染紧凑表头
+      const headCols = dates.map(dt => `
+        <th>
+          <div>${dt.mmdd}</div>
+          <div class="text-[9px] font-semibold text-slate-500">${dt.wk}</div>
+        </th>
+      `).join('');
+
+      headEl.innerHTML = `
+        <tr>
+          <th class="prov-hm-city-sticky">地级市</th>
+          <th class="prov-hm-summary-sticky">${summaryHeadLabel}</th>
+          ${headCols}
+        </tr>
+      `;
+
+      // 渲染紧凑表体
+      const rowsHtml = rows.map(row => {
+        const pMinDisp = Number.isFinite(row.periodMin) ? `${convertTemp(row.periodMin)}°` : '—';
+        const pMaxDisp = Number.isFinite(row.periodMax) ? `${convertTemp(row.periodMax)}°` : '—';
+        const summaryText = metric === 'weather'
+          ? `晴${row.sunnyDays}/雨${row.rainyDays}`
+          : (metric === 'precip' ? `${row.totalPrecip}mm` : `${pMinDisp}~${pMaxDisp}`);
+
+        const cellsHtml = row.daily.map(d => {
+          const hasMax = Number.isFinite(d.maxTemp);
+          const hasMin = Number.isFinite(d.minTemp);
+          const maxDisp = hasMax ? convertTemp(d.maxTemp) : '—';
+          const minDisp = hasMin ? convertTemp(d.minTemp) : '—';
+          const wMeta = getCompactWeatherMeta(d.weatherCode ?? 1);
+          const precipVal = Number.isFinite(d.precipMm) ? d.precipMm : 0;
+          const tipText = `${row.cityName} · ${d.date} (${d.wk}) | ${wMeta.label} · 最高 ${maxDisp}${unitSym} · 最低 ${minDisp}${unitSym} · 降水 ${precipVal}mm`;
+
+          if (metric === 'weather') {
+            return `
+              <td class="prov-hm-cell" data-provhm-tip="${tipText}" title="${tipText}">
+                <div class="prov-hm-weather-cell">
+                  ${wMeta.svg}
+                  <span class="prov-hm-weather-label">${wMeta.label}</span>
+                </div>
+              </td>
+            `;
+          }
+
+          if (metric === 'precip') {
+            const pCol = getProvincePrecipColors(precipVal);
+            const pDisp = precipVal > 0 ? precipVal.toFixed(1) : '0';
+            return `
+              <td class="prov-hm-cell" data-provhm-tip="${tipText}" title="${tipText}">
+                <div class="prov-hm-cell-box" style="background:${pCol.bg};color:${pCol.fg};">
+                  ${pDisp}
+                </div>
+              </td>
+            `;
+          }
+
+          const cMax = getProvinceThermalColors(d.maxTemp);
+          const cMin = getProvinceThermalColors(d.minTemp);
+
+          if (metric === 'both') {
+            return `
+              <td class="prov-hm-cell" data-provhm-tip="${tipText}" title="${tipText}">
+                <div class="prov-hm-cell-dual">
+                  <div class="prov-hm-dual-top" style="background:${cMax.bg};color:${cMax.fg};">${hasMax ? `${maxDisp}°` : '—'}</div>
+                  <div class="prov-hm-dual-bot" style="background:${cMin.bg};color:${cMin.fg};">${hasMin ? `${minDisp}°` : '—'}</div>
+                </div>
+              </td>
+            `;
+          }
+
+          const isMax = metric === 'max';
+          const hasVal = isMax ? hasMax : hasMin;
+          const valDisp = isMax ? maxDisp : minDisp;
+          const col = isMax ? cMax : cMin;
+          return `
+            <td class="prov-hm-cell" data-provhm-tip="${tipText}" title="${tipText}">
+              <div class="prov-hm-cell-box" style="background:${col.bg};color:${col.fg};">
+                ${hasVal ? `${valDisp}°` : '—'}
+              </div>
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr>
+            <td class="prov-hm-city-sticky">${row.cityName}</td>
+            <td class="prov-hm-summary-sticky">${summaryText}</td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join('');
+
+      bodyEl.innerHTML = rowsHtml;
+
+      const hoverTipEl = document.getElementById('provinceHeatmapHoverTip');
+      bodyEl.querySelectorAll('td[data-provhm-tip]').forEach(td => {
+        td.addEventListener('mouseenter', () => {
+          if (hoverTipEl) hoverTipEl.textContent = td.getAttribute('data-provhm-tip') || '';
+        });
+      });
+    }
+
+    function setupProvinceCityHeatmapControls() {
+      const selectEl = document.getElementById('provinceHeatmapSelect');
+      if (!selectEl || provinceHeatmapState.initialized) {
+        renderProvinceCityHeatmap();
+        return;
+      }
+      provinceHeatmapState.initialized = true;
+
+      // 初始天数与顶部区域天气矩阵保持一致
+      provinceHeatmapState.days = state.currentRange || 15;
+
+      // 按七大区 + 港澳台分组填充全部省份选项
+      const groupedNames = new Set();
+      let optHtml = '';
+      if (typeof REGIONAL_FORECAST_GROUPS !== 'undefined' && Array.isArray(REGIONAL_FORECAST_GROUPS)) {
+        REGIONAL_FORECAST_GROUPS.forEach(g => {
+          const validProvs = g.provinces.filter(p => ALL_PROVINCE_PREFECTURE_CITIES[p]);
+          if (!validProvs.length) return;
+          optHtml += `<optgroup label="${g.name}">`;
+          validProvs.forEach(pName => {
+            groupedNames.add(pName);
+            const cnt = ALL_PROVINCE_PREFECTURE_CITIES[pName].length;
+            optHtml += `<option value="${pName}" ${pName === provinceHeatmapState.province ? 'selected' : ''}>${pName}（${cnt}城）</option>`;
+          });
+          optHtml += '</optgroup>';
+        });
+      }
+      const others = Object.keys(ALL_PROVINCE_PREFECTURE_CITIES).filter(p => !groupedNames.has(p));
+      if (others.length) {
+        optHtml += '<optgroup label="港澳台地区">';
+        others.forEach(pName => {
+          const cnt = ALL_PROVINCE_PREFECTURE_CITIES[pName].length;
+          optHtml += `<option value="${pName}" ${pName === provinceHeatmapState.province ? 'selected' : ''}>${pName}（${cnt}城）</option>`;
+        });
+        optHtml += '</optgroup>';
+      }
+      selectEl.innerHTML = optHtml;
+      selectEl.value = provinceHeatmapState.province;
+
+      selectEl.addEventListener('change', () => {
+        provinceHeatmapState.province = selectEl.value || '广东';
+        renderProvinceCityHeatmap();
+        loadProvincePrefectureForecasts(provinceHeatmapState.province);
+        showToast(`已切换至【${provinceHeatmapState.province}】各地级市天气趋势热力图`, 'info');
+      });
+
+      document.querySelectorAll('[data-provhm-metric]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          provinceHeatmapState.metric = btn.getAttribute('data-provhm-metric') || 'both';
+          renderProvinceCityHeatmap();
+        });
+      });
+
+      document.querySelectorAll('[data-provhm-days]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          provinceHeatmapState.days = Number(btn.getAttribute('data-provhm-days')) || 15;
+          renderProvinceCityHeatmap();
+        });
+      });
+
+      renderProvinceCityHeatmap();
+      loadProvincePrefectureForecasts(provinceHeatmapState.province);
+    }
+
     function setupRegionForecastControls() {
+      setupProvinceCityHeatmapControls();
       [7, 15, 30].forEach(daysCount => {
         const rangeButton = document.getElementById(`regionRange${daysCount}Btn`);
         if (rangeButton) rangeButton.addEventListener('click', () => setForecastRange(daysCount));
